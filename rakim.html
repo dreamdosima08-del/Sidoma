@@ -806,7 +806,7 @@ border-radius:20px;}
         <option value="">— Veya ilçe seçin —</option>
         <option value="550|Artvin Merkez">Artvin Merkez (~550 m)</option>
         <option value="5|Hopa">Hopa (~5 m · Kıyı)</option>
-        <option value="100|Borçka">Borçka (~100 m)</option>
+        <option value="120|Borçka">Borçka (~120 m)</option>
         <option value="720|Yusufeli">Yusufeli (~720 m)</option>
         <option value="1100|Şavşat">Şavşat (~1.100 m)</option>
         <option value="500|Ardanuç">Ardanuç (~500 m)</option>
@@ -1259,41 +1259,14 @@ function districtElev(val){
   rEl('rdets').style.display = 'none';
 }
 
-// ═══ YORUM ═══
-var yorumlar = JSON.parse(localStorage.getItem('yorumlar') || '[]');
-function yorumGonder() {
-  var ad = document.getElementById('yorumAd').value.trim();
-  var metin = document.getElementById('yorumMetin').value.trim();
-  if (!ad || !metin) { alert('Ad ve yorum alanlarını doldurun.'); return; }
-  var yorum = { ad: ad, metin: metin, tarih: new Date().toLocaleDateString('tr-TR') };
-  yorumlar.unshift(yorum);
-  localStorage.setItem('yorumlar', JSON.stringify(yorumlar.slice(0, 50)));
-  document.getElementById('yorumAd').value = '';
-  document.getElementById('yorumMetin').value = '';
-  yorumGoster();
-}
-function yorumGoster() {
-  var list = document.getElementById('yorumList');
-  if (!list) return;
-  if (yorumlar.length === 0) return;
-  list.innerHTML = '';
-  yorumlar.slice().forEach(function(y) {
-    var d = document.createElement('div');
-    d.className = 'yorum-item';
-    d.innerHTML = '<div class="yn">' + y.ad + '</div><div class="yt">' + y.metin + '</div><div class="yd">' + y.tarih + '</div>';
-    list.appendChild(d);
-  });
-}
-yorumGoster();
-
 /* ═══ HAVA DURUMU — Open-Meteo API (ücretsiz, API key gerektirmez) ═══ */
 var ILCELER = [
   {ad:'Artvin Merkez', lat:41.1828, lon:41.8183},
   {ad:'Arhavi',        lat:41.3545, lon:41.2975},
   {ad:'Borçka',        lat:41.3639, lon:41.6836},
   {ad:'Hopa',          lat:41.4111, lon:41.4278},
-  {ad:'Kemalpaşa',     lat:41.3947, lon:41.3403},
-  {ad:'Murgul',        lat:41.1731, lon:41.5567},
+  {ad:'Kemalpaşa',     lat:41.4830, lon:41.5250},
+  {ad:'Murgul',        lat:41.2756, lon:41.5664},
   {ad:'Şavşat',        lat:41.2381, lon:42.3639},
   {ad:'Ardanuç',       lat:41.1139, lon:42.0678},
   {ad:'Yusufeli',      lat:40.8256, lon:41.5325}
