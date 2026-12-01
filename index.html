@@ -1298,7 +1298,11 @@ function konumSifirla() {
 }
 
 function konumGoster(rakim, sicaklik, nem, lat, lon, yer) {
-  var bas = rakim + ' m  ·  ' + sicaklik + '°C  ·  %' + nem;
+  var p = [];
+  if (rakim != null) p.push('~' + rakim + ' m');
+  if (sicaklik != null) p.push(sicaklik + '°C');
+  if (nem != null) p.push('%' + nem);
+  var bas = p.join('  ·  ');
   if(yer) bas += '  ·  ' + yer;
   document.getElementById('konumBaslik').textContent = bas;
   // alt yazi gizli
@@ -1315,7 +1319,7 @@ function konumGoster(rakim, sicaklik, nem, lat, lon, yer) {
     try {
       var v = JSON.parse(kayitli);
       // 30 dakikadan eskiyse gösterme
-      if (Date.now() - v.zaman < 30 * 60 * 1000) {
+      if (v.s === 2 && Date.now() - v.zaman < 30 * 60 * 1000) {
         konumGoster(v.rakim, v.sicaklik, v.nem || 0, v.lat, v.lon, v.yer || "");
       }
     } catch(e) {}
@@ -1332,50 +1336,56 @@ async function konumAl() {
   document.getElementById('konumWidget').onclick = null;
 
   navigator.geolocation.getCurrentPosition(async function(pos) {
-    var lat = pos.coords.latitude.toFixed(3);
-    var lon = pos.coords.longitude.toFixed(3);
+    // Rakım için hassas konum (5 hane ≈ 1 m); dik vadilerde 3 hane (~100 m) rakımı onlarca metre saptırabiliyordu
+    var lat = pos.coords.latitude.toFixed(5);
+    var lon = pos.coords.longitude.toFixed(5);
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
+              '&current=temperature_2m,relative_humidity_2m&timezone=Europe/Istanbul';
+    var elevUrl = 'https://api.open-meteo.com/v1/elevation?latitude=' + lat + '&longitude=' + lon;
+    var sicaklik = null, nem = null, rakim = null, yer = '';
     try {
-      var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
-                '&current=temperature_2m,relative_humidity_2m&timezone=Europe/Istanbul';
-      var elevUrl = 'https://api.open-meteo.com/v1/elevation?latitude=' + lat + '&longitude=' + lon;
-
-      var results = await Promise.all([fetch(url), fetch(elevUrl)]);
-      var hava = await results[0].json();
-      var elev = await results[1].json();
-
-      var sicaklik = Math.round(hava.current.temperature_2m);
-      var nem = hava.current.relative_humidity_2m;
-      var rakim = Math.round(elev.elevation[0]);
-
-      // Yer adini cek (reverse geocoding)
-      var yer = '';
-      try{
-        var geoUrl = 'https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lon + '&zoom=12&accept-language=tr';
-        var geoRes = await fetch(geoUrl);
-        var geo = await geoRes.json();
-        if(geo && geo.address){
-          yer = geo.address.town || geo.address.village || geo.address.city || geo.address.county || geo.address.state || '';
-        }
-      }catch(e){}
-
-      localStorage.setItem('konumVeri', JSON.stringify({
-        rakim: rakim, sicaklik: sicaklik, nem: nem,
-        lat: lat, lon: lon, yer: yer,
-        zaman: Date.now()
-      }));
-
-      konumGoster(rakim, sicaklik, nem, lat, lon, yer);
-    } catch(e) {
+      var results = await Promise.allSettled([
+        fetch(url).then(function(r){ return r.json(); }),
+        fetch(elevUrl).then(function(r){ return r.json(); })
+      ]);
+      if (results[0].status === 'fulfilled' && results[0].value.current) {
+        sicaklik = Math.round(results[0].value.current.temperature_2m);
+        nem = results[0].value.current.relative_humidity_2m;
+      }
+      if (results[1].status === 'fulfilled' && results[1].value.elevation) {
+        var e = results[1].value.elevation[0];
+        if (typeof e === 'number' && isFinite(e)) rakim = Math.max(0, Math.round(e));
+      }
+    } catch(e) {}
+    // Harita verisi gelmezse cihazın GPS yüksekliğini yedek olarak kullan
+    if (rakim === null && pos.coords.altitude != null) rakim = Math.max(0, Math.round(pos.coords.altitude));
+    if (rakim === null && sicaklik === null) {
       document.getElementById('konumBaslik').textContent = 'Veri alınamadı';
       document.getElementById('konumSonuc').textContent = '❌';
       document.getElementById('konumWidget').onclick = konumAl;
+      return;
     }
+    // Yer adını çek (reverse geocoding)
+    try{
+      var geoRes = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lon + '&zoom=12&accept-language=tr');
+      var geo = await geoRes.json();
+      if(geo && geo.address){
+        yer = geo.address.town || geo.address.village || geo.address.city || geo.address.county || geo.address.state || '';
+      }
+    }catch(e){}
+
+    try{ localStorage.setItem('konumVeri', JSON.stringify({
+      rakim: rakim, sicaklik: sicaklik, nem: nem,
+      lat: lat, lon: lon, yer: yer, zaman: Date.now(), s: 2
+    })); }catch(e){}
+
+    konumGoster(rakim, sicaklik, nem, lat, lon, yer);
   }, function() {
     document.getElementById('konumBaslik').textContent = 'Konum izni gerekli';
     document.getElementById('konumAlt').textContent = 'Tarayıcı ayarlarından izin ver';
     document.getElementById('konumSonuc').textContent = '❌';
     document.getElementById('konumWidget').onclick = konumAl;
-  }, {enableHighAccuracy: true, timeout: 8000, maximumAge: 0});
+  }, {enableHighAccuracy: true, timeout: 15000, maximumAge: 60000});
 }
 </script>
 
