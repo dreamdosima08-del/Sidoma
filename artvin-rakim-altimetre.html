@@ -20,10 +20,10 @@
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Artvin Rakım Altimetre 2026","url":"https://www.artvinrehber.com/artvin-rakim-altimetre.html","dateModified": "2026-09-26","publisher":{"@type":"Organization","name":"Artvin Rehberi","url":"https://www.artvinrehber.com"}}
+{"@context":"https://schema.org","@type":"WebPage","name":"Artvin Rakım Altimetre 2026","url":"https://www.artvinrehber.com/artvin-rakim-altimetre.html","dateModified": "2026-12-01","publisher":{"@type":"Organization","name":"Artvin Rehberi","url":"https://www.artvinrehber.com"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Artvin Rakım Altimetre 2026 — İlçe ve Dağ Yükseklikleri","datePublished":"2026-01-01","dateModified": "2026-09-26","author":{"@type":"Person","name":"Artvin Rehberi"},"publisher":{"@type":"Organization","name":"Artvin Rehberi"}}
+{"@context":"https://schema.org","@type":"Article","headline":"Artvin Rakım Altimetre 2026 — İlçe ve Dağ Yükseklikleri","datePublished":"2026-01-01","dateModified": "2026-12-01","author":{"@type":"Person","name":"Artvin Rehberi"},"publisher":{"@type":"Organization","name":"Artvin Rehberi"}}
 </script>
 <script type="application/ld+json">
 {
@@ -519,50 +519,44 @@ function render(filtre){
 
 document.getElementById('aramaInp').addEventListener('input', function(){ render(this.value.trim()); });
 
+/* Ana sonuç: GPS konumunun harita yüksekliği (Open-Meteo / Copernicus GLO-90, deniz seviyesine göre).
+   Telefonun GPS yüksekliği ek bilgi: Android'de elipsoide göredir, Artvin'de ~21–27 m fazla çıkar (EGM2008); düzeltilir. */
+function geoidN(lat, lon){ if (lat < 39.5 || lat > 42.5 || lon < 40 || lon > 43.5) return null; return 25.0 + (lon - 41.8) * 1.6 + (lat - 41.15) * -3.0; }
+function iosMu(){ return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
 function rakimOlc(){
-  var btn = document.getElementById('gpsBtn');
-  var sonuc = document.getElementById('gpsSonuc');
-  var hata = document.getElementById('gpsHata');
-  btn.disabled = true;
-  btn.innerHTML = '<span>⏳</span> Konum alınıyor...';
-  sonuc.style.display = 'none';
-  hata.style.display = 'none';
-  if(!navigator.geolocation){
-    hata.textContent = '❌ Bu cihaz konum servisini desteklemiyor.';
-    hata.style.display = 'block';
-    btn.disabled = false;
-    btn.innerHTML = '<span>📍</span> Konumumu Aç ve Rakımı Ölç';
-    return;
-  }
-  navigator.geolocation.getCurrentPosition(
-    function(pos){
-      var alt = pos.coords.altitude;
-      var acc = pos.coords.altitudeAccuracy;
-      btn.disabled = false;
-      btn.innerHTML = '<span>🔄</span> Tekrar Ölç';
-      if(alt !== null && alt !== undefined){
-        document.getElementById('gpsRakim').textContent = Math.round(alt);
-        var konum = 'Enlem: '+pos.coords.latitude.toFixed(5)+' · Boylam: '+pos.coords.longitude.toFixed(5);
-        if(acc) konum += ' · ±'+Math.round(acc)+' m hassasiyet';
-        document.getElementById('gpsKonum').textContent = konum;
+  var btn = document.getElementById('gpsBtn'), sonuc = document.getElementById('gpsSonuc'), hata = document.getElementById('gpsHata');
+  function bitir(t){ btn.disabled = false; btn.innerHTML = t; }
+  function hataGoster(m){ hata.textContent = m; hata.style.display = 'block'; }
+  btn.disabled = true; btn.innerHTML = '<span>⏳</span> Konum alınıyor...';
+  sonuc.style.display = 'none'; hata.style.display = 'none';
+  if (!navigator.geolocation){ hataGoster('❌ Bu cihaz konum servisini desteklemiyor.'); bitir('<span>📍</span> Konumumu Aç ve Rakımı Ölç'); return; }
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var c = pos.coords, lat = c.latitude, lon = c.longitude, gps = null;
+    if (c.altitude !== null && c.altitude !== undefined && !isNaN(c.altitude)){ var N = iosMu() ? 0 : geoidN(lat, lon); gps = c.altitude - (N || 0); }
+    btn.innerHTML = '<span>⏳</span> Yükseklik hesaplanıyor...';
+    var ctl = new AbortController(), z = setTimeout(function(){ ctl.abort(); }, 8000);
+    fetch('https://api.open-meteo.com/v1/elevation?latitude=' + lat.toFixed(5) + '&longitude=' + lon.toFixed(5), {signal: ctl.signal})
+      .then(function(r){ return r.json(); }).then(function(d){ return d && d.elevation && d.elevation[0] != null ? d.elevation[0] : null; })
+      .catch(function(){ return null; })
+      .then(function(h){
+        clearTimeout(z);
+        var ana = h !== null ? h : gps;
+        if (ana === null){ hataGoster('⚠️ Konum alındı ama yükseklik hesaplanamadı. İnternet bağlantını kontrol edip tekrar dene.'); bitir('<span>📍</span> Tekrar Dene'); return; }
+        document.getElementById('gpsRakim').textContent = Math.round(ana).toLocaleString('tr-TR');
+        var k = 'Enlem: ' + lat.toFixed(5) + ' · Boylam: ' + lon.toFixed(5) + ' · konum ±' + Math.round(c.accuracy || 0) + ' m';
+        k += h !== null ? ' · Kaynak: harita yüksekliği (90 m çözünürlük, dik yamaçlarda birkaç on metre sapabilir)' : ' · Kaynak: telefonun GPS ölçümü';
+        if (h !== null && gps !== null) k += ' · Telefonun GPS ölçümü: ' + Math.round(gps).toLocaleString('tr-TR') + ' m' + (c.altitudeAccuracy ? ' (±' + Math.round(c.altitudeAccuracy) + ' m)' : '');
+        document.getElementById('gpsKonum').textContent = k;
         sonuc.style.display = 'block';
-      } else {
-        hata.innerHTML = '⚠️ Cihazınız rakım bilgisi sağlamıyor. GPS destekli bir mobil cihaz kullanın.';
-        hata.style.display = 'block';
-      }
-    },
-    function(err){
-      btn.disabled = false;
-      btn.innerHTML = '<span>📍</span> Tekrar Dene';
-      var msg = '❌ ';
-      if(err.code===1) msg += 'Konum izni reddedildi. Tarayıcı ayarlarından konuma izin verin.';
-      else if(err.code===2) msg += 'Konum alınamadı. GPS sinyali yok.';
-      else msg += 'Zaman aşımı. Tekrar deneyin.';
-      hata.textContent = msg;
-      hata.style.display = 'block';
-    },
-    {enableHighAccuracy:true, timeout:10000, maximumAge:0}
-  );
+        bitir('<span>🔄</span> Tekrar Ölç');
+      });
+  }, function(err){
+    var m = '❌ ';
+    if (err.code === 1) m += 'Konum izni verilmedi. Tarayıcı ayarlarından konuma izin ver.';
+    else if (err.code === 2) m += 'Konum alınamadı. Açık havada tekrar dene.';
+    else m += 'Zaman aşımı. Açık havada tekrar dene.';
+    hataGoster(m); bitir('<span>📍</span> Tekrar Dene');
+  }, {enableHighAccuracy: true, timeout: 20000, maximumAge: 0});
 }
 
 render();

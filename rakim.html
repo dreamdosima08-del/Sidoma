@@ -787,10 +787,10 @@ border-radius:20px;}
 </nav>
 <section id="rakim">
   <div class="w">
-    <p class="slbl">GPS · IP · Manuel</p>
+    <p class="slbl">GPS · Harita · İlçe</p>
     <h1 class="stitle">Rakım Ölçer</h1>
-    <p class="sdesc">GPS ile bulunduğunuz noktanın gerçek rakımını ölçün.</p>
-    <button onclick="gpsRakimOlc()" style="background:rgba(61,219,138,.12);border:1px solid rgba(61,219,138,.3);color:var(--vivid);padding:.7rem 1.4rem;font-size:.82rem;font-weight:700;letter-spacing:.08em;cursor:pointer;border-radius:4px;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem" id="gpsBtn">📍 GPS ile Rakımımı Ölç</button>
+    <p class="sdesc">GPS ile bulunduğun noktanın deniz seviyesinden yüksekliğini öğren.</p>
+    <button id="gpsBtn" type="button" onclick="gpsRakimOlc()" style="background:rgba(61,219,138,.12);border:1px solid rgba(61,219,138,.3);color:var(--vivid);padding:.7rem 1.4rem;font-size:.82rem;font-weight:700;letter-spacing:.08em;cursor:pointer;border-radius:4px;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem">📍 GPS ile Rakımımı Ölç</button>
     <div class="rcard">
       <div class="mbars" id="mbars">
         <div class="mbar" style="height:18px"></div><div class="mbar" style="height:34px"></div>
@@ -802,7 +802,7 @@ border-radius:20px;}
       <div class="rnum" id="rnum">—</div>
       <div class="ru">metre · m</div>
       <p class="rst" id="rst">Aşağıdan ilçenizi seçin.</p>
-      <select class="rilce-select" onchange="districtElev(this.value)">
+      <select class="rilce-select" id="rilce" onchange="districtElev(this.value)" aria-label="İlçe seç">
         <option value="">— Veya ilçe seçin —</option>
         <option value="550|Artvin Merkez">Artvin Merkez (~550 m)</option>
         <option value="5|Hopa">Hopa (~5 m · Kıyı)</option>
@@ -819,6 +819,7 @@ border-radius:20px;}
         <div class="rdb"><div class="rdl">Boylam</div><div class="rdv" id="rlon">—</div></div>
         <div class="rdb"><div class="rdl">Hassasiyet</div><div class="rdv" id="racc">—</div></div>
         <div class="rdb"><div class="rdl">Kaynak</div><div class="rdv" id="rsrc">—</div></div>
+        <div class="rdb"><div class="rdl">Telefonun GPS ölçümü</div><div class="rdv" id="rgps">—</div></div>
       </div>
     </div>
   </div>
@@ -1183,160 +1184,79 @@ border-radius:20px;}
   <p><a href="/" style="color:#3ddb8a;text-decoration:none;">Ana Sayfa</a> · <a href="/eczane-rehber.html" style="color:#3ddb8a;text-decoration:none;">Nöbetçi Eczane</a> · <a href="/taksi.html" style="color:#3ddb8a;text-decoration:none;">Taksimetre</a></p>
 </footer>
 <script>
+/* ═══ RAKIM ÖLÇER ═══
+   Ana sonuç: GPS konumunun harita yüksekliği (Open-Meteo / Copernicus GLO-90 sayısal yükseklik modeli, deniz seviyesine göre).
+   Telefonun kendi GPS yüksekliği yalnızca ek bilgi olarak gösterilir: Android'de bu değer elipsoide göredir ve Artvin'de
+   deniz seviyesinden yaklaşık 21–27 m fazla çıkar (EGM2008 geoid yüksekliği); bu fark düzeltilir. */
+function rEl(id){return document.getElementById(id);}
+function rGoster(sayi, kaynak, durum){
+  rEl('rnum').textContent = (sayi === null || sayi === undefined || isNaN(sayi)) ? '—' : Math.round(sayi).toLocaleString('tr-TR');
+  if (kaynak !== undefined) rEl('rsrc').textContent = kaynak;
+  if (durum !== undefined) rEl('rst').textContent = durum;
+}
+function rButon(metin, kapali){var b=rEl('gpsBtn'); if(!b) return; b.innerHTML=metin; b.disabled=!!kapali;}
+// Artvin çevresinde geoid yüksekliği (EGM2008): enlem-boylama göre basit doğrusal yaklaşım (±1 m)
+function geoidN(lat, lon){
+  if (lat < 39.5 || lat > 42.5 || lon < 40 || lon > 43.5) return null;   // bölge dışında düzeltme yapma
+  return 25.0 + (lon - 41.8) * 1.6 + (lat - 41.15) * -3.0;
+}
+function iosMu(){ return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+function haritaYuksekligi(lat, lon){
+  var c = new AbortController(), z = setTimeout(function(){ c.abort(); }, 8000);
+  return fetch('https://api.open-meteo.com/v1/elevation?latitude=' + lat.toFixed(5) + '&longitude=' + lon.toFixed(5), {signal: c.signal})
+    .then(function(r){ clearTimeout(z); return r.json(); })
+    .then(function(d){ return (d && d.elevation && d.elevation[0] != null && !isNaN(d.elevation[0])) ? d.elevation[0] : null; })
+    .catch(function(){ clearTimeout(z); return null; });
+}
 function gpsRakimOlc(){
-  var btn = document.getElementById('gpsBtn');
-  btn.innerHTML = '⏳ GPS alınıyor...';
-  btn.disabled = true;
-  if(!navigator.geolocation){
-    document.getElementById('rst').textContent = 'GPS desteklenmiyor.';
-    btn.innerHTML = '📍 GPS ile Rakımımı Ölç';
-    btn.disabled = false;
-    return;
+  rButon('⏳ Konum alınıyor…', true);
+  rGoster(null, '—', 'Konum izni bekleniyor…');
+  if (!navigator.geolocation){
+    rGoster(null, '—', 'Tarayıcın konum özelliğini desteklemiyor. Aşağıdan ilçeni seçebilirsin.');
+    rButon('📍 GPS ile Rakımımı Ölç', false); return;
   }
   navigator.geolocation.getCurrentPosition(function(pos){
-    var lat = pos.coords.latitude;
-    var lon = pos.coords.longitude;
-    var alt = pos.coords.altitude;
-    document.getElementById('rlat').textContent = lat.toFixed(5) + '°';
-    document.getElementById('rlon').textContent = lon.toFixed(5) + '°';
-    document.getElementById('racc').textContent = pos.coords.accuracy ? Math.round(pos.coords.accuracy) + ' m' : '—';
-    document.getElementById('rdets').style.display = 'flex';
-    if(alt !== null && alt !== undefined){
-      document.getElementById('rnum').textContent = Math.round(alt);
-      document.getElementById('rst').textContent = 'GPS rakım ölçümü tamamlandı.';
-      document.getElementById('rsrc').textContent = 'GPS (anlık)';
-      btn.innerHTML = '✅ Rakım ölçüldü';
-    } else {
-      // Altitude yok, Open-Meteo'dan al
-      fetch('https://api.open-meteo.com/v1/elevation?latitude='+lat+'&longitude='+lon)
-        .then(function(r){return r.json();})
-        .then(function(d){
-          var rakim = d.elevation ? Math.round(d.elevation[0]) : '—';
-          document.getElementById('rnum').textContent = rakim;
-          document.getElementById('rst').textContent = 'GPS konumunuz için rakım bulundu.';
-          document.getElementById('rsrc').textContent = 'GPS + Open-Meteo';
-          btn.innerHTML = '✅ Rakım ölçüldü';
-        })
-        .catch(function(){
-          document.getElementById('rst').textContent = 'Rakım verisi alınamadı.';
-          btn.innerHTML = '📍 GPS ile Rakımımı Ölç';
-          btn.disabled = false;
-        });
+    var c = pos.coords, lat = c.latitude, lon = c.longitude;
+    rEl('rlat').textContent = lat.toFixed(5) + '°';
+    rEl('rlon').textContent = lon.toFixed(5) + '°';
+    rEl('racc').textContent = c.accuracy ? '±' + Math.round(c.accuracy) + ' m' : '—';
+    rEl('rdets').style.display = 'flex';
+    rEl('rilce').value = '';
+    // Telefonun GPS yüksekliği (deniz seviyesine çevrilmiş)
+    var gps = null, gpsNot = '';
+    if (c.altitude !== null && c.altitude !== undefined && !isNaN(c.altitude)){
+      if (iosMu()) { gps = c.altitude; }
+      else { var N = geoidN(lat, lon); gps = (N === null) ? c.altitude : c.altitude - N; gpsNot = (N === null) ? ' (ham)' : ''; }
     }
+    var gpsAcc = c.altitudeAccuracy ? ' ±' + Math.round(c.altitudeAccuracy) + ' m' : '';
+    rEl('rgps').textContent = gps === null ? 'Cihaz vermedi' : Math.round(gps).toLocaleString('tr-TR') + ' m' + gpsAcc + gpsNot;
+    rGoster(null, '…', 'Konum alındı (±' + Math.round(c.accuracy || 0) + ' m). Bu noktanın yüksekliği hesaplanıyor…');
+    haritaYuksekligi(lat, lon).then(function(h){
+      if (h !== null){
+        rGoster(h, 'Harita yüksekliği (GPS konumu)', 'Bulunduğun noktanın deniz seviyesinden yüksekliği. Harita modeli 90 m çözünürlüklü olduğundan dik yamaçlarda birkaç on metre sapabilir.');
+        try { gtag('event', 'rakim_olc', {kaynak: 'harita'}); } catch(e){}
+      } else if (gps !== null){
+        rGoster(gps, 'Telefonun GPS yüksekliği', 'Harita verisine ulaşılamadı; telefonun GPS ölçümü gösteriliyor. GPS yüksekliği konuma göre daha az kesindir.');
+        try { gtag('event', 'rakim_olc', {kaynak: 'gps'}); } catch(e){}
+      } else {
+        rGoster(null, '—', 'Konum alındı ama yükseklik hesaplanamadı. İnternet bağlantını kontrol edip tekrar dene ya da ilçeni seç.');
+      }
+      rButon('🔄 Tekrar Ölç', false);
+    });
   }, function(err){
-    document.getElementById('rst').textContent = 'GPS erişimi reddedildi. Lütfen konum iznine izin verin.';
-    btn.innerHTML = '📍 GPS ile Rakımımı Ölç';
-    btn.disabled = false;
-  }, {enableHighAccuracy: true, timeout: 10000});
+    var m = 'Konum alınamadı. Tekrar dene ya da aşağıdan ilçeni seç.';
+    if (err && err.code === 1) m = 'Konum izni verilmedi. Adres çubuğundaki kilit simgesinden konuma izin verip tekrar dene ya da ilçeni seç.';
+    else if (err && err.code === 2) m = 'GPS sinyali alınamadı. Açık havada tekrar dene ya da ilçeni seç.';
+    else if (err && err.code === 3) m = 'Konum zaman aşımına uğradı. Açık havada tekrar dene ya da ilçeni seç.';
+    rGoster(null, '—', m);
+    rButon('📍 GPS ile Rakımımı Ölç', false);
+  }, {enableHighAccuracy: true, timeout: 20000, maximumAge: 0});
 }
-
-function districtElev(val) {
+function districtElev(val){
   if (!val) return;
   var p = val.split('|');
-  setElev(parseInt(p[0]), 'Manuel Seçim', 'İlçe ortalaması', null, null);
-  setMsg('Seçilen ilçe: ' + p[1]);
-}
-
-function fetchElev(lat, lon, cb) {
-  fetch('https://api.open-meteo.com/v1/elevation?latitude=' + lat.toFixed(5) + '&longitude=' + lon.toFixed(5))
-    .then(function(r) { return r.json(); })
-    .then(function(d) {
-      if (d && d.elevation && d.elevation[0] != null) cb(null, d.elevation[0]);
-      else cb('veri yok');
-    })
-    .catch(function(e) { cb(e); });
-}
-
-function tryIP() {
-  setMsg('🌐 IP konumu alınıyor...');
-  var svcs = [
-    { url:'https://ipwho.is/', fn: function(d) { return d && d.success ? {lat:d.latitude,lon:d.longitude,city:d.city} : null; } },
-    { url:'https://ipapi.co/json/', fn: function(d) { return d && d.latitude ? {lat:d.latitude,lon:d.longitude,city:d.city} : null; } }
-  ];
-  var i = 0;
-  function next() {
-    if (i >= svcs.length) { setMsg('⬇️ Konum alınamadı. Aşağıdan ilçe seçin.'); return; }
-    var s = svcs[i++];
-    fetch(s.url).then(function(r){return r.json();}).then(function(d) {
-      var r2 = s.fn(d);
-      if (!r2) { next(); return; }
-      setMsg('📍 ' + (r2.city||'Bölge') + ' tespit edildi. Yükseklik hesaplanıyor...');
-      fetchElev(r2.lat, r2.lon, function(err, elev) {
-        if (err) { next(); return; }
-        setElev(elev, 'IP + Harita', '~1-5 km', r2.lat, r2.lon);
-        setMsg('✅ Yaklaşık rakım (IP tabanlı): ' + (r2.city||'') + '. ±50m hassasiyet.');
-      });
-    }).catch(next);
-  }
-  next();
-}
-
-/* ═══ RAKIM GPS — Düzeltilmiş ═══ */
-function getAlt() {
-  setMsg('⏳ Konum izni bekleniyor...');
-  document.getElementById('rnum').textContent = '...';
-
-  if (!navigator.geolocation) {
-    setMsg('⚠️ Tarayıcınız konum desteklemiyor. İlçe seçin.');
-    tryIP();
-    return;
-  }
-
-  // Önce izin durumunu sorgula
-  if (navigator.permissions) {
-    navigator.permissions.query({name:'geolocation'}).then(function(perm) {
-      if (perm.state === 'denied') {
-        setMsg('🚫 Konum izni reddedildi. Tarayıcı ayarlarından izin verin veya ilçe seçin.');
-        return;
-      }
-      doGetPosition();
-    }).catch(function() { doGetPosition(); });
-  } else {
-    doGetPosition();
-  }
-}
-
-function doGetPosition() {
-  setMsg('📡 GPS sinyali bekleniyor...');
-  var timer = setTimeout(function() {
-    setMsg('⏱ GPS zaman aşımı. IP konumu deneniyor...');
-    tryIP();
-  }, 10000);
-
-  navigator.geolocation.getCurrentPosition(
-    function(pos) {
-      clearTimeout(timer);
-      var lat = pos.coords.latitude;
-      var lon = pos.coords.longitude;
-      var gpsAlt = pos.coords.altitude;
-
-      if (gpsAlt !== null && !isNaN(gpsAlt) && Math.abs(gpsAlt) >= 0) {
-        setElev(gpsAlt, 'GPS (Doğrudan)', '\u00B1' + Math.round(pos.coords.altitudeAccuracy || pos.coords.accuracy) + 'm', lat, lon);
-        setMsg('✅ GPS rakımı alındı! En yüksek hassasiyet.');
-      } else {
-        setMsg('📍 GPS konumu alındı. Harita yüksekliği sorgulanıyor...');
-        fetchElev(lat, lon, function(err, elev) {
-          if (!err && elev != null) {
-            setElev(elev, 'GPS + Open-Meteo', '\u00B1' + Math.round(pos.coords.accuracy) + 'm', lat, lon);
-            setMsg('✅ GPS + harita yüksekliği alındı. ±30m hassasiyet.');
-          } else {
-            setElev(595, 'GPS (Yaklaşık)', '~', lat, lon);
-            setMsg('📍 GPS alındı fakat harita verisi yüklenemedi.');
-          }
-        });
-      }
-    },
-    function(err) {
-      clearTimeout(timer);
-      var mesaj = '❌ Konum alınamadı';
-      if (err.code === 1) mesaj = '🚫 Konum izni gerekiyor. Tarayıcı adres çubuğundaki kilit ikonundan izin verin.';
-      else if (err.code === 2) mesaj = '📡 Konum sinyali alınamadı. Dışarıdaysanız tekrar deneyin.';
-      else if (err.code === 3) mesaj = '⏱ Konum zaman aşımı. IP konumu deneniyor...';
-      setMsg(mesaj);
-      if (err.code !== 1) tryIP();
-    },
-    { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }
-  );
+  rGoster(parseInt(p[0], 10), 'İlçe merkezi (yaklaşık)', p[1] + ' ilçe merkezinin yaklaşık rakımı. Bulunduğun noktanın rakımı için GPS ile ölç.');
+  rEl('rdets').style.display = 'none';
 }
 
 // ═══ YORUM ═══
