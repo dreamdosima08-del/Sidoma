@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hava Durumu Carousel · Artvin Rehberi</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a1630">
+<style>
+<style>
+@font-face{font-family:'Bricolage';src:url('/fonts/bricolage-latin-ext.woff2') format('woff2');font-weight:200 800;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bricolage';src:url('/fonts/bricolage-latin.woff2') format('woff2');font-weight:200 800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Instrument';font-style:italic;src:url('/fonts/instrument-italic-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+:root{--bg:#0a1630;--yuzey:#13213f;--cizgi:rgba(236,244,239,.13);--yazi:#ecf4ef;--dim:rgba(236,244,239,.6);--amber:#f0b84a;--buz:#bfe6ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--yazi);font-family:'Bricolage',system-ui,sans-serif;min-height:100vh;padding:20px 0 60px}
+.w{max-width:520px;margin:0 auto;padding:0 16px}
+.bas{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.bas svg{width:44px;height:44px;flex:none}
+.bas h1{font-size:1.2rem;font-weight:700;line-height:1.15}
+.bas p{font-size:.82rem;color:var(--dim)}
+.serit{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 10px;max-width:520px;margin:0 auto;scrollbar-width:none}
+.serit::-webkit-scrollbar{display:none}
+.slayt{flex:0 0 86%;scroll-snap-align:center;position:relative}
+.slayt canvas{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.5);background:#0d1d3a}
+.slayt .no{position:absolute;top:10px;left:10px;font-size:.72rem;font-weight:700;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:99px}
+.slayt .tek{position:absolute;bottom:10px;right:10px;font:inherit;font-size:.75rem;font-weight:700;border:0;border-radius:99px;padding:6px 11px;background:rgba(0,0,0,.6);color:#fff;cursor:pointer}
+.noktalar{display:flex;justify-content:center;gap:6px;margin:4px 0 2px}
+.noktalar i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25)}
+.noktalar i.on{background:var(--amber)}
+.btnlar{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:12px}
+.btn{font:inherit;font-weight:700;font-size:1rem;padding:15px;border-radius:14px;border:0;cursor:pointer;background:var(--amber);color:#1d1404}
+.btn.iki{background:transparent;color:var(--yazi);border:1px solid var(--cizgi)}
+.btn.buz{background:var(--buz);color:#0a1630}
+.btn[disabled]{opacity:.6;cursor:wait}
+.vnot{font-size:.8rem;color:var(--dim);margin-top:8px;line-height:1.5}
+.alan{margin-top:18px;padding-top:16px;border-top:1px solid var(--cizgi)}
+.alan>label,.alan>span{display:block;font-size:.88rem;font-weight:700;margin-bottom:8px}
+.alan small{display:block;font-size:.78rem;color:var(--dim);margin-top:7px;line-height:1.5}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--cizgi);background:var(--yuzey);color:#fff;font:inherit;font-size:1rem}
+textarea{resize:vertical;min-height:76px}
+.ikili{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.uclu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.ikili label,.uclu label{font-size:.76rem;color:var(--dim);font-weight:600;display:block}
+.ikili label input,.uclu label input,.ikili label select{margin-top:4px}
+.gun{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:16px;margin-top:10px;overflow:hidden}
+.gun summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:700}
+.gun summary::-webkit-details-marker{display:none}
+.gun summary canvas{width:40px;height:40px;flex:none}
+.gun summary .ozet{font-size:.8rem;color:var(--dim);font-weight:500;margin-left:auto;text-align:right}
+.gun .ic{padding:4px 14px 14px;display:grid;gap:10px;border-top:1px solid var(--cizgi)}
+.ikonlar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ikonlar button{font:inherit;font-size:.68rem;font-weight:600;color:var(--dim);background:rgba(255,255,255,.04);border:1px solid var(--cizgi);border-radius:12px;padding:6px 2px 7px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ikonlar button canvas{width:44px;height:44px}
+.ikonlar button.on{border-color:var(--amber);background:rgba(240,184,74,.14);color:#fff}
+.paket{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.paket button{font:inherit;font-size:.7rem;color:var(--dim);background:rgba(255,255,255,.04);border:1px solid var(--cizgi);border-radius:12px;padding:8px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.paket button canvas{width:100%;max-width:72px;aspect-ratio:1}
+.durum{font-size:.8rem;color:var(--buz);margin-top:8px;min-height:1em}
+.tik{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600}
+.tik input{accent-color:var(--amber);width:18px;height:18px}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TX994TW4PJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TX994TW4PJ');
+</script>
+</head>
+<body>
+<div class="w">
+  <div class="bas">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 88 L50 14 L86 88" fill="none" stroke="#f0b84a" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><path d="M41 32 L50 14 L59 32 L50 27 Z" fill="#f4f8f5"/><path d="M26 64 C36 57 44 70 54 63 S70 58 76 62" fill="none" stroke="#bfe6ff" stroke-width="8" stroke-linecap="round"/></svg>
+    <div><h1>Hava Durumu Carousel</h1><p>Instagram için 4:5 kaydırmalı gönderi. Yorumu sen yazarsın.</p></div>
+  </div>
+</div>
+<div class="serit" id="serit"></div>
+<div class="noktalar" id="noktalar"></div>
+<div class="w">
+  <div class="btnlar">
+    <button class="btn" id="paylas" type="button">Instagram'a gönder</button>
+    <button class="btn iki" id="indir" type="button">Hepsini indir</button>
+  </div>
+  <p class="durum" id="durum2"></p>
+  <p class="vnot">"Instagram'a gönder" tüm görselleri tek seferde paylaşım menüsüne yollar. Instagram'ı seçip <b>Gönderi</b> dersen sıralı carousel olur. Desteklemeyen tarayıcıda görseller sırayla iner, Instagram'da çoklu seçimle aynı sırada seç.</p>
+
+  <div class="alan">
+    <span>Genel</span>
+    <div class="ikili">
+      <label>Başlıktaki yer<input type="text" id="yer" maxlength="18" placeholder="Artvin"></label>
+      <label>İlk gün<input type="date" id="bas"></label>
+    </div>
+    <div class="ikili" style="margin-top:8px">
+      <label>Kaç gün
+        <select id="n"><option value="3">3 gün</option><option value="4">4 gün</option><option value="5">5 gün</option><option value="6">6 gün</option><option value="7">7 gün</option></select>
+      </label>
+      <label class="tik" style="align-self:end;padding-bottom:12px"><input type="checkbox" id="kapak"> Kapak slaytı olsun</label>
+    </div>
+    <input type="text" id="kapakNot" maxlength="90" placeholder="Kapak notu (isteğe bağlı) · örn: Hafta sonu kar geliyor" style="margin-top:8px">
+  </div>
+
+  <div class="alan">
+    <span>Tahminle doldur (isteğe bağlı)</span>
+    <div class="ikili">
+      <select id="ilce"><option value="merkez">Artvin Merkez</option><option value="ardanuc">Ardanuç</option><option value="arhavi">Arhavi</option><option value="borcka">Borçka</option><option value="hopa">Hopa</option><option value="kemalpasa">Kemalpaşa</option><option value="murgul">Murgul</option><option value="savsat">Şavşat</option><option value="yusufeli">Yusufeli</option></select>
+      <button class="btn buz" id="doldur" type="button" style="padding:12px">⛅ Doldur</button>
+    </div>
+    <p class="durum" id="durum"></p>
+    <small>Open-Meteo modelinden simge, derece, yağış ve rüzgârı yazar; yorumlarına dokunmaz. Hepsini sonra elle değiştirebilirsin. İstemezsen hiç basma, her şeyi kendin gir.</small>
+  </div>
+
+  <div class="alan">
+    <span>Günler</span>
+    <div id="gunler"></div>
+    <small>Başlık ve yorum boşsa o günün slaytında yorum kartı çıkmaz. Rüzgâr ve yağış boşsa etiketleri görünmez. Yazdıkların bu cihazda saklanır.</small>
+    <button class="btn iki" id="temizle" type="button" style="margin-top:12px;width:100%;font-size:.9rem;padding:11px">Hepsini temizle</button>
+  </div>
+
+  <div class="alan">
+    <span>Hava ikon paketi</span>
+    <div class="paket" id="paket"></div>
+    <small>Dokun: o ikon şeffaf PNG (1024 px) olarak iner. Story'de çıkartma olarak kullanabilirsin.</small>
+    <div class="btnlar">
+      <button class="btn iki" id="paketPaylas" type="button">Paylaş</button>
+      <button class="btn iki" id="paketHepsi" type="button">Hepsini indir</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+'use strict';
+var W=1080,H=1350;
+function $(i){return document.getElementById(i);}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+function p2(n){return String(n).padStart(2,'0');}
+function gs(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
+function tarih(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2],12);}
+var GUN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+var GUNK=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
+var AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+var AMBER='#f0b84a',BUZ='#bfe6ff',BEYAZ='#f4f8f5',DIM='rgba(244,248,245,.72)',SOLUK='rgba(244,248,245,.5)';
+
+/* ═════════ HAVA TÜRLERİ ═════════ */
+var TUR=[
+ {k:'gunes',ad:'Güneşli',u:'#0a4a94',a:'#3a9ae0',p:'rgba(255,190,70,.55)'},
+ {k:'azbulut',ad:'Az bulutlu',u:'#0d4a8a',a:'#4a97d2',p:'rgba(255,190,70,.4)'},
+ {k:'parcali',ad:'Parçalı bulutlu',u:'#15426f',a:'#5b8fbd',p:'rgba(255,200,90,.22)'},
+ {k:'bulut',ad:'Bulutlu',u:'#243447',a:'#5b6d82',p:null},
+ {k:'sis',ad:'Sisli',u:'#323d49',a:'#7f8c98',p:null},
+ {k:'ruzgar',ad:'Rüzgârlı',u:'#0f3a48',a:'#3c8596',p:null},
+ {k:'yagmur',ad:'Yağmurlu',u:'#0d2034',a:'#2d5674',p:null},
+ {k:'saganak',ad:'Sağanak',u:'#091727',a:'#21405c',p:null},
+ {k:'firtina',ad:'Gök gürültülü',u:'#110d27',a:'#3b2f5e',p:'rgba(255,204,51,.12)'},
+ {k:'karyagmur',ad:'Karla karışık',u:'#1e3148',a:'#5f7c99',p:null},
+ {k:'kar',ad:'Karlı',u:'#203f66',a:'#86acd1',p:null}
+];
+var TK={}; TUR.forEach(function(t){TK[t.k]=t;});
+
+/* ═════════ İKON ÇİZİMİ (her bağlamda: c) ═════════ */
+function gunes(c,cx,cy,r){
+  c.save(); c.lineCap='round'; c.strokeStyle='#ffc24a'; c.lineWidth=r*.16;
+  for(var i=0;i<8;i++){ var a=i*Math.PI/4+Math.PI/8; c.beginPath(); c.moveTo(cx+Math.cos(a)*r*1.32,cy+Math.sin(a)*r*1.32); c.lineTo(cx+Math.cos(a)*r*1.62,cy+Math.sin(a)*r*1.62); c.stroke(); }
+  var g=c.createRadialGradient(cx-r*.3,cy-r*.3,r*.1,cx,cy,r); g.addColorStop(0,'#fff1b0'); g.addColorStop(.55,'#ffcf4d'); g.addColorStop(1,'#ffa526');
+  c.shadowColor='rgba(255,170,40,.55)'; c.shadowBlur=r*.6;
+  c.beginPath(); c.arc(cx,cy,r,0,Math.PI*2); c.fillStyle=g; c.fill(); c.restore();
+}
+function bulut(c,cx,cy,w,koyu){
+  c.save();
+  var g=c.createLinearGradient(0,cy-w*.34,0,cy+w*.17);
+  if(koyu){ g.addColorStop(0,'#c3cddb'); g.addColorStop(1,'#7f8ca0'); } else { g.addColorStop(0,'#ffffff'); g.addColorStop(1,'#d3dfec'); }
+  c.fillStyle=g; c.shadowColor='rgba(0,10,30,.28)'; c.shadowBlur=w*.08; c.shadowOffsetY=w*.03;
+  c.beginPath();
+  c.arc(cx-w*.22,cy+w*.02,w*.17,0,Math.PI*2);
+  c.moveTo(cx+w*.25,cy-w*.08); c.arc(cx,cy-w*.08,w*.25,0,Math.PI*2);
+  c.moveTo(cx+w*.37,cy+w*.03); c.arc(cx+w*.22,cy+w*.03,w*.15,0,Math.PI*2);
+  if(c.roundRect){ c.roundRect(cx-w*.39,cy-w*.02,w*.78,w*.18,w*.09); } else c.rect(cx-w*.39,cy-w*.02,w*.78,w*.18);
+  c.fill('nonzero'); c.restore();
+}
+function damla(c,X,Y,r,egim){
+  c.save(); c.translate(X,Y); c.rotate(egim||0.28);
+  var g=c.createLinearGradient(0,-r*2,0,r); g.addColorStop(0,'#9fdcff'); g.addColorStop(1,'#3a9cf0');
+  c.beginPath(); c.moveTo(0,-r*2.2); c.bezierCurveTo(r*.25,-r*1.3,r,-r*.6,r,0); c.arc(0,0,r,0,Math.PI); c.bezierCurveTo(-r,-r*.6,-r*.25,-r*1.3,0,-r*2.2);
+  c.fillStyle=g; c.fill(); c.restore();
+}
+function tane(c,X,Y,r){
+  c.save(); c.translate(X,Y); c.strokeStyle='#ffffff'; c.lineCap='round'; c.lineWidth=r*.22;
+  for(var i=0;i<3;i++){ c.save(); c.rotate(i*Math.PI/3); c.beginPath(); c.moveTo(0,-r); c.lineTo(0,r);
+    c.moveTo(-r*.32,-r*.72); c.lineTo(0,-r*.45); c.lineTo(r*.32,-r*.72);
+    c.moveTo(-r*.32,r*.72); c.lineTo(0,r*.45); c.lineTo(r*.32,r*.72); c.stroke(); c.restore(); }
+  c.restore();
+}
+function simsek(c,X,Y,s){
+  c.save(); c.translate(X,Y); c.beginPath();
+  c.moveTo(s*.12,-s*.5); c.lineTo(-s*.22,s*.06); c.lineTo(0,s*.06); c.lineTo(-s*.12,s*.5); c.lineTo(s*.26,-s*.1); c.lineTo(s*.03,-s*.1); c.lineTo(s*.16,-s*.5); c.closePath();
+  var g=c.createLinearGradient(0,-s*.5,0,s*.5); g.addColorStop(0,'#fff09a'); g.addColorStop(1,'#ffb11f');
+  c.fillStyle=g; c.shadowColor='rgba(255,190,40,.6)'; c.shadowBlur=s*.25; c.fill(); c.restore();
+}
+function sisCizgi(c,cx,y,w,k){ c.save(); c.lineCap='round'; c.strokeStyle='rgba(235,242,248,.9)'; c.lineWidth=k; c.beginPath(); c.moveTo(cx-w/2,y); c.lineTo(cx+w/2,y); c.stroke(); c.restore(); }
+function ruzgarCiz(c,cx,cy,s){
+  c.save(); c.lineCap='round'; c.strokeStyle='#ffffff'; c.lineWidth=s*.065;
+  [[-.2,.62,.2,.13],[.0,.82,.12,.11],[.2,.52,.25,.09]].forEach(function(a,i){
+    var y=cy+a[0]*s, x0=cx-s*.42, x1=x0+a[1]*s*.85, r=a[3]*s;
+    c.globalAlpha=i===1?1:.85; c.beginPath(); c.moveTo(x0,y); c.lineTo(x1,y);
+    c.arc(x1,y-r,r,Math.PI/2,-Math.PI*0.75,true); c.stroke();
+  });
+  c.restore();
+}
+function ikon(c,t,cx,cy,s){
+  var w;
+  if(t==='gunes'){ gunes(c,cx,cy,s*.25); }
+  else if(t==='azbulut'){ gunes(c,cx+s*.1,cy-s*.1,s*.22); bulut(c,cx-s*.1,cy+s*.17,s*.52); }
+  else if(t==='parcali'){ gunes(c,cx+s*.15,cy-s*.15,s*.19); bulut(c,cx-s*.03,cy+s*.1,s*.8); }
+  else if(t==='bulut'){ bulut(c,cx+s*.15,cy-s*.1,s*.56,true); bulut(c,cx-s*.05,cy+s*.09,s*.8); }
+  else if(t==='sis'){ bulut(c,cx,cy-s*.12,s*.72,true); sisCizgi(c,cx-s*.04,cy+s*.17,s*.62,s*.055); sisCizgi(c,cx+s*.06,cy+s*.28,s*.5,s*.055); sisCizgi(c,cx-s*.02,cy+s*.39,s*.36,s*.055); }
+  else if(t==='ruzgar'){ ruzgarCiz(c,cx,cy,s); }
+  else {
+    var koyu=(t==='saganak'||t==='firtina');
+    w=s*.84; bulut(c,cx,cy-s*.14,w,koyu);
+    var yb=cy-s*.14+w*.16+s*.06, r=s*.048;
+    if(t==='yagmur'){ [-.2,0,.2].forEach(function(o,i){ damla(c,cx+o*s,yb+s*.08+(i%2)*s*.06,r); }); }
+    if(t==='saganak'){ [-.26,-.09,.08,.25].forEach(function(o,i){ damla(c,cx+o*s,yb+s*.07+(i%2)*s*.07,r); damla(c,cx+o*s-s*.06,yb+s*.23+(i%2)*s*.07,r*.85); }); }
+    if(t==='firtina'){ simsek(c,cx-s*.02,yb+s*.17,s*.34); damla(c,cx-s*.25,yb+s*.08,r*.9); damla(c,cx+s*.23,yb+s*.13,r*.9); }
+    if(t==='karyagmur'){ damla(c,cx-s*.2,yb+s*.09,r); tane(c,cx,yb+s*.14,s*.07); damla(c,cx+s*.2,yb+s*.09,r); }
+    if(t==='kar'){ tane(c,cx-s*.21,yb+s*.08,s*.065); tane(c,cx,yb+s*.17,s*.075); tane(c,cx+s*.21,yb+s*.08,s*.065); }
+  }
+}
+
+/* ═════════ VERİ ═════════ */
+var ILCE={merkez:['Artvin',41.1833,41.8181],hopa:['Hopa',41.3903,41.4194],arhavi:['Arhavi',41.3545,41.2975],borcka:['Borçka',41.3636,41.6792],kemalpasa:['Kemalpaşa',41.483,41.525],murgul:['Murgul',41.2756,41.5664],savsat:['Şavşat',41.2433,42.3639],ardanuc:['Ardanuç',41.1286,42.0592],yusufeli:['Yusufeli',40.8256,41.5325]};
+function bos(){ return {t:'parcali',mx:'',mn:'',yg:'',rz:'',b:'',m:''}; }
+var S={yer:'Artvin',ilce:'merkez',bas:gs(new Date()),n:5,kapak:true,kapakNot:'',g:[]};
+try{ var e=JSON.parse(ls('havaCarousel')||'null'); if(e&&e.g) S=Object.assign(S,e); }catch(e){}
+function gunlerTamam(){ while(S.g.length<7) S.g.push(bos()); }
+gunlerTamam();
+function kaydet(){ ls('havaCarousel',JSON.stringify(S)); }
+function gunTarih(i){ var d=tarih(S.bas); d.setDate(d.getDate()+i); return d; }
+function goreli(d){ var b=new Date(); b.setHours(12,0,0,0); var f=Math.round((d-b)/864e5); return f===0?'Bugün':f===1?'Yarın':''; }
+
+/* ═════════ SLAYT ÇİZİMİ ═════════ */
+function f(c,w,px,it){ c.font=(it?'italic ':'')+w+' '+px+'px '+(it?'Instrument, Georgia, serif':'Bricolage, system-ui, sans-serif'); }
+function sar(c,t,mw){ var s=[]; String(t).split('\n').forEach(function(p){ var k=p.split(' '),a=''; k.forEach(function(w){ var d=a?a+' '+w:w; if(c.measureText(d).width>mw&&a){s.push(a);a=w;} else a=d; }); s.push(a); }); return s; }
+function rr(c,X,Y,w,h,r){ c.beginPath(); if(c.roundRect) c.roundRect(X,Y,w,h,r); else c.rect(X,Y,w,h); }
+function rnd(seed){ var s=seed; return function(){ s=(s*16807)%2147483647; return (s-1)/2147483646; }; }
+function logo(c,X,Y,px){
+  var cap=px*.72, aw=cap*.98, lw=px*.135;
+  c.save(); c.lineCap='round'; c.lineJoin='round';
+  c.beginPath(); c.moveTo(X+lw/2,Y); c.lineTo(X+aw/2,Y-cap); c.lineTo(X+aw-lw/2,Y); c.strokeStyle=AMBER; c.lineWidth=lw; c.stroke();
+  c.beginPath(); c.moveTo(X+aw/2-cap*.17,Y-cap*.66); c.lineTo(X+aw/2,Y-cap-lw*.2); c.lineTo(X+aw/2+cap*.17,Y-cap*.66); c.lineTo(X+aw/2,Y-cap*.76); c.closePath(); c.fillStyle=BEYAZ; c.fill();
+  var wy=Y-cap*.34; c.beginPath(); c.moveTo(X+aw*.16,wy); c.bezierCurveTo(X+aw*.34,wy-cap*.12,X+aw*.5,wy+cap*.12,X+aw*.66,wy); c.bezierCurveTo(X+aw*.76,wy-cap*.07,X+aw*.84,wy-cap*.05,X+aw*.9,wy-cap*.01); c.strokeStyle=BUZ; c.lineWidth=lw*.6; c.stroke();
+  f(c,700,px); c.textAlign='left'; c.fillStyle=BEYAZ; c.fillText('rtvin',X+aw+px*.04,Y);
+  var tw=c.measureText('rtvin').width; f(c,400,px); c.fillStyle='rgba(244,248,245,.72)'; c.fillText('rehber',X+aw+px*.04+tw,Y);
+  c.restore();
+}
+function zemin(c,t,seed,gx,gy){
+  var T=TK[t]||TK.parcali, R=rnd(seed||7), i;
+  var g=c.createLinearGradient(0,0,W*.35,H); g.addColorStop(0,T.u); g.addColorStop(1,T.a); c.fillStyle=g; c.fillRect(0,0,W,H);
+  if(T.p){ var rg=c.createRadialGradient(gx,gy,10,gx,gy,620); rg.addColorStop(0,T.p); rg.addColorStop(1,'rgba(255,190,70,0)'); c.fillStyle=rg; c.fillRect(0,0,W,H); }
+  c.save();
+  if(t==='yagmur'||t==='saganak'||t==='firtina'||t==='karyagmur'){
+    var n=t==='saganak'?90:t==='yagmur'?60:40; c.lineCap='round';
+    for(i=0;i<n;i++){ var x0=R()*W*1.2, y0=R()*H, L=40+R()*90; c.strokeStyle='rgba(190,225,255,'+(0.06+R()*.12)+')'; c.lineWidth=2+R()*2.5; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x0-L*.32,y0+L); c.stroke(); }
+  }
+  if(t==='kar'||t==='karyagmur'){
+    for(i=0;i<(t==='kar'?120:60);i++){ c.beginPath(); c.arc(R()*W,R()*H,1.5+R()*6,0,Math.PI*2); c.fillStyle='rgba(255,255,255,'+(0.12+R()*.4)+')'; c.fill(); }
+  }
+  if(t==='sis'){ for(i=0;i<9;i++){ c.fillStyle='rgba(230,238,245,'+(0.04+R()*.05)+')'; rr(c,-100+R()*300,R()*H,W*.7+R()*500,40+R()*60,50); c.fill(); } }
+  if(t==='bulut'||t==='parcali'||t==='azbulut'){
+    c.globalAlpha=t==='bulut'?.09:.07; for(i=0;i<4;i++) bulut(c,R()*W,200+R()*(H-300),500+R()*400); c.globalAlpha=1;
+  }
+  if(t==='firtina'){ c.globalAlpha=.07; simsek(c,W*.18,H*.62,700); c.globalAlpha=1; }
+  if(t==='ruzgar'){ c.globalAlpha=.08; ruzgarCiz(c,W*.3,H*.7,900); c.globalAlpha=1; }
+  c.restore();
+  var v=c.createLinearGradient(0,H*.55,0,H); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,8,20,.45)'); c.fillStyle=v; c.fillRect(0,0,W,H);
+}
+function ust(c,sira,top){
+  logo(c,80,126,46);
+  if(top>1){ var nx=W-80, r=7, ar=24; c.textAlign='right';
+    for(var i=top-1;i>=0;i--){ c.beginPath(); c.arc(nx-(top-1-i)*ar,110,i===sira?r+1:r-1,0,Math.PI*2); c.fillStyle=i===sira?AMBER:'rgba(255,255,255,.35)'; c.fill(); } }
+}
+function alt(c,son){
+  f(c,600,32); c.textAlign='left'; c.fillStyle=SOLUK; c.fillText('artvinrehber.com',80,H-78);
+  if(!son){ c.textAlign='right'; c.fillStyle=BEYAZ; f(c,700,32); c.fillText('Kaydır  →',W-80,H-78); }
+}
+function pill(c,t,X,Y,renk,yazi){ f(c,700,34); var w=c.measureText(t).width+44; rr(c,X,Y,w,62,31); c.fillStyle=renk; c.fill(); c.fillStyle=yazi||BEYAZ; c.textAlign='left'; c.fillText(t,X+22,Y+43); return w; }
+function derece(v){ return (v===''||v==null)?'–':Math.round(+v)+'°'; }
+
+function gunSlayt(c,i,sira,top){
+  var d=S.g[i], T=TK[d.t]||TK.parcali, dt=gunTarih(i), son=sira===top-1;
+  zemin(c,d.t,(dt.getDate()*31+i*7+3),W-260,330);
+  ust(c,sira,top);
+  // gün adı + tarih
+  var gr=goreli(dt);
+  var gf=124; f(c,800,gf); while(c.measureText(GUN[dt.getDay()]).width>590&&gf>80){ gf-=4; f(c,800,gf); } c.textAlign='left'; c.fillStyle=BEYAZ; c.fillText(GUN[dt.getDay()],76,330);
+  f(c,500,46); c.fillStyle=DIM; c.fillText(dt.getDate()+' '+AY[dt.getMonth()]+(gr?'  ·  '+gr:''),80,398);
+  // ikon
+  ikon(c,d.t,W-250,300,330);
+  // sıcaklık
+  f(c,800,250); c.fillStyle=BEYAZ; c.textAlign='left'; var mx=derece(d.mx); c.fillText(mx,70,700);
+  var mw=c.measureText(mx).width;
+  f(c,600,40); c.fillStyle=DIM; c.fillText('EN YÜKSEK',84,750);
+  var nx=Math.max(70+mw+60,430);
+  f(c,700,130); c.fillStyle='rgba(244,248,245,.78)'; c.fillText(derece(d.mn),nx,690);
+  f(c,600,40); c.fillStyle=DIM; c.fillText('EN DÜŞÜK',nx+6,750);
+  // etiketler
+  var px=80, py=800;
+  px+=pill(c,T.ad,px,py,'rgba(255,255,255,.16)')+14;
+  if(d.yg!==''&&d.yg!=null) px+=pill(c,'☂ %'+Math.round(+d.yg),px,py,'rgba(120,190,255,.25)')+14;
+  if(d.rz!==''&&d.rz!=null && px<W-260) pill(c,'≋ '+Math.round(+d.rz)+' km/sa',px,py,'rgba(255,255,255,.12)');
+  // yorum kartı
+  var kx=70, ky=900, kw=W-140, kh=H-ky-140;
+  var bas=(d.b||'').trim(), met=(d.m||'').trim();
+  if(bas||met){
+    c.save(); rr(c,kx,ky,kw,kh,34); c.fillStyle='rgba(4,14,30,.34)'; c.fill(); c.strokeStyle='rgba(255,255,255,.14)'; c.lineWidth=2; c.stroke(); c.restore();
+    c.fillStyle=AMBER; rr(c,kx+40,ky+42,8,52,4); c.fill();
+    var bf=52, mf=40, bl, ml, ic=kw-110;
+    for(var k=0;k<12;k++){ f(c,700,bf); bl=bas?sar(c,bas,ic):[]; f(c,400,mf); ml=met?sar(c,met,kw-90):[];
+      var hh=bl.length*bf*1.18+(bl.length&&ml.length?18:0)+ml.length*mf*1.36; if(hh<=kh-80) break; bf-=3; mf-=2.5; }
+    var y=ky+42+bf*.84;
+    f(c,700,bf); c.fillStyle=BEYAZ; bl.forEach(function(s){ c.fillText(s,kx+68,y); y+=bf*1.18; });
+    if(bl.length) y+=18-bf*1.18+mf*1.25; else y=ky+50+mf;
+    f(c,400,mf); c.fillStyle='rgba(244,248,245,.88)'; ml.forEach(function(s,j){ c.fillText(s,(bl.length||j>0)?kx+44:kx+68,y); y+=mf*1.36; });
+  }
+  alt(c,son);
+}
+function kapakSlayt(c,top,n){
+  var t0=S.g[0].t; zemin(c,t0,99,W-180,260); ust(c,0,top);
+  f(c,800,150); c.textAlign='left'; c.fillStyle=BEYAZ;
+  var yer=(S.yer||'Artvin').trim(); var fs=150; while(c.measureText(yer).width>W-160&&fs>80){ fs-=6; f(c,800,fs); }
+  c.fillText(yer,72,330);
+  f(c,400,128,true); c.fillStyle=AMBER; c.fillText('hava durumu',78,450);
+  var d1=gunTarih(0), d2=gunTarih(n-1);
+  var ar=d1.getMonth()===d2.getMonth()? d1.getDate()+'–'+d2.getDate()+' '+AY[d2.getMonth()] : d1.getDate()+' '+AY[d1.getMonth()]+' – '+d2.getDate()+' '+AY[d2.getMonth()];
+  f(c,600,44); c.fillStyle=DIM; c.fillText(n+' günlük tahmin  ·  '+ar,80,530);
+  // gün şeridi
+  var y0=610, h=470, gap=16, cw=(W-160-gap*(n-1))/n;
+  for(var i=0;i<n;i++){
+    var d=S.g[i], dt=gunTarih(i), X=80+i*(cw+gap);
+    rr(c,X,y0,cw,h,28); c.fillStyle='rgba(4,14,30,.3)'; c.fill(); c.strokeStyle='rgba(255,255,255,.13)'; c.lineWidth=2; c.stroke();
+    c.textAlign='center'; f(c,700,n>5?32:40); c.fillStyle=BEYAZ; c.fillText(GUNK[dt.getDay()],X+cw/2,y0+68);
+    f(c,500,n>5?24:28); c.fillStyle=SOLUK; c.fillText(dt.getDate()+' '+AY[dt.getMonth()].slice(0,3),X+cw/2,y0+108);
+    ikon(c,d.t,X+cw/2,y0+215,Math.min(cw*.95,170));
+    f(c,800,n>5?50:62); c.fillStyle=BEYAZ; c.fillText(derece(d.mx),X+cw/2+6,y0+370);
+    f(c,600,n>5?32:38); c.fillStyle=DIM; c.fillText(derece(d.mn),X+cw/2+4,y0+425);
+  }
+  var not=(S.kapakNot||'').trim();
+  if(not){ f(c,400,44,true); c.textAlign='left'; c.fillStyle=BEYAZ; var ls2=sar(c,not,W-160).slice(0,2); ls2.forEach(function(s,j){ c.fillText(s,80,y0+h+80+j*54); }); }
+  alt(c,false);
+}
+
+/* ═════════ ÖNİZLEME ═════════ */
+var serit=$('serit'), KAN=[];
+function sayi(){ return Math.max(3,Math.min(7,+S.n||5)); }
+function ciz(){
+  var n=sayi(), top=n+(S.kapak?1:0);
+  while(KAN.length<top){ var d=document.createElement('div'); d.className='slayt'; var cv=document.createElement('canvas'); cv.width=W; cv.height=H; var no=document.createElement('span'); no.className='no'; var b=document.createElement('button'); b.className='tek'; b.type='button'; b.textContent='⬇ İndir';
+    d.appendChild(cv); d.appendChild(no); d.appendChild(b); serit.appendChild(d); (function(k){ b.addEventListener('click',function(){ tekIndir(k); }); })(KAN.length); KAN.push(d); }
+  KAN.forEach(function(d,k){ d.hidden=k>=top; });
+  var no=$('noktalar'); no.innerHTML=''; for(var k=0;k<top;k++){ no.appendChild(document.createElement('i')); }
+  for(k=0;k<top;k++){
+    var c=KAN[k].querySelector('canvas').getContext('2d'); c.clearRect(0,0,W,H);
+    if(S.kapak&&k===0){ kapakSlayt(c,top,n); KAN[k].querySelector('.no').textContent='Kapak'; }
+    else { var gi=k-(S.kapak?1:0); gunSlayt(c,gi,k,top); KAN[k].querySelector('.no').textContent=(k+1)+' / '+top; }
+  }
+  noktaGuncel();
+}
+function noktaGuncel(){ var top=sayi()+(S.kapak?1:0), w=KAN[0]?KAN[0].offsetWidth+12:1, k=Math.round(serit.scrollLeft/w); [].forEach.call($('noktalar').children,function(e,j){ e.className=j===k?'on':''; }); }
+serit.addEventListener('scroll',function(){ requestAnimationFrame(noktaGuncel); },{passive:true});
+var zam=null; function sonra(){ clearTimeout(zam); zam=setTimeout(function(){ kaydet(); ciz(); },120); }
+
+/* ═════════ FORM ═════════ */
+function kucukIkon(t,px){ var cv=document.createElement('canvas'); cv.width=cv.height=px*2; ikon(cv.getContext('2d'),t,px,px,px*1.7); return cv; }
+function ozetMetin(i){ var d=S.g[i]; return (TK[d.t]||TK.parcali).ad+'  ·  '+derece(d.mx)+' / '+derece(d.mn); }
+function formKur(){
+  var kap=$('gunler'), acik=[].map.call(kap.children,function(e){return e.open;}); if(!acik.length) acik=[true]; kap.innerHTML=''; var n=sayi();
+  for(var i=0;i<n;i++)(function(i){
+    var d=S.g[i], dt=gunTarih(i), det=document.createElement('details'); det.className='gun'; if(acik[i]) det.open=true;
+    var sm=document.createElement('summary'); var ik=kucukIkon(d.t,40); sm.appendChild(ik);
+    var ad=document.createElement('span'); ad.textContent=GUN[dt.getDay()]+', '+dt.getDate()+' '+AY[dt.getMonth()]; sm.appendChild(ad);
+    var oz=document.createElement('span'); oz.className='ozet'; oz.textContent=ozetMetin(i); sm.appendChild(oz); det.appendChild(sm);
+    var ic=document.createElement('div'); ic.className='ic';
+    var ikl=document.createElement('div'); ikl.className='ikonlar';
+    TUR.forEach(function(t){ var b=document.createElement('button'); b.type='button'; b.appendChild(kucukIkon(t.k,44)); var s=document.createElement('span'); s.textContent=t.ad; b.appendChild(s); if(t.k===d.t) b.className='on';
+      b.addEventListener('click',function(){ d.t=t.k; [].forEach.call(ikl.children,function(z){z.className='';}); b.className='on'; var yeni=kucukIkon(t.k,40); sm.replaceChild(yeni,sm.firstChild); oz.textContent=ozetMetin(i); sonra(); }); ikl.appendChild(b); });
+    ic.appendChild(ikl);
+    var u=document.createElement('div'); u.className='uclu';
+    [['mx','En yüksek °C'],['mn','En düşük °C'],['yg','Yağış %']].forEach(function(a){ var l=document.createElement('label'); l.textContent=a[1]; var inp=document.createElement('input'); inp.type='number'; inp.inputMode='numeric'; inp.value=d[a[0]]; inp.addEventListener('input',function(){ d[a[0]]=inp.value; oz.textContent=ozetMetin(i); sonra(); }); l.appendChild(inp); u.appendChild(l); });
+    ic.appendChild(u);
+    var rl=document.createElement('label'); rl.style.cssText='font-size:.76rem;color:var(--dim);font-weight:600'; rl.textContent='Rüzgâr km/sa (boş bırakılabilir)'; var ri=document.createElement('input'); ri.type='number'; ri.inputMode='numeric'; ri.value=d.rz; ri.style.marginTop='4px'; ri.addEventListener('input',function(){ d.rz=ri.value; sonra(); }); rl.appendChild(ri); ic.appendChild(rl);
+    var bi=document.createElement('input'); bi.type='text'; bi.maxLength=60; bi.placeholder='Başlık · örn: Öğleden sonra sağanak bekliyorum'; bi.value=d.b; bi.addEventListener('input',function(){ d.b=bi.value; sonra(); }); ic.appendChild(bi);
+    var ta=document.createElement('textarea'); ta.maxLength=320; ta.placeholder='Yorumun · örn: Sabah serin ve açık. Öğleden sonra bulutlanma artıyor, akşama doğru Çoruh vadisinde yağmur bekliyorum.'; ta.value=d.m; ta.addEventListener('input',function(){ d.m=ta.value; sonra(); }); ic.appendChild(ta);
+    det.appendChild(ic); kap.appendChild(det);
+  })(i);
+}
+function genelForm(){
+  $('yer').value=S.yer; $('bas').value=S.bas; $('n').value=String(sayi()); $('kapak').checked=!!S.kapak; $('kapakNot').value=S.kapakNot||''; $('ilce').value=S.ilce||'merkez';
+  $('yer').addEventListener('input',function(){ S.yer=this.value; sonra(); });
+  $('kapakNot').addEventListener('input',function(){ S.kapakNot=this.value; sonra(); });
+  $('kapak').addEventListener('change',function(){ S.kapak=this.checked; kaydet(); ciz(); });
+  $('n').addEventListener('change',function(){ S.n=+this.value; kaydet(); formKur(); ciz(); });
+  $('bas').addEventListener('change',function(){ if(!this.value) return; S.bas=this.value; kaydet(); formKur(); ciz(); });
+  $('ilce').addEventListener('change',function(){ S.ilce=this.value; kaydet(); });
+}
+
+/* ═════════ TAHMİNİ DOLDUR (Open-Meteo) ═════════ */
+function wmo(k){ if(k===0) return 'gunes'; if(k===1) return 'azbulut'; if(k===2) return 'parcali'; if(k===3) return 'bulut'; if(k===45||k===48) return 'sis';
+  if(k>=51&&k<=57) return 'yagmur'; if(k===61||k===63||k===80||k===81) return 'yagmur'; if(k===65||k===82) return 'saganak'; if(k===66||k===67) return 'karyagmur';
+  if((k>=71&&k<=77)||k===85||k===86) return 'kar'; if(k>=95) return 'firtina'; return 'parcali'; }
+$('doldur').addEventListener('click',function(){
+  var b=this, il=ILCE[S.ilce]||ILCE.merkez; b.disabled=true; $('durum').textContent='Tahmin alınıyor…';
+  var u='https://api.open-meteo.com/v1/forecast?latitude='+il[1]+'&longitude='+il[2]+'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Europe%2FIstanbul&forecast_days=16';
+  fetch(u).then(function(r){ return r.json(); }).then(function(j){
+    var D=j.daily, n=sayi(), dolu=0;
+    for(var i=0;i<n;i++){ var k=D.time.indexOf(gs(gunTarih(i))); if(k<0) continue; var d=S.g[i];
+      d.t=wmo(D.weather_code[k]); d.mx=Math.round(D.temperature_2m_max[k]); d.mn=Math.round(D.temperature_2m_min[k]);
+      d.yg=D.precipitation_probability_max[k]==null?'':D.precipitation_probability_max[k]; d.rz=D.wind_speed_10m_max[k]==null?'':Math.round(D.wind_speed_10m_max[k]); dolu++; }
+    kaydet(); formKur(); ciz();
+    $('durum').textContent=dolu?dolu+' gün dolduruldu ('+il[0]+'). Simge, derece ve yağış yüzdesini dilediğin gibi değiştirebilirsin, yorumlarına dokunulmadı.':'Bu tarihler için tahmin yok (en fazla 16 gün ileri).';
+  }).catch(function(){ $('durum').textContent='Tahmin alınamadı, bağlantıyı kontrol et.'; }).then(function(){ b.disabled=false; });
+});
+$('temizle').addEventListener('click',function(){ if(!confirm('Tüm günlerdeki yazılar, dereceler ve simgeler silinsin mi?')) return; S.g=[]; gunlerTamam(); kaydet(); formKur(); ciz(); });
+
+/* ═════════ İNDİR / PAYLAŞ ═════════ */
+function blobAl(cv,tip){ return new Promise(function(ok){ cv.toBlob(ok,tip||'image/jpeg',.94); }); }
+function indir(b,ad){ var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=ad; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); },4000); }
+function bekle(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+function dosyaAdi(k){ return 'artvin-hava-'+S.bas+'-'+(k+1)+'.jpg'; }
+function tekIndir(k){ blobAl(KAN[k].querySelector('canvas')).then(function(b){ indir(b,dosyaAdi(k)); }); }
+function hepsiBlob(){ var top=sayi()+(S.kapak?1:0), p=[]; for(var k=0;k<top;k++) p.push(blobAl(KAN[k].querySelector('canvas'))); return Promise.all(p); }
+$('indir').addEventListener('click',function(){ var b=this; b.disabled=true; hepsiBlob().then(function(L){ return L.reduce(function(p,bl,k){ return p.then(function(){ indir(bl,dosyaAdi(k)); return bekle(450); }); },Promise.resolve()); }).then(function(){ b.disabled=false; }); });
+$('paylas').addEventListener('click',function(){
+  hepsiBlob().then(function(L){ var fl=L.map(function(b,k){ return new File([b],dosyaAdi(k),{type:'image/jpeg'}); });
+    if(navigator.canShare&&navigator.canShare({files:fl})) navigator.share({files:fl}).catch(function(){});
+    else { $('durum2').textContent='Bu tarayıcı toplu paylaşımı desteklemiyor, görseller indiriliyor.'; $('indir').click(); } });
+});
+
+/* ═════════ İKON PAKETİ ═════════ */
+function ikonBlob(t,px){ var cv=document.createElement('canvas'); cv.width=cv.height=px; ikon(cv.getContext('2d'),t,px/2,px/2+px*.02,px*.92); return blobAl(cv,'image/png'); }
+function paketKur(){ var p=$('paket'); TUR.forEach(function(t){ var b=document.createElement('button'); b.type='button'; b.title=t.ad+' · PNG indir'; b.appendChild(kucukIkon(t.k,72)); var s=document.createElement('span'); s.textContent=t.ad; b.appendChild(s);
+  b.addEventListener('click',function(){ ikonBlob(t.k,1024).then(function(bl){ indir(bl,'hava-ikon-'+t.k+'.png'); }); }); p.appendChild(b); }); }
+$('paketHepsi').addEventListener('click',function(){ var b=this; b.disabled=true; TUR.reduce(function(p,t){ return p.then(function(){ return ikonBlob(t.k,1024); }).then(function(bl){ indir(bl,'hava-ikon-'+t.k+'.png'); return bekle(400); }); },Promise.resolve()).then(function(){ b.disabled=false; }); });
+$('paketPaylas').addEventListener('click',function(){ Promise.all(TUR.map(function(t){ return ikonBlob(t.k,1024); })).then(function(L){ var fl=L.map(function(b,k){ return new File([b],'hava-ikon-'+TUR[k].k+'.png',{type:'image/png'}); }); if(navigator.canShare&&navigator.canShare({files:fl})) navigator.share({files:fl}).catch(function(){}); else $('paketHepsi').click(); }); });
+
+/* ═════════ BAŞLAT ═════════ */
+var fontP=document.fonts?Promise.all(['400','500','600','700','800'].map(function(w){ return document.fonts.load(w+' 40px Bricolage','ğüşıöçİ°–'); }).concat([document.fonts.load('italic 400 40px Instrument','hava durumu')])):Promise.resolve();
+genelForm(); formKur(); paketKur();
+Promise.race([fontP,bekle(2500)]).then(ciz);
+})();
+</script>
+</body>
+</html>
