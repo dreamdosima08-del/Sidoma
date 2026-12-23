@@ -1,7 +1,7 @@
 {
  "kaynak": "Open-Meteo geçmiş hava arşivi (ECMWF ERA5 / ERA5-Land yeniden analiz)",
  "yontem": "Saatlik yağış ve noktanın rakımına göre düzeltilmiş sıcaklık; sıcaklık 1 °C ve altındaysa yağış kar sayıldı. Günde en az 1 mm kar suyu (~1 cm taze kar) düşen gün \"karlı gün\".",
- "olusturma": "2026-10-08",
+ "olusturma": "2026-12-23",
  "kislar": [
   "2016-2017",
   "2017-2018",
@@ -38,7 +38,7 @@
      "karli_gun": 32,
      "toplam_kar_cm": 196,
      "en_karli_ay": "Aralık",
-     "ayazli_gun": 88
+     "ayazli_gun": 89
     },
     {
      "kis": "2017-2018",
@@ -47,7 +47,7 @@
      "karli_gun": 9,
      "toplam_kar_cm": 54,
      "en_karli_ay": "Aralık",
-     "ayazli_gun": 15
+     "ayazli_gun": 16
     },
     {
      "kis": "2018-2019",
@@ -56,7 +56,7 @@
      "karli_gun": 6,
      "toplam_kar_cm": 24,
      "en_karli_ay": "Ocak",
-     "ayazli_gun": 26
+     "ayazli_gun": 27
     },
     {
      "kis": "2019-2020",
@@ -65,7 +65,7 @@
      "karli_gun": 11,
      "toplam_kar_cm": 67,
      "en_karli_ay": "Şubat",
-     "ayazli_gun": 24
+     "ayazli_gun": 26
     },
     {
      "kis": "2020-2021",
@@ -74,7 +74,7 @@
      "karli_gun": 12,
      "toplam_kar_cm": 50,
      "en_karli_ay": "Ocak",
-     "ayazli_gun": 22
+     "ayazli_gun": 23
     },
     {
      "kis": "2021-2022",
@@ -83,7 +83,7 @@
      "karli_gun": 26,
      "toplam_kar_cm": 178,
      "en_karli_ay": "Ocak",
-     "ayazli_gun": 63
+     "ayazli_gun": 65
     },
     {
      "kis": "2022-2023",
@@ -101,7 +101,7 @@
      "karli_gun": 4,
      "toplam_kar_cm": 30,
      "en_karli_ay": "Aralık",
-     "ayazli_gun": 22
+     "ayazli_gun": 23
     },
     {
      "kis": "2024-2025",
@@ -110,7 +110,7 @@
      "karli_gun": 20,
      "toplam_kar_cm": 153,
      "en_karli_ay": "Şubat",
-     "ayazli_gun": 99
+     "ayazli_gun": 100
     },
     {
      "kis": "2025-2026",
@@ -119,23 +119,23 @@
      "karli_gun": 14,
      "toplam_kar_cm": 64,
      "en_karli_ay": "Ocak",
-     "ayazli_gun": 57
+     "ayazli_gun": 58
     }
    ]
   },
   "kafkasor": {
    "ad": "Kafkasör",
    "rakim": 1250,
-   "lat": 41.195,
-   "lon": 41.735,
+   "lat": 41.1638,
+   "lon": 41.7937,
    "model_rakimi": 1250.0,
    "ozet": {
-    "ort_ilk_kar": "11-13",
+    "ort_ilk_kar": "11-14",
     "en_erken_ilk_kar": "2024-10-21",
-    "en_gec_ilk_kar": "2022-12-05",
-    "ort_son_kar": "04-13",
-    "ort_karli_gun": 49.8,
-    "ort_toplam_kar_cm": 442,
+    "en_gec_ilk_kar": "2022-12-20",
+    "ort_son_kar": "04-16",
+    "ort_karli_gun": 48.2,
+    "ort_toplam_kar_cm": 382,
     "karsiz_kis": 0
    },
    "kislar": [
@@ -143,91 +143,91 @@
      "kis": "2016-2017",
      "ilk_kar": "2016-10-31",
      "son_kar": "2017-04-25",
-     "karli_gun": 66,
-     "toplam_kar_cm": 607,
+     "karli_gun": 60,
+     "toplam_kar_cm": 536,
      "en_karli_ay": "Aralık",
-     "ayazli_gun": 136
+     "ayazli_gun": 148
     },
     {
      "kis": "2017-2018",
-     "ilk_kar": "2017-11-01",
+     "ilk_kar": "2017-11-02",
      "son_kar": "2018-04-03",
-     "karli_gun": 44,
-     "toplam_kar_cm": 356,
-     "en_karli_ay": "Aralık",
-     "ayazli_gun": 96
+     "karli_gun": 47,
+     "toplam_kar_cm": 311,
+     "en_karli_ay": "Ocak",
+     "ayazli_gun": 123
     },
     {
      "kis": "2018-2019",
      "ilk_kar": "2018-11-14",
      "son_kar": "2019-04-22",
-     "karli_gun": 58,
-     "toplam_kar_cm": 406,
+     "karli_gun": 57,
+     "toplam_kar_cm": 310,
      "en_karli_ay": "Mart",
-     "ayazli_gun": 112
+     "ayazli_gun": 141
     },
     {
      "kis": "2019-2020",
      "ilk_kar": "2019-11-02",
      "son_kar": "2020-04-23",
-     "karli_gun": 39,
-     "toplam_kar_cm": 337,
-     "en_karli_ay": "Şubat",
-     "ayazli_gun": 98
+     "karli_gun": 38,
+     "toplam_kar_cm": 283,
+     "en_karli_ay": "Ocak",
+     "ayazli_gun": 132
     },
     {
      "kis": "2020-2021",
      "ilk_kar": "2020-11-22",
-     "son_kar": "2021-04-10",
-     "karli_gun": 49,
-     "toplam_kar_cm": 322,
+     "son_kar": "2021-05-10",
+     "karli_gun": 48,
+     "toplam_kar_cm": 287,
      "en_karli_ay": "Mart",
-     "ayazli_gun": 104
+     "ayazli_gun": 129
     },
     {
      "kis": "2021-2022",
      "ilk_kar": "2021-11-10",
      "son_kar": "2022-04-13",
-     "karli_gun": 60,
-     "toplam_kar_cm": 519,
+     "karli_gun": 50,
+     "toplam_kar_cm": 426,
      "en_karli_ay": "Mart",
-     "ayazli_gun": 125
+     "ayazli_gun": 148
     },
     {
      "kis": "2022-2023",
-     "ilk_kar": "2022-12-05",
+     "ilk_kar": "2022-12-20",
      "son_kar": "2023-03-31",
-     "karli_gun": 33,
-     "toplam_kar_cm": 326,
+     "karli_gun": 29,
+     "toplam_kar_cm": 307,
      "en_karli_ay": "Şubat",
-     "ayazli_gun": 94
+     "ayazli_gun": 113
     },
     {
      "kis": "2023-2024",
      "ilk_kar": "2023-11-20",
-     "son_kar": "2024-03-27",
-     "karli_gun": 40,
-     "toplam_kar_cm": 453,
+     "son_kar": "2024-03-26",
+     "karli_gun": 41,
+     "toplam_kar_cm": 409,
      "en_karli_ay": "Ocak",
-     "ayazli_gun": 98
+     "ayazli_gun": 113
     },
     {
      "kis": "2024-2025",
      "ilk_kar": "2024-10-21",
      "son_kar": "2025-04-15",
      "karli_gun": 56,
-     "toplam_kar_cm": 610,
+     "toplam_kar_cm": 518,
      "en_karli_ay": "Aralık",
-     "ayazli_gun": 131
+     "ayazli_gun": 143
     },
     {
      "kis": "2025-2026",
-     "ilk_kar": "2025-12-02",
+     "ilk_kar": "2025-12-01",
      "son_kar": "2026-04-24",
-     "karli_gun": 53,
-     "toplam_kar_cm": 487,
+     "karli_gun": 56,
+     "toplam_kar_cm": 433,
      "en_karli_ay": "Aralık",
-     "ayazli_gun": 99
+     "ayazli_gun": 104
     }
    ]
   },
@@ -254,7 +254,7 @@
      "karli_gun": 42,
      "toplam_kar_cm": 250,
      "en_karli_ay": "Aralık",
-     "ayazli_gun": 129
+     "ayazli_gun": 131
     },
     {
      "kis": "2017-2018",
@@ -263,7 +263,7 @@
      "karli_gun": 17,
      "toplam_kar_cm": 158,
      "en_karli_ay": "Aralık",
-     "ayazli_gun": 88
+     "ayazli_gun": 89
     },
     {
      "kis": "2018-2019",
@@ -272,7 +272,7 @@
      "karli_gun": 23,
      "toplam_kar_cm": 132,
      "en_karli_ay": "Mart",
-     "ayazli_gun": 97
+     "ayazli_gun": 99
     },
     {
      "kis": "2019-2020",
@@ -281,7 +281,7 @@
      "karli_gun": 21,
      "toplam_kar_cm": 128,
      "en_karli_ay": "Şubat",
-     "ayazli_gun": 98
+     "ayazli_gun": 99
     },
     {
      "kis": "2020-2021",
@@ -290,7 +290,7 @@
      "karli_gun": 28,
      "toplam_kar_cm": 126,
      "en_karli_ay": "Şubat",
-     "ayazli_gun": 103
+     "ayazli_gun": 108
     },
     {
      "kis": "2021-2022",
@@ -299,7 +299,7 @@
      "karli_gun": 40,
      "toplam_kar_cm": 282,
      "en_karli_ay": "Ocak",
-     "ayazli_gun": 123
+     "ayazli_gun": 126
     },
     {
      "kis": "2022-2023",
@@ -308,7 +308,7 @@
      "karli_gun": 20,
      "toplam_kar_cm": 158,
      "en_karli_ay": "Şubat",
-     "ayazli_gun": 88
+     "ayazli_gun": 89
     },
     {
      "kis": "2023-2024",
@@ -317,7 +317,7 @@
      "karli_gun": 20,
      "toplam_kar_cm": 149,
      "en_karli_ay": "Ocak",
-     "ayazli_gun": 98
+     "ayazli_gun": 99
     },
     {
      "kis": "2024-2025",
@@ -326,7 +326,7 @@
      "karli_gun": 38,
      "toplam_kar_cm": 336,
      "en_karli_ay": "Şubat",
-     "ayazli_gun": 136
+     "ayazli_gun": 139
     },
     {
      "kis": "2025-2026",
@@ -335,7 +335,7 @@
      "karli_gun": 33,
      "toplam_kar_cm": 197,
      "en_karli_ay": "Ocak",
-     "ayazli_gun": 90
+     "ayazli_gun": 95
     }
    ]
   },
@@ -362,7 +362,7 @@
      "karli_gun": 80,
      "toplam_kar_cm": 390,
      "en_karli_ay": "Aralık",
-     "ayazli_gun": 219
+     "ayazli_gun": 220
     },
     {
      "kis": "2017-2018",
@@ -371,7 +371,7 @@
      "karli_gun": 81,
      "toplam_kar_cm": 560,
      "en_karli_ay": "Ekim",
-     "ayazli_gun": 204
+     "ayazli_gun": 205
     },
     {
      "kis": "2018-2019",
@@ -380,7 +380,7 @@
      "karli_gun": 83,
      "toplam_kar_cm": 436,
      "en_karli_ay": "Aralık",
-     "ayazli_gun": 203
+     "ayazli_gun": 204
     },
     {
      "kis": "2019-2020",
@@ -389,7 +389,7 @@
      "karli_gun": 69,
      "toplam_kar_cm": 410,
      "en_karli_ay": "Şubat",
-     "ayazli_gun": 204
+     "ayazli_gun": 206
     },
     {
      "kis": "2020-2021",
@@ -398,7 +398,7 @@
      "karli_gun": 71,
      "toplam_kar_cm": 389,
      "en_karli_ay": "Mart",
-     "ayazli_gun": 184
+     "ayazli_gun": 186
     },
     {
      "kis": "2021-2022",
@@ -407,7 +407,7 @@
      "karli_gun": 88,
      "toplam_kar_cm": 478,
      "en_karli_ay": "Mart",
-     "ayazli_gun": 221
+     "ayazli_gun": 222
     },
     {
      "kis": "2022-2023",
@@ -416,7 +416,7 @@
      "karli_gun": 86,
      "toplam_kar_cm": 513,
      "en_karli_ay": "Şubat",
-     "ayazli_gun": 211
+     "ayazli_gun": 213
     },
     {
      "kis": "2023-2024",
@@ -425,7 +425,7 @@
      "karli_gun": 86,
      "toplam_kar_cm": 689,
      "en_karli_ay": "Şubat",
-     "ayazli_gun": 209
+     "ayazli_gun": 211
     },
     {
      "kis": "2024-2025",
@@ -434,7 +434,7 @@
      "karli_gun": 76,
      "toplam_kar_cm": 526,
      "en_karli_ay": "Aralık",
-     "ayazli_gun": 209
+     "ayazli_gun": 210
     },
     {
      "kis": "2025-2026",
@@ -443,7 +443,7 @@
      "karli_gun": 103,
      "toplam_kar_cm": 620,
      "en_karli_ay": "Nisan",
-     "ayazli_gun": 219
+     "ayazli_gun": 220
     }
    ]
   }
