@@ -74,7 +74,7 @@ kart.querySelector('.ie-nasil').onclick=function(){
 };
 function goster(){
   var c=document.getElementById('cerezBanner');
-  if(c&&c.style.display!=='none'&&c.offsetParent!==null){ setTimeout(goster,4000); return; }
+  if(c&&getComputedStyle(c).display!=='none'){ setTimeout(goster,4000); return; }
   document.body.appendChild(kart); requestAnimationFrame(function(){ requestAnimationFrame(function(){ kart.classList.add('acik'); }); });
 }
 setTimeout(goster,6000);

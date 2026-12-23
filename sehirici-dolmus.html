@@ -61,7 +61,7 @@ a{color:var(--cor)}
 .lede{color:var(--mut);font-size:16px;max-width:52ch;margin:0 auto}
 .clock{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 14px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:13.5px;color:var(--mut);box-shadow:var(--sh)}
 .clock b{color:var(--ink);font-family:"JetBrains Mono";font-size:14px}
-.live{width:7px;height:7px;border-radius:50%;background:#22A06B;box-shadow:0 0 0 0 rgba(34,160,107,.6);animation:p 2.2s infinite}
+.live{width:7px;height:7px;border-radius:50%;background:#22A06B;box-shadow:0 0 0 0 rgba(34,160,107,.6);animation:p 2.2s 5}
 @keyframes p{70%{box-shadow:0 0 0 8px rgba(34,160,107,0)}100%{box-shadow:0 0 0 0 rgba(34,160,107,0)}}
 
 /* ---- signature: hat haritasi ---- */
@@ -314,7 +314,7 @@ footer a{font-weight:600;text-decoration:none}
 .foto-wrap figcaption{font-size:.68rem;color:rgba(255,255,255,.45);text-align:center;padding:.5rem;background:rgba(0,0,0,.2)}
 
 /* ═══ FLOATING INSTAGRAM BUTONU (sabit, kaydırdıkça takip eder) ═══ */
-#igFloat{position:fixed;bottom:1.5rem;left:1rem;z-index:495;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(220,39,67,.4);text-decoration:none;transition:.2s;animation:igNabiz 2.5s ease-in-out infinite}
+#igFloat{position:fixed;bottom:1.5rem;left:1rem;z-index:495;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(220,39,67,.4);text-decoration:none;transition:.2s;animation:igNabiz 2.5s ease-in-out 2}
 #igFloat:hover{transform:scale(1.1)}
 #igFloat svg{width:26px;height:26px}
 @keyframes igNabiz{0%,100%{box-shadow:0 4px 16px rgba(220,39,67,.4)}50%{box-shadow:0 4px 24px rgba(220,39,67,.7)}}

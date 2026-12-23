@@ -16,6 +16,6 @@ jobs:
       - run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add veri/kis-gecmis.json veri/mgm-artvin-istatistik.html 2>/dev/null || git add veri/kis-gecmis.json
+          git add veri/kis-gecmis.json
           git commit -m "Geçmiş kışlar verisi güncellendi" || echo "değişiklik yok"
           git pull --rebase origin main && git push

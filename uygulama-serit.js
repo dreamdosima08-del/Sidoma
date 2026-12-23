@@ -5,6 +5,7 @@
   try {
     var ua = navigator.userAgent || '';
     if (!/Android/i.test(ua)) return;
+    if (document.getElementById('pwa-banner')) return; // ana sayfanın kendi Play bandı var, ikisi üst üste çıkmasın
     if (/ArtvinRehberApp|; wv\)/i.test(ua)) return;
     try { if ((document.referrer || '').indexOf('android-app://') === 0) sessionStorage.setItem('ar_twa', '1'); if (sessionStorage.getItem('ar_twa')) return; } catch (e) {}
     if (window.matchMedia && matchMedia('(display-mode: standalone)').matches) return;

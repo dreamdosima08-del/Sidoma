@@ -7,42 +7,25 @@ try {
   firebase.messaging(); // bildirimi gösterme ve tıklayınca sayfayı açma işini SDK yapar
 } catch (e) { /* bildirim altyapısı yüklenemezse site normal çalışmaya devam eder */ }
 
-const CACHE_NAME = 'artvinrehber-v86';
+const CACHE_NAME = 'artvinrehber-v87';
+const GORSEL = 'artvinrehber-gorsel-v1';
+const GORSEL_SINIR = 80;
+// İlk ziyarette yalnız yolda en çok lazım olan sayfalar iner; kalanı gezildikçe kaydedilir.
 const URLS = [
   '/',
-  '/index.html',
   '/manifest.json',
-  // En çok ziyaret edilen / en kritik sayfalar - internet yokken de açılsın
   '/havas.html',
   '/dolmus.html',
-  '/taksi.html',
+  '/sehirici-dolmus.html',
   '/eczane-rehber.html',
-  '/oteller.html',
-  '/hava.html',
-  '/namaz.html',
-  '/artvinmetre.html',
-  '/artvin-rakim-altimetre.html',
-  '/artvin-harita.html',
-  '/artvin-mesafe.html',
-  '/gezi.html',
-  '/blog19.html',
-  '/artvin-ilceleri.html',
-  '/blog18.html',
-  '/acu-tercih-rehberi.html',
-  '/sehirici-dolmus.html'
+  '/taksi.html'
 ];
 
 self.addEventListener('install', function(e) {
   e.waitUntil(
     caches.open(CACHE_NAME).then(function(cache) {
-      // Tek tek dene - listedeki bir sayfa 404 olsa bile digerleri onbelleklensin
-      return Promise.allSettled(
-        URLS.map(function(url) {
-          return cache.add(url).catch(function(err) {
-            console.log('Onbelleklenemedi:', url, err);
-          });
-        })
-      );
+      // Tek tek dene: biri alınamasa bile diğerleri kaydedilsin
+      return Promise.allSettled(URLS.map(function(url) { return cache.add(url); }));
     })
   );
   self.skipWaiting();
@@ -51,37 +34,49 @@ self.addEventListener('install', function(e) {
 self.addEventListener('activate', function(e) {
   e.waitUntil(
     caches.keys().then(function(keys) {
-      return Promise.all(
-        keys.filter(function(key) {
-          return key !== CACHE_NAME;
-        }).map(function(key) {
-          return caches.delete(key);
-        })
-      );
+      return Promise.all(keys.filter(function(key) {
+        return key !== CACHE_NAME && key !== GORSEL;
+      }).map(function(key) { return caches.delete(key); }));
     })
   );
   self.clients.claim();
 });
 
-// NETWORK-FIRST: Once internetten guncel halini cek, internet yoksa cache kullan
-self.addEventListener('fetch', function(e) {
-  if (e.request.method !== 'GET') return;
+function kaydet(ad, istek, cevap, sinir) {
+  if (!cevap || cevap.status !== 200 || cevap.type !== 'basic') return Promise.resolve();
+  var kopya = cevap.clone();
+  return caches.open(ad).then(function(c) {
+    return c.put(istek, kopya).then(function() {
+      if (!sinir) return;
+      return c.keys().then(function(k) { // en eskileri at, telefonda yer kaplamasın
+        return Promise.all(k.slice(0, Math.max(0, k.length - sinir)).map(function(x) { return c.delete(x); }));
+      });
+    });
+  }).catch(function() {});
+}
 
-  // HTML sayfalari icin her zaman network-first
+self.addEventListener('fetch', function(e) {
+  var r = e.request;
+  if (r.method !== 'GET' || r.headers.has('range')) return;
+  if (new URL(r.url).origin !== self.location.origin) return; // hava, kur, reklam vb. dış istekler doğrudan gitsin
+
+  // Görsel ve yazı tipi: kayıtlıysa hemen göster, arkada tazele
+  if (r.destination === 'image' || r.destination === 'font') {
+    e.respondWith(caches.match(r).then(function(kayitli) {
+      var ag = fetch(r).then(function(c) { e.waitUntil(kaydet(GORSEL, r, c, GORSEL_SINIR)); return c; });
+      if (kayitli) { e.waitUntil(ag.catch(function() {})); return kayitli; }
+      return ag;
+    }));
+    return;
+  }
+
+  // Sayfa, kod ve veri: önce internet, yoksa kayıtlı hali
   e.respondWith(
-    fetch(e.request).then(function(response) {
-      // Basarili cevap geldiyse cache'i guncelle
-      if (response && response.status === 200 && response.type === 'basic') {
-        var clone = response.clone();
-        caches.open(CACHE_NAME).then(function(cache) {
-          cache.put(e.request, clone);
-        });
-      }
-      return response;
-    }).catch(function() {
-      // Internet yoksa cache'den ver
-      return caches.match(e.request).then(function(cached) {
-        return cached || caches.match('/index.html');
+    fetch(r).then(function(c) { e.waitUntil(kaydet(CACHE_NAME, r, c)); return c; }).catch(function() {
+      return caches.match(r).then(function(k) {
+        if (k) return k;
+        if (r.mode === 'navigate') return caches.match(r, { ignoreSearch: true }).then(function(s) { return s || caches.match('/'); });
+        return Response.error(); // veri yerine ana sayfa verme
       });
     })
   );

@@ -14,10 +14,10 @@
     { id: 'hatila', ad: 'Hatila Cam Seyir Terası', ilce: 'Merkez', tip: 'seyir', lat: 41.1858, lon: 41.7339, el: 490, foto: 'hatila-vadisi-cam-seyir-terasi', gezi: 'hatila-vadisi-cam-seyir-terasi' },
     { id: 'atatepe', ad: 'Atatepe', ilce: 'Merkez', tip: 'seyir', lat: 41.1833, lon: 41.8181, el: null, yak: true, gezi: 'atatepe' },
     { id: 'deriner', ad: 'Deriner Barajı Seyir Terası', ilce: 'Merkez', tip: 'seyir', lat: 41.1697, lon: 41.8703, el: null, foto: 'deriner-baraji-seyir-terasi', gezi: 'deriner-baraji-seyir-terasi' },
-    { id: 'kafkasor', ad: 'Kafkasör Yaylası', ilce: 'Merkez', tip: 'yayla', lat: 41.1833, lon: 41.8181, el: 1250, yak: true, foto: 'kafkasor-yaylasi-ve-kent-ormani', gezi: 'kafkasor-yaylasi-ve-kent-ormani' },
+    { id: 'kafkasor', ad: 'Kafkasör Yaylası', ilce: 'Merkez', tip: 'yayla', lat: 41.1638, lon: 41.7937, el: 1250, foto: 'kafkasor-yaylasi-ve-kent-ormani', gezi: 'kafkasor-yaylasi-ve-kent-ormani' },
     { id: 'atabari', ad: 'Atabarı Kayak Merkezi', ilce: 'Merkez', tip: 'kis', lat: 41.1833, lon: 41.8181, el: 1800, yak: true, gezi: 'atabari-kayak-merkezi' },
     { id: 'genya', ad: 'Genya Tepesi', ilce: 'Merkez', tip: 'seyir', lat: 41.1833, lon: 41.8181, el: 2000, yak: true, gezi: 'genya-tepesi' },
-    { id: 'borcka-karagol', ad: 'Borçka Karagöl', ilce: 'Borçka', tip: 'gol', lat: 41.4786, lon: 41.8989, el: 1450, yak: true, foto: 'borcka-karagol', gezi: 'borcka-karagol' },
+    { id: 'borcka-karagol', ad: 'Borçka Karagöl', ilce: 'Borçka', tip: 'gol', lat: 41.3856, lon: 41.8539, el: 1480, foto: 'borcka-karagol', gezi: 'borcka-karagol' },
     { id: 'macahel', ad: 'Macahel (Camili)', ilce: 'Borçka', tip: 'doga', lat: 41.4786, lon: 41.8989, el: null, foto: 'macahel-camili-biyosfer-rezervi', gezi: 'macahel-camili-biyosfer-rezervi' },
     { id: 'savsat-karagol', ad: 'Şavşat Karagöl', ilce: 'Şavşat', tip: 'gol', lat: 41.3131, lon: 42.4670, el: null, yak: true, foto: 'savsat-karagol-ve-sahara-milli-parki', gezi: 'savsat-karagol-ve-sahara-milli-parki' },
     { id: 'sahara', ad: 'Sahara Yaylası', ilce: 'Şavşat', tip: 'yayla', lat: 41.217, lon: 42.450, el: null, yak: true, gezi: 'savsat-karagol-ve-sahara-milli-parki' },
@@ -48,7 +48,7 @@
   var HOURLY = 'temperature_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,cloud_cover,cloud_cover_low,visibility,wind_speed_10m,wind_gusts_10m,snowfall';
   var API = 'https://api.open-meteo.com/v1/forecast';
   var MARINE = 'https://marine-api.open-meteo.com/v1/marine';
-  var CACHE_KEY = 'geziUygunV1', CACHE_SURE = 30 * 60 * 1000;
+  var CACHE_KEY = 'geziUygunV2', CACHE_SURE = 30 * 60 * 1000;
 
   // ---------- veri ----------
   function istek(yerler, rakimli) {

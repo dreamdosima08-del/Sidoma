@@ -7,7 +7,7 @@ import json, time, urllib.request, datetime as dt, statistics as st, os
 
 NOKTALAR = [
     ('merkez',   'Artvin Merkez', 41.1828, 41.8183, 550),
-    ('kafkasor', 'Kafkasör',      41.1950, 41.7350, 1250),
+    ('kafkasor', 'Kafkasör',      41.1638, 41.7937, 1250),
     ('savsat',   'Şavşat',        41.2444, 42.3667, 1000),
     ('sahara',   'Sahara Geçidi', 41.2000, 42.5500, 2400),
 ]
@@ -85,13 +85,3 @@ for kod, ad, lat, lon, h in NOKTALAR:
 
 os.makedirs('veri', exist_ok=True)
 json.dump(sonuc, open('veri/kis-gecmis.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-
-# MGM resmi istatistik sayfası (varsa) — ham olarak sakla, sonra elle kontrol edilecek
-try:
-    req = urllib.request.Request('https://www.mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx?m=ARTVIN',
-                                 headers={'User-Agent': 'Mozilla/5.0'})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        open('veri/mgm-artvin-istatistik.html', 'wb').write(r.read())
-    print('MGM sayfası alındı')
-except Exception as e:
-    print('MGM alınamadı', e)

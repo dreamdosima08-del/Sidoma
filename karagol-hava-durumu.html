@@ -17,8 +17,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="TR-08">
 <meta name="geo.placename" content="Karagöl, Artvin">
-<meta name="geo.position" content="41.2989;41.7156">
-<meta name="ICBM" content="41.2989, 41.7156">
+<meta name="geo.position" content="41.3856;41.8539">
+<meta name="ICBM" content="41.3856, 41.8539">
 <meta name="theme-color" content="#16244d">
 <link rel="preconnect" href="https://api.open-meteo.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,7 +73,7 @@ h1{font-weight:500;letter-spacing:.22em;text-transform:uppercase;font-size:.66re
 .yer-ad{font-weight:600;font-size:clamp(1.9rem,8.5vw,2.5rem);line-height:1.05;margin:.35rem 0 .15rem;letter-spacing:-.01em;text-shadow:0 2px 16px rgba(0,0,0,.18)}
 .yer-alt{font-size:.8rem;color:var(--dim);font-weight:400}
 .hero-ana{display:flex;align-items:center;justify-content:center;gap:.2rem;margin:.4rem 0 0;transform:translate3d(var(--hx,0px),var(--hy,0px),0);transition:transform .4s cubic-bezier(.2,.7,.3,1)}
-.hero-ikon{font-size:clamp(3.2rem,14vw,4.3rem);filter:drop-shadow(0 10px 24px rgba(0,0,0,.28));animation:suz 6s ease-in-out infinite}
+.hero-ikon{font-size:clamp(3.2rem,14vw,4.3rem);filter:drop-shadow(0 10px 24px rgba(0,0,0,.28));animation:suz 6s ease-in-out 3}
 @keyframes suz{50%{transform:translateY(-7px)}}
 .hero-derece{font-weight:200;font-size:clamp(6rem,30vw,8.6rem);letter-spacing:-.06em;line-height:.9;text-shadow:0 6px 30px rgba(0,0,0,.18)}
 .hero-derece sup{font-size:.34em;vertical-align:1.25em;font-weight:300;margin-left:.04em}
@@ -223,7 +223,7 @@ footer a{color:var(--gold);text-decoration:none;font-weight:600}
 .tum-link{display:block;text-align:center;margin-top:.8rem;font-size:.8rem;color:var(--gold);font-weight:600}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Artvin Karagöl hava durumu nereden bakılır?", "acceptedAnswer": {"@type": "Answer", "text": "Bu sayfada Borçka Karagöl ve Şavşat Karagöl için saatlik yağış ihtimali ve 7 günlük tahmin yer alır. Sayfanın üstündeki düğmelerle iki göl arasında geçiş yapabilirsiniz."}}, {"@type": "Question", "name": "Borçka Karagöl'e nasıl gidilir?", "acceptedAnswer": {"@type": "Answer", "text": "Borçka Karagöl, Borçka merkezine yaklaşık 23 km uzaklıktadır. Toplu taşıma bulunmaz; taksi veya kooperatiften kiralanan minibüsle gidilir. Tabiat parkına giriş araç başına ücretlidir."}}, {"@type": "Question", "name": "Borçka Karagöl ile Şavşat Karagöl aynı yer mi?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Borçka Karagöl Borçka ilçesinde, Şavşat Karagöl ise Şavşat ilçesindedir. İki göl farklı iklim bölgelerinde olduğu için hava durumları da farklıdır."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Karagöl Hava Durumu", "url": "https://www.artvinrehber.com/karagol-hava-durumu.html", "inLanguage": "tr", "dateModified": "2026-10-02", "datePublished": "2026-10-02", "about": {"@type": "Place", "name": "Karagöl", "address": {"@type": "PostalAddress", "addressRegion": "Artvin", "addressCountry": "TR"}, "geo": {"@type": "GeoCoordinates", "latitude": 41.2989, "longitude": 41.7156}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Karagöl Hava Durumu", "url": "https://www.artvinrehber.com/karagol-hava-durumu.html", "inLanguage": "tr", "dateModified": "2026-12-23", "datePublished": "2026-10-02", "about": {"@type": "Place", "name": "Karagöl", "address": {"@type": "PostalAddress", "addressRegion": "Artvin", "addressCountry": "TR"}, "geo": {"@type": "GeoCoordinates", "latitude": 41.3856, "longitude": 41.8539}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://www.artvinrehber.com/"}, {"@type": "ListItem", "position": 2, "name": "Artvin Hava Durumu", "item": "https://www.artvinrehber.com/hava.html"}, {"@type": "ListItem", "position": 3, "name": "Karagöl Hava Durumu", "item": "https://www.artvinrehber.com/karagol-hava-durumu.html"}]}</script>
 <meta name="twitter:image" content="https://www.artvinrehber.com/img/mg-20260430-172113-0jxv0d38.webp">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -390,9 +390,15 @@ window.GOK = (function(){
   }
   function cizgi(yol, w){ ctx.lineWidth=w; ctx.beginPath(); ctx.moveTo(yol[0][0],yol[0][1]); for (var i=1;i<yol.length;i++) ctx.lineTo(yol[i][0],yol[i][1]); ctx.stroke(); }
 
+  var sonKare=0, sonDokunus=Date.now(), K=2;   // saniyede 30 kare; 45 sn dokunulmazsa durur, pil yemez
   function kare(t){
     t = t || 0;
-    tx += (hedefX-tx)*.06; ty += (hedefY-ty)*.06;
+    if (calis){
+      if (Date.now()-sonDokunus > 45000){ calis=false; return; }
+      if (t && t-sonKare < 30){ rafId = requestAnimationFrame(kare); return; }
+      sonKare = t;
+    }
+    tx += (hedefX-tx)*.12; ty += (hedefY-ty)*.12;
     ctx.clearRect(0,0,W,H);
 
     if (A.gunes){
@@ -413,14 +419,14 @@ window.GOK = (function(){
     }
     var spr = A.koyu ? KOYU : AK;
     for (var b=0;b<bulut.length;b++){ var c=bulut[b];
-      c.x += c.v*c.z*(1+A.ruzgar/25); if (c.x > W+260) c.x = -420;
+      c.x += c.v*c.z*(1+A.ruzgar/25)*K; if (c.x > W+260) c.x = -420;
       var w=320*c.s*(.6+c.z*.8), h=150*c.s*(.6+c.z*.8);
       ctx.globalAlpha = (A.koyu?.55:.42) + c.z*.4;
       ctx.drawImage(spr, c.x - tx*22*c.z, c.y - ty*12*c.z, w, h);
     }
     ctx.globalAlpha=1;
     if (A.sis){
-      for (var f=0;f<sisler.length;f++){ var s2=sisler[f]; s2.x += s2.v; if (s2.x>W) s2.x-=W;
+      for (var f=0;f<sisler.length;f++){ var s2=sisler[f]; s2.x += s2.v*K; if (s2.x>W) s2.x-=W;
         var sg=ctx.createLinearGradient(0,s2.y-60,0,s2.y+60); sg.addColorStop(0,'rgba(230,235,240,0)'); sg.addColorStop(.5,'rgba(230,235,240,'+(.16*A.sis)+')'); sg.addColorStop(1,'rgba(230,235,240,0)');
         ctx.fillStyle=sg; ctx.fillRect(0,s2.y-60,W,120); }
     }
@@ -428,9 +434,9 @@ window.GOK = (function(){
     ctx.lineCap='round';
     for (var p=0;p<parca.length;p++){ var q=parca[p];
       var ox = -tx*16*q.z, oy = -ty*10*q.z;
-      if (q.kar){ q.y+=q.vy; q.f+=.018; q.x += Math.sin(q.f)*.6*q.z + egim*q.vy*1.6;
+      if (q.kar){ q.y+=q.vy*K; q.f+=.018*K; q.x += (Math.sin(q.f)*.6*q.z + egim*q.vy*1.6)*K;
         ctx.fillStyle='rgba(255,255,255,'+(.5+.5*q.z)+')'; ctx.beginPath(); ctx.arc(q.x+ox, q.y+oy, q.r, 0, 6.2832); ctx.fill(); }
-      else { q.y+=q.vy; q.x+=q.vy*egim;
+      else { q.y+=q.vy*K; q.x+=q.vy*egim*K;
         ctx.strokeStyle='rgba(205,225,255,'+(.22+.5*q.z)+')'; ctx.lineWidth=.7+q.z*1.2;
         ctx.beginPath(); ctx.moveTo(q.x+ox, q.y+oy); ctx.lineTo(q.x+ox - q.l*egim, q.y+oy - q.l); ctx.stroke(); }
       if (q.y > H+30 || q.x > W+160 || q.x < -160) parca[p] = yeniParca(false);
@@ -441,12 +447,12 @@ window.GOK = (function(){
         ctx.fillStyle='rgba(215,228,255,'+(flas*flas*.42)+')'; ctx.fillRect(0,0,W,H);
         if (flas>.45 && simsekYol){ ctx.save(); ctx.strokeStyle='rgba(240,246,255,'+flas+')'; ctx.shadowColor='#bcd4ff'; ctx.shadowBlur=18;
           cizgi(simsekYol.ana, 2.6); simsekYol.dallar.forEach(function(d){ cizgi(d, 1.2); }); ctx.restore(); }
-        flas -= .045;
+        flas -= .045*K;
       }
     }
     if (calis) rafId = requestAnimationFrame(kare);
   }
-  function basla(){ if (calis) return; calis=true; rafId=requestAnimationFrame(kare); }
+  function basla(){ if (calis) return; calis=true; sonDokunus=Date.now(); rafId=requestAnimationFrame(kare); }
   function durdur(){ calis=false; cancelAnimationFrame(rafId); }
   function tekKare(){ var c=calis; calis=false; kare(0); calis=c; }
 
@@ -460,6 +466,8 @@ window.GOK = (function(){
     else window.addEventListener('deviceorientation', yon);
     window.addEventListener('pointermove', function(e){ if (e.pointerType!=='mouse') return; hedefX=(e.clientX/W-.5)*2; hedefY=(e.clientY/H-.5)*2; kaydir(); });
   }
+  function uyan(){ sonDokunus=Date.now(); if (acik && !az && !calis && !document.hidden) basla(); }
+  ['scroll','touchstart','pointermove','keydown'].forEach(function(o){ window.addEventListener(o, uyan, {passive:true}); });
   window.addEventListener('resize', function(){ boyut(); ayarla({}); });
   document.addEventListener('visibilitychange', function(){ if (document.hidden) durdur(); else if (acik && !az) basla(); });
 
@@ -484,12 +492,12 @@ window.GOK = (function(){
     {id:'ardanuc',  ad:'Ardanuç',       tur:'ilce', lat:41.1270, lon:42.0610},
     {id:'savsat',   ad:'Şavşat',        tur:'ilce', lat:41.2444, lon:42.3667},
     {id:'yusufeli', ad:'Yusufeli',      tur:'ilce', lat:40.8167, lon:41.5333},
-    {id:'kafkasor', ad:'Kafkasör Yaylası', tur:'doga', lat:41.1950, lon:41.7350},
+    {id:'kafkasor', ad:'Kafkasör Yaylası', tur:'doga', lat:41.1638, lon:41.7937},
     {id:'hatila',   ad:'Hatila Vadisi',    tur:'doga', lat:41.1858, lon:41.7339},
     {id:'savsat-karagol', ad:'Şavşat Karagöl', tur:'doga', lat:41.3082, lon:42.4839},
-    {id:'borcka-karagol', ad:'Borçka Karagöl', tur:'doga', lat:41.2989, lon:41.7156},
-    {id:'macahel',  ad:'Macahel (Camili)', tur:'doga', lat:41.3667, lon:42.0333},
-    {id:'mencuna',  ad:'Mençuna Şelalesi', tur:'doga', lat:41.3456, lon:41.3078},
+    {id:'borcka-karagol', ad:'Borçka Karagöl', tur:'doga', lat:41.3856, lon:41.8539},
+    {id:'macahel',  ad:'Macahel (Camili)', tur:'doga', lat:41.4786, lon:41.8989},
+    {id:'mencuna',  ad:'Mençuna Şelalesi', tur:'doga', lat:41.2540, lon:41.3530},
     {id:'cehennem', ad:'Cehennem Deresi',  tur:'doga', lat:41.1331, lon:42.0494},
     {id:'ishan',    ad:'İşhan Kilisesi',   tur:'doga', lat:40.7667, lon:41.5833},
     {id:'atabari',  ad:'Atabarı Kayak',    tur:'doga', lat:41.2000, lon:41.7800},
