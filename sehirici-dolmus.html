@@ -436,6 +436,12 @@ body:has(#ucretler:not([hidden])) #igFloat{display:none}
   .board,.ucret{margin-inline:-16px;border-radius:0;border-inline:0}
   .share a,.share button{min-width:0}
 }
+
+/* saat cubugu: yanlis dokunusla acilmasin, dugmenin arkasinda dursun */
+.z-ac{display:flex;align-items:center;justify-content:center;gap:7px;width:calc(100% - 32px);margin:12px 16px;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--cor);font:700 14.5px/1 Figtree,sans-serif;cursor:pointer}
+.z-ac[aria-expanded="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.zaman[hidden]{display:none}.zorta input{touch-action:pan-y}
+.z-sar{display:flow-root;background:#F7FAF8;border-top:1px solid var(--line)}#canliya{display:none}.zaman{border-top:0;padding-top:0}
 </style>
 <meta property="og:image" content="https://www.artvinrehber.com/ilce-foto-merkez.jpg">
 <meta name="twitter:image" content="https://www.artvinrehber.com/ilce-foto-merkez.jpg">
@@ -507,11 +513,12 @@ body:has(#ucretler:not([hidden])) #igFloat{display:none}
       <div class="rozet" id="rozet">Tarifeye göre canlı</div>
       <div class="havabilgi" id="havabilgi" hidden></div>
     </div>
-    <div class="zaman">
+    <div class="z-sar"><button class="z-ac" id="zAc" type="button" aria-expanded="false" aria-controls="zPanel">🕐 Başka saatte nasıl? Günü oynat</button></div>
+    <div class="zaman" id="zPanel" hidden>
       <button class="oynat" id="oynat" type="button" aria-label="Günü hızlandırarak oynat"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       <div class="zorta">
         <div class="zust"><span id="zyazi">Başka saate bak ya da günü oynat</span><button class="canliya" id="canliya" type="button" hidden>Şu ana dön</button></div>
-        <input type="range" id="zcubuk" min="410" max="1435" step="1" aria-label="Saat seç">
+        <input type="range" id="zcubuk" min="410" max="1435" step="5" aria-label="Saat seç">
       </div>
     </div>
     <p class="sahne-not"><strong>Durağını değiştirmek</strong> için adına dokun. <strong>Mahalleye</strong> gidiyorsan üstteki renkli tabelaya dokun, yalnızca o dolmuşlar kalsın. Konumlar GPS değil, belediye tarifesinden hesaplanıyor. Çizim temsilidir.</p>
@@ -937,6 +944,15 @@ oy.addEventListener("click", function(){
   if(kesDk >= 1434) kesDk = 418; oynat(true); zYaz();
 });
 cn.addEventListener("click", function(){ modAyar("canli"); ciz(); giris = null; });
+
+/* cubuk yalniz dugmeyle acilir; unutulursa 30 sn sonra kendiliginden simdiye doner */
+var zAc = $("zAc"), zPn = $("zPanel"), zSon = 0;
+zAc.addEventListener("click", function(){
+  var a = zPn.hidden; zPn.hidden = !a; zAc.setAttribute("aria-expanded", a ? "true" : "false"); zAc.textContent = a ? "✕ Kapat, şu ana dön" : "🕐 Başka saatte nasıl? Günü oynat"; zSon = Date.now();
+  if(!a && modu !== "canli"){ modAyar("canli"); ciz(); giris = null; if(AZ || !gorunur) sahneCiz(canliDk(), performance.now()); }
+});
+["input","click"].forEach(function(o){ zPn.addEventListener(o, function(){ zSon = Date.now(); }); });
+setInterval(function(){ if(oynuyor) zSon = Date.now(); else if(!zPn.hidden && Date.now()-zSon > 30000) zAc.click(); }, 1000);
 
 /* ---- hava: Open-Meteo, gelmezse sahne normal kalir ---- */
 var hv = null;
