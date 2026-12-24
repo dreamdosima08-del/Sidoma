@@ -290,7 +290,7 @@ footer a{font-weight:600;text-decoration:none}
 .focus .bar{margin-top:9px}
 .kesifte .focus{background:#FFF6DF}
 .sahne{position:relative;overflow:hidden;isolation:isolate;background:#9fd0ea;-webkit-tap-highlight-color:transparent}
-.sahne-ic{position:relative;width:min(100%,440px);margin:0 auto;aspect-ratio:360/664}
+.sahne-ic{position:relative;width:min(100%,440px);margin:0 auto;aspect-ratio:360/760}
 .sahne svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .sahne .araclar{z-index:5;pointer-events:none}
 .sahne .arac{pointer-events:auto;cursor:pointer}
@@ -442,6 +442,9 @@ body:has(#ucretler:not([hidden])) #igFloat{display:none}
 .z-ac[aria-expanded="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .zaman[hidden]{display:none}.zorta input{touch-action:pan-y}
 .z-sar{display:flow-root;background:#F7FAF8;border-top:1px solid var(--line)}#canliya{display:none}.zaman{border-top:0;padding-top:0}
+
+.wp-ilt{display:flex;align-items:center;gap:13px;background:#0B7A45;color:#fff;text-decoration:none;border-radius:14px;padding:13px 16px;margin-bottom:22px}
+.wp-ilt svg{width:34px;height:34px;fill:#fff;flex:none}.wp-ilt b{display:block;font:700 16px/1.3 Figtree,sans-serif}.wp-ilt small{display:block;font:600 14px/1.4 Figtree,sans-serif;color:#E2F6EB}
 </style>
 <meta property="og:image" content="https://www.artvinrehber.com/ilce-foto-merkez.jpg">
 <meta name="twitter:image" content="https://www.artvinrehber.com/ilce-foto-merkez.jpg">
@@ -502,11 +505,11 @@ body:has(#ucretler:not([hidden])) #igFloat{display:none}
     <div class="sahne" id="sahne">
       <div class="hava" id="hava"></div>
       <div class="sahne-ic" id="sahneIc">
-        <svg id="gokS" viewBox="0 0 360 664" aria-hidden="true"></svg>
+        <svg id="gokS" viewBox="0 -96 360 760" aria-hidden="true"></svg>
         <i class="bulut"></i><i class="bulut b2"></i>
-        <svg id="zemin" viewBox="0 0 360 664" aria-hidden="true"></svg>
-        <svg id="canliK" viewBox="0 0 360 664" aria-hidden="true"></svg>
-        <svg id="araclar" class="araclar" viewBox="0 0 360 664" aria-hidden="true"></svg>
+        <svg id="zemin" viewBox="0 -96 360 760" aria-hidden="true"></svg>
+        <svg id="canliK" viewBox="0 -96 360 760" aria-hidden="true"></svg>
+        <svg id="araclar" class="araclar" viewBox="0 -96 360 760" aria-hidden="true"></svg>
         <div id="levhalar" role="group" aria-label="Durağını seç"></div>
         <div class="balon" id="balon" hidden></div>
       </div>
@@ -594,6 +597,9 @@ body:has(#ucretler:not([hidden])) #igFloat{display:none}
     <details class="tarife-acilir" id="gidilecek-yerler"><summary>🧭 Mahallelere ilk ve son dolmuş</summary><div class="ic-b"><ul class="destgrid"><li class="destcard c-orkoy"><h3>ORKÖY</h3><p class="destbig">~12 dakikada bir</p><p class="destmeta">Günde 83 sefer &middot; İlk 07:00 &middot; Son 23:30</p><p class="desttag sik">Sık, ama son saatlere dikkat</p></li><li class="destcard c-iskebe"><h3>İSKEBE</h3><p class="destbig">~9 dakikada bir</p><p class="destmeta">Günde 105 sefer &middot; İlk 07:05 &middot; Son 23:15</p><p class="desttag sik">Sık, ama son saatlere dikkat</p></li><li class="destcard c-balcioglu"><h3>BALCIOĞLU</h3><p class="destbig">~32 dakikada bir</p><p class="destmeta">Günde 29 sefer &middot; İlk 07:15 &middot; Son 22:22</p><p class="desttag seyrek">Seyrek. 20:54'ten sonraki ve son sefer 22:22</p></li><li class="destcard c-meloj"><h3>M.E.LOJ</h3><p class="destbig">~31 dakikada bir</p><p class="destmeta">Günde 26 sefer &middot; İlk 07:36 &middot; Son 20:36</p><p class="desttag seyrek">Seyrek. 19:36'dan sonraki ve son sefer 20:36</p></li></ul></div></details>
     <details class="tarife-acilir" id="yogunluk"><summary>⏱️ Hangi saatte kaç dakikada bir?</summary><div class="ic-b"><ul class="freq"><li class="yogun"><span class="fh">07:00</span><span class="fbar"><i style="width:100.0%"></i></span><span class="fn">20</span><span class="fo">~3 dk</span></li><li class="yogun"><span class="fh">08:00</span><span class="fbar"><i style="width:85.0%"></i></span><span class="fn">17</span><span class="fo">~4 dk</span></li><li class="orta"><span class="fh">09:00</span><span class="fbar"><i style="width:75.0%"></i></span><span class="fn">15</span><span class="fo">~4 dk</span></li><li class="orta"><span class="fh">10:00</span><span class="fbar"><i style="width:75.0%"></i></span><span class="fn">15</span><span class="fo">~4 dk</span></li><li class="yogun"><span class="fh">11:00</span><span class="fbar"><i style="width:85.0%"></i></span><span class="fn">17</span><span class="fo">~4 dk</span></li><li class="yogun"><span class="fh">12:00</span><span class="fbar"><i style="width:85.0%"></i></span><span class="fn">17</span><span class="fo">~4 dk</span></li><li class="yogun"><span class="fh">13:00</span><span class="fbar"><i style="width:85.0%"></i></span><span class="fn">17</span><span class="fo">~4 dk</span></li><li class="orta"><span class="fh">14:00</span><span class="fbar"><i style="width:80.0%"></i></span><span class="fn">16</span><span class="fo">~4 dk</span></li><li class="yogun"><span class="fh">15:00</span><span class="fbar"><i style="width:100.0%"></i></span><span class="fn">20</span><span class="fo">~3 dk</span></li><li class="yogun"><span class="fh">16:00</span><span class="fbar"><i style="width:100.0%"></i></span><span class="fn">20</span><span class="fo">~3 dk</span></li><li class="yogun"><span class="fh">17:00</span><span class="fbar"><i style="width:85.0%"></i></span><span class="fn">17</span><span class="fo">~4 dk</span></li><li class="orta"><span class="fh">18:00</span><span class="fbar"><i style="width:75.0%"></i></span><span class="fn">15</span><span class="fo">~4 dk</span></li><li class="orta"><span class="fh">19:00</span><span class="fbar"><i style="width:55.0%"></i></span><span class="fn">11</span><span class="fo">~5 dk</span></li><li class="seyrek"><span class="fh">20:00</span><span class="fbar"><i style="width:50.0%"></i></span><span class="fn">10</span><span class="fo">~6 dk</span></li><li class="seyrek"><span class="fh">21:00</span><span class="fbar"><i style="width:30.0%"></i></span><span class="fn">6</span><span class="fo">~10 dk</span></li><li class="seyrek"><span class="fh">22:00</span><span class="fbar"><i style="width:35.0%"></i></span><span class="fn">7</span><span class="fo">~9 dk</span></li><li class="seyrek"><span class="fh">23:00</span><span class="fbar"><i style="width:15.0%"></i></span><span class="fn">3</span><span class="fo">~15 dk</span></li></ul></div></details>
   </section>
+
+  <!-- ===================== İLETİŞİM ===================== -->
+  <a class="wp-ilt" href="https://wa.me/905434290908" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-2.970.78.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.140c-.25-.12-1.460-.72-1.690-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.43.25-.4.72-1.340.08-.16.04-.3-.02-.43l-.76-1.830c-.2-.48-.4-.41-.56-.42h-.47c-.16 0-.43.06-.66.3-.22.25-.86.85-.86 2.060s.88 2.390 1 2.550c.13.17 1.740 2.650 4.210 3.720 1.570.67 2.180.73 2.960.61.48-.07 1.460-.6 1.670-1.170.2-.58.2-1.070.14-1.180-.06-.1-.22-.16-.47-.29z"/></svg><span><b>Yanlış bir bilgi mi gördün? Bize yaz</b><small>Artvin Rehberi WhatsApp <span style="white-space:nowrap">0543 429 09 08</span></small></span></a>
 
   <!-- ===================== SSS ===================== -->
   <section class="sec" id="sss">
@@ -705,10 +711,14 @@ var SLUG = {"ORKÖY":"orkoy","İSKEBE":"iskebe","BALCIOĞLU":"balcioglu","M.E.LO
 var RENK = {"ORKÖY":"#0E7A5F","İSKEBE":"#C24A1E","BALCIOĞLU":"#3D63B8","M.E.LOJ":"#8748AD"};
 var SIK  = {"ORKÖY":"~12 dk'da bir","İSKEBE":"~9 dk'da bir","BALCIOĞLU":"~32 dk'da bir","M.E.LOJ":"~31 dk'da bir"};
 var ANA = "M-420 604L-60 603C40 601 180 592 262 574C345 556 345 512 262 508C200 505 150 500 98 490C15 474 15 432 98 428C160 425 210 420 262 410C345 394 345 352 262 348C200 345 150 340 98 330C15 314 15 272 98 268C160 265 210 260 262 250C345 234 345 192 262 188C225 186 195 182 172 175";
+/* Ogretmenevi sonrasi (Sana'nin krokisi): kavsaktan ISKEBE saga, M.E.LOJ sola; ust yol ORKOY (yukari) ve BALCIOGLU (sola) diye ayrilir */
+var GOV = "M172 175C128 168 98 150 106 132C113 115 150 119 190 112C215 108 232 104 246 98";
+var UST = GOV+"C278 86 282 52 246 42C226 36 208 35 190 30";
 var KOL = {
-  "ORKÖY":"M172 175C140 165 85 152 40 104","İSKEBE":"M172 175C140 165 112 148 128 104",
-  "BALCIOĞLU":"M172 175C132 162 178 146 219 104","M.E.LOJ":"M172 175C126 160 230 160 312 104"};
-var LEV = {"ORKÖY":[45,98],"İSKEBE":[129,98],"BALCIOĞLU":[219,98],"M.E.LOJ":[312,98]};
+  "ORKÖY":UST+"C172 25 160 15 152 -4","İSKEBE":GOV+"C274 87 308 72 320 34",
+  "BALCIOĞLU":UST+"C150 21 110 20 62 10","M.E.LOJ":GOV+"C264 91 262 80 236 80C180 80 126 78 58 68"};
+var LEV = {"ORKÖY":[152,-9],"İSKEBE":[316,29],"BALCIOĞLU":[52,5],"M.E.LOJ":[48,63]};
+var TEPE = 96, YUK = 760;                                     // sahne ust siniri ve yuksekligi (viewBox)
 /* durak yerleri: [x, hangi y civari] */
 var YER = [[88,600],[214,506],[146,426],[214,346],[106,266],[184,179]];
 var $ = function(id){ return document.getElementById(id); };
@@ -749,16 +759,19 @@ var isikG, yildizG, gunesE, ayE, gece, gokU, gokA, durakG = [];
     '<radialGradient id="gun"><stop offset="0" stop-color="#FFF6CF"/><stop offset=".3" stop-color="#FFE48A"/><stop offset=".34" stop-color="#FFE48A" stop-opacity=".45"/><stop offset="1" stop-color="#FFE48A" stop-opacity="0"/></radialGradient>'+
     '<radialGradient id="lamba"><stop offset="0" stop-color="#FFE3A0" stop-opacity=".85"/><stop offset="1" stop-color="#FFC95E" stop-opacity="0"/></radialGradient>';
   gokU = defs.querySelector("#gokU"); gokA = defs.querySelector("#gokA");
-  el("rect",{x:-420,y:-10,width:1200,height:420,fill:"url(#gok)"},gokS);
+  el("rect",{x:-420,y:-110,width:1200,height:520,fill:"url(#gok)"},gokS);
   yildizG = el("g",{fill:"#fff"},gokS);
-  for(var i=0;i<70;i++) el("circle",{cx:-300+rnd()*960,cy:rnd()*150,r:.4+rnd()*.8,opacity:.4+rnd()*.6},yildizG);
+  for(var i=0;i<70;i++) el("circle",{cx:-300+rnd()*960,cy:rnd()*150-94,r:.4+rnd()*.8,opacity:.4+rnd()*.6},yildizG);
   gunesE = el("circle",{r:46,fill:"url(#gun)"},gokS);
   ayE = el("g",{},gokS); el("circle",{r:11,fill:"#F4F1DC"},ayE); el("circle",{r:2.4,cx:-3,cy:-2,fill:"#DAD6BC"},ayE); el("circle",{r:1.6,cx:4,cy:3,fill:"#DAD6BC"},ayE);
   /* uzak siradaglar */
-  el("path",{d:"M-420 190L-330 96L-270 138L-190 62L-120 128L-60 82L10 26L62 78L98 56L150 84L205 40L262 96L300 70L352 22L420 98L480 60L560 134L640 72L780 170V420H-420z",fill:"#7FA3B5"},zemin);
-  el("path",{d:"M10 26L36 52L27 50L20 58L11 49L2 57L-6 47L-15 46zM205 40L232 66L223 64L215 71L206 61L197 67L187 54zM352 22L383 57L373 54L364 62L353 51L343 57L329 43zM-190 62L-158 92L-170 88L-180 96L-191 84L-202 88L-210 78zM640 72L672 94L660 92L648 98L638 88L624 86z",fill:"#F3F8FA"},zemin);
-  el("path",{d:"M-420 270C-300 190-220 214-120 170S20 124 90 136S230 104 300 130S460 150 560 200S700 220 780 250V430H-420z",fill:"#5E8E7E"},zemin);
+  el("path",{d:"M-420 190L-330 96L-270 138L-190 62L-120 128L-60 82L10 26L62 78L98 56L150 84L205 40L262 96L300 70L352 22L420 98L480 60L560 134L640 72L780 170V420H-420z",fill:"#7FA3B5",transform:"translate(0 -84)"},zemin);
+  el("path",{d:"M10 26L36 52L27 50L20 58L11 49L2 57L-6 47L-15 46zM205 40L232 66L223 64L215 71L206 61L197 67L187 54zM352 22L383 57L373 54L364 62L353 51L343 57L329 43zM-190 62L-158 92L-170 88L-180 96L-191 84L-202 88L-210 78zM640 72L672 94L660 92L648 98L638 88L624 86z",fill:"#F3F8FA",transform:"translate(0 -84)"},zemin);
+  el("path",{d:"M-420 270C-300 190-220 214-120 170S20 124 90 136S230 104 300 130S460 150 560 200S700 220 780 250V430H-420z",fill:"#5E8E7E",transform:"translate(0 -84)"},zemin);
 
+  /* mahalleler sirti */
+  el("path",{"class":"teras",d:"M-420 200C-260 130 -90 40 30 0S250 -14 340 14S560 120 780 200V430H-420z",fill:"#74AE82"},zemin);
+  el("path",{"class":"teras",d:"M-420 250C-220 180 -40 110 70 88S270 84 350 70S600 170 780 240V430H-420z",fill:"#6AA87A"},zemin);
   /* teraslar: ustten alta */
   var ton = ["#2F6B4A","#377652","#3F805A","#498B62","#54966B","#63A276"];
   for(var k=5;k>=0;k--){
@@ -774,6 +787,9 @@ var isikG, yildizG, gunesE, ayE, gece, gokU, gokA, durakG = [];
       else ev(g, x, yy, say++);
     }
   }
+  var mh = el("g",{},zemin);
+  [[104,61],[122,62],[212,68],[290,116],[309,112],[42,112],[60,116],[330,72],[96,2]].forEach(function(p, i){ ev(mh, p[0], p[1], i); });
+  [[142,64],[162,65],[194,66],[272,122],[334,122],[22,118],[80,114],[222,20],[250,18],[272,24],[190,2],[214,-2],[348,68],[18,24],[150,104],[168,103]].forEach(function(p){ agac(mh, p[0], p[1], .6+rnd()*.35); });
   /* Coruh */
   el("path",{d:"M-420 632C-200 622 60 630 200 636S560 628 780 634V700H-420z",fill:"#2E8FA0"},zemin);
   var dg = el("g",{"class":"dalga",stroke:"#BDE9EC","stroke-width":1.4,"stroke-linecap":"round",opacity:.75},canliK);
@@ -789,7 +805,7 @@ var isikG, yildizG, gunesE, ayE, gece, gokU, gokA, durakG = [];
   el("path",{d:ANA,stroke:"#F2E9C9","stroke-width":1.2,"stroke-dasharray":"7 8","stroke-linecap":"butt",opacity:.85},yg);
 
   /* gece ortusu ve isiklar */
-  gece = el("rect",{x:-420,y:-10,width:1200,height:720,fill:"#07132E",opacity:0},zemin);
+  gece = el("rect",{x:-420,y:-110,width:1200,height:820,fill:"#07132E",opacity:0},zemin);
   zemin.appendChild(isikG = isikG || el("g",{}));
   YER.forEach(function(p, i){
     el("circle",{cx:p[0]+16,cy:p[1]-22,r:26,fill:"url(#lamba)"},isikG);
@@ -841,8 +857,8 @@ function gokyuzu(dk){
   gokU.setAttribute("stop-color",U); gokA.setAttribute("stop-color",A); sahneEl.style.background = kar3(U,A,.3);
   gece.setAttribute("opacity",((1-gun)*.6).toFixed(3)); sahneEl.style.setProperty("--bu",(.8-(1-gun)*.62).toFixed(2)); 
   isikG.setAttribute("opacity",(1-sm(.1,.6,gun)).toFixed(3)); yildizG.setAttribute("opacity",((1-sm(0,.4,gun))*(1-kp)).toFixed(3));
-  gunesE.setAttribute("transform","translate("+(180+g.s*1.5).toFixed(1)+" "+Math.max(34,118-Math.max(-12,g.h)*2.7).toFixed(1)+")"); gunesE.setAttribute("opacity",g.h>-6?(1-kp*.85):0);
-  ayE.setAttribute("transform","translate(258 40)"); ayE.setAttribute("opacity",((1-sm(0,.35,gun))*(1-kp*.8)).toFixed(3));
+  gunesE.setAttribute("transform","translate("+(180+g.s*1.5).toFixed(1)+" "+Math.max(-40,40-Math.max(-12,g.h)*2.7).toFixed(1)+")"); gunesE.setAttribute("opacity",g.h>-6?(1-kp*.85):0);
+  ayE.setAttribute("transform","translate(236 -40)"); ayE.setAttribute("opacity",((1-sm(0,.35,gun))*(1-kp*.8)).toFixed(3));
   geceO = 1-gun; arac.style.setProperty("--bz",kar3("#8F9DBC","#FFFFFF",gun)); arac.style.setProperty("--mv",kar3("#1B3A72","#2C7BD0",gun)); arac.style.setProperty("--cm",kar3("#FFE2A0","#22323D",sm(.1,.6,gun)));
 }
 var geceO = 0;
@@ -863,7 +879,7 @@ function aracYap(s){
   g.addEventListener("click", function(e){ e.stopPropagation(); balonAc(s[0]); });
   return o;
 }
-var DUR = .35, GIR = .8, CIK = 2.6;                            // dakika: durakta bekleme, giris, mahalleye ayrilma (temsili)
+var DUR = .35, GIR = .8, CIK = 4;                            // dakika: durakta bekleme, giris, mahalleye ayrilma (temsili)
 function yerBul(s, g){
   if(g < 0) return {y:yAna, u:dUz[0]-170*Math.pow(-g/GIR,1), o:1, d:-1};
   if(g >= SON_OFS+DUR){ var t = (g-SON_OFS-DUR)/CIK, k = yKol[s[1]]; return {y:k, u:4+t*(k.L-4), o:1-sm(.7,1,t), d:-1, b:1-t*.35}; }
@@ -919,7 +935,7 @@ function balonYer(dk, t){
   var g = dk-o.s[0], q = 0, m; for(var i=0;i<DURAK.length;i++) if(DURAK[i][1] <= g) q = i;
   if(g < 0) m = "Terminal'e yanaşıyor"; else if(q < DURAK.length-1) m = E_[q+1]+" "+Math.max(1,Math.ceil(DURAK[q+1][1]-g))+" dk"; else m = "Mahalleye çıkıyor";
   var y = "<b>"+GIDER[o.s[1]]+"</b>"+hhmm(o.s[0])+" kalkışlı · "+m; if(balon.innerHTML !== y) balon.innerHTML = y;
-  balon.hidden = false; balon.style.left = Math.max(28,Math.min(72,o.x/3.6))+"%"; balon.style.top = ((o.y-32)/6.64)+"%";
+  balon.hidden = false; balon.style.left = Math.max(28,Math.min(72,o.x/3.6))+"%"; balon.style.top = ((o.y-32+TEPE)/YUK*100)+"%";
 }
 
 /* ---- zaman: canli | kesif ---- */
@@ -1012,12 +1028,12 @@ function hatKur(){
   var k = $("levhalar");
   for(var i=0;i<DURAK.length;i++){
     var b = document.createElement("button"); b.type = "button"; b.className = "levha";
-    b.style.left = (YER[i][0]/3.6)+"%"; b.style.top = ((YER[i][1]+9)/6.64)+"%";
+    b.style.left = (YER[i][0]/3.6)+"%"; b.style.top = ((YER[i][1]+9+TEPE)/YUK*100)+"%";
     b.innerHTML = '<span class="nm">'+DURAK[i][0].toLocaleUpperCase("tr-TR")+'</span><span class="tm"><span class="t">--:--</span> <i class="m"></i></span>';
     b.addEventListener("click", (function(ix){ return function(){ sec(ix); }; })(i));
     k.appendChild(b); stopEls.push(b);
   }
-  for(var y in LEV){ var d = document.createElement("button"); d.type = "button"; d.className = "yonlev"; d.setAttribute("aria-pressed","false"); d.addEventListener("click", (function(yy){ return function(){ filtreAyar(filtre === yy ? "*" : yy); }; })(y)); d.setAttribute("data-y",y); d.style.cssText = "left:"+LEV[y][0]/3.6+"%;top:"+LEV[y][1]/6.64+"%;background:"+RENK[y]; d.innerHTML = y+"<small>"+SIK[y]+"</small>"; k.appendChild(d); }
+  for(var y in LEV){ var d = document.createElement("button"); d.type = "button"; d.className = "yonlev"; d.setAttribute("aria-pressed","false"); d.addEventListener("click", (function(yy){ return function(){ filtreAyar(filtre === yy ? "*" : yy); }; })(y)); d.setAttribute("data-y",y); d.style.cssText = "left:"+LEV[y][0]/3.6+"%;top:"+(LEV[y][1]+TEPE)/YUK*100+"%;background:"+RENK[y]; d.innerHTML = y+"<small>"+SIK[y]+"</small>"; k.appendChild(d); }
 }
 
 function sec(i){
