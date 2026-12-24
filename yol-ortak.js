@@ -14,14 +14,14 @@
   var YOLLAR = [
     {id:'artvin-savsat',  ad:'Artvin – Şavşat',             kisa:'Şavşat yolu',          alt:'Çoruh vadisi · heyelan riskli',  bolge:'ic',    lat:41.22, lon:42.10},
     {id:'savsat-ardahan', ad:'Şavşat – Ardahan',            kisa:'Sahara Geçidi',        alt:'Sahara Geçidi · kışın kar',       bolge:'ic',    lat:41.20, lon:42.55},
-    {id:'artvin-yusufeli',ad:'Artvin – Yusufeli – Erzurum', kisa:'Yusufeli-Erzurum yolu',alt:'Deriner tünelleri güzergahı',     bolge:'ic',    lat:40.98, lon:41.65},
-    {id:'artvin-ardanuc', ad:'Artvin – Ardanuç',            kisa:'Ardanuç yolu',         alt:'Ardanuç yolu',                   bolge:'ic',    lat:41.14, lon:41.96},
-    {id:'artvin-borcka',  ad:'Artvin – Borçka',             kisa:'Borçka yolu',          alt:'Çoruh boyu',                      bolge:'ic',    lat:41.28, lon:41.72},
-    {id:'borcka-hopa',    ad:'Borçka – Hopa',               kisa:'Borçka-Hopa yolu',     alt:'Cankurtaran güzergahı',           bolge:'ic',    lat:41.39, lon:41.55},
+    {id:'artvin-yusufeli',ad:'Artvin – Yusufeli – Erzurum', kisa:'Yusufeli-Erzurum yolu',alt:'Deriner tünelleri güzergahı',     bolge:'ic',    lat:40.975, lon:41.761},
+    {id:'artvin-ardanuc', ad:'Artvin – Ardanuç',            kisa:'Ardanuç yolu',         alt:'Ardanuç yolu',                   bolge:'ic',    lat:41.158, lon:41.957},
+    {id:'artvin-borcka',  ad:'Artvin – Borçka',             kisa:'Borçka yolu',          alt:'Çoruh boyu',                      bolge:'ic',    lat:41.301, lon:41.737},
+    {id:'borcka-hopa',    ad:'Borçka – Hopa',               kisa:'Borçka-Hopa yolu',     alt:'Cankurtaran güzergahı',           bolge:'ic',    lat:41.388, lon:41.567},
     {id:'borcka-camili',  ad:'Borçka – Macahel (Camili)',   kisa:'Macahel yolu',         alt:'Köy/yayla yolu',                  bolge:'ic',    lat:41.43, lon:41.90},
-    {id:'borcka-murgul',  ad:'Borçka – Murgul',             kisa:'Murgul yolu',          alt:'Murgul yolu',                     bolge:'ic',    lat:41.27, lon:41.58},
-    {id:'artvin-kafkasor',ad:'Artvin – Kafkasör Yaylası',   kisa:'Kafkasör yolu',        alt:'Yayla yolu',                      bolge:'ic',    lat:41.19, lon:41.76},
-    {id:'hopa-arhavi',    ad:'Hopa – Arhavi – Rize sınırı', kisa:'Sahil yolu (Arhavi)',  alt:'Karadeniz Sahil Yolu · Kıyıcık',   bolge:'sahil', lat:41.37, lon:41.35},
+    {id:'borcka-murgul',  ad:'Borçka – Murgul',             kisa:'Murgul yolu',          alt:'Murgul yolu',                     bolge:'ic',    lat:41.318, lon:41.632},
+    {id:'artvin-kafkasor',ad:'Artvin – Kafkasör Yaylası',   kisa:'Kafkasör yolu',        alt:'Yayla yolu',                      bolge:'ic',    lat:41.168, lon:41.812},
+    {id:'hopa-arhavi',    ad:'Hopa – Arhavi – Rize sınırı', kisa:'Sahil yolu (Arhavi)',  alt:'Karadeniz Sahil Yolu · Kıyıcık',   bolge:'sahil', lat:41.370, lon:41.338},
     {id:'hopa-sarp',      ad:'Hopa – Kemalpaşa – Sarp',     kisa:'Sarp yolu',            alt:'Sahil yolu · sınır kapısı',       bolge:'sahil', lat:41.47, lon:41.49}
   ];
   var SEBEP = {heyelan:'Heyelan / kaya', kar:'Kar / buzlanma', kaza:'Kaza', calisma:'Yol çalışması', sel:'Sel / su', diger:'Diğer'};
