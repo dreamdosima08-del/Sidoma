@@ -290,7 +290,7 @@ footer a{font-weight:600;text-decoration:none}
 .focus .bar{margin-top:9px}
 .kesifte .focus{background:#FFF6DF}
 .sahne{position:relative;overflow:hidden;isolation:isolate;background:#9fd0ea;-webkit-tap-highlight-color:transparent}
-.sahne-ic{position:relative;width:min(100%,440px);margin:0 auto;aspect-ratio:360/760}
+.sahne-ic{position:relative;width:min(100%,440px);margin:0 auto;aspect-ratio:360/699}
 .sahne svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .sahne .araclar{z-index:5;pointer-events:none}
 .sahne .arac{pointer-events:auto;cursor:pointer}
@@ -410,6 +410,7 @@ body:has(#ucretler:not([hidden])) #igFloat{display:none}
 .sor-d button:hover{background:var(--cor-d)}
 .sor-d button:focus-visible,.hepsi:focus-visible,.yonlev:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .sahne-ic{margin-top:-19px}
+.sahne .rozet{top:auto;bottom:9px;left:auto;right:10px}
 .rozet,.havabilgi{top:7px;padding:5px 11px;font-size:12px}
 .yonlev{border:0;cursor:pointer}
 .yonlev::before{content:"";position:absolute;inset:-6px -4px}
@@ -505,11 +506,11 @@ body:has(#ucretler:not([hidden])) #igFloat{display:none}
     <div class="sahne" id="sahne">
       <div class="hava" id="hava"></div>
       <div class="sahne-ic" id="sahneIc">
-        <svg id="gokS" viewBox="0 -96 360 760" aria-hidden="true"></svg>
+        <svg id="gokS" viewBox="0 -35 360 699" aria-hidden="true"></svg>
         <i class="bulut"></i><i class="bulut b2"></i>
-        <svg id="zemin" viewBox="0 -96 360 760" aria-hidden="true"></svg>
-        <svg id="canliK" viewBox="0 -96 360 760" aria-hidden="true"></svg>
-        <svg id="araclar" class="araclar" viewBox="0 -96 360 760" aria-hidden="true"></svg>
+        <svg id="zemin" viewBox="0 -35 360 699" aria-hidden="true"></svg>
+        <svg id="canliK" viewBox="0 -35 360 699" aria-hidden="true"></svg>
+        <svg id="araclar" class="araclar" viewBox="0 -35 360 699" aria-hidden="true"></svg>
         <div id="levhalar" role="group" aria-label="Durağını seç"></div>
         <div class="balon" id="balon" hidden></div>
       </div>
@@ -712,13 +713,13 @@ var RENK = {"ORKÖY":"#0E7A5F","İSKEBE":"#C24A1E","BALCIOĞLU":"#3D63B8","M.E.L
 var SIK  = {"ORKÖY":"~12 dk'da bir","İSKEBE":"~9 dk'da bir","BALCIOĞLU":"~32 dk'da bir","M.E.LOJ":"~31 dk'da bir"};
 var ANA = "M-420 604L-60 603C40 601 180 592 262 574C345 556 345 512 262 508C200 505 150 500 98 490C15 474 15 432 98 428C160 425 210 420 262 410C345 394 345 352 262 348C200 345 150 340 98 330C15 314 15 272 98 268C160 265 210 260 262 250C345 234 345 192 262 188C225 186 195 182 172 175";
 /* Ogretmenevi sonrasi (Sana'nin krokisi): kavsaktan ISKEBE saga, M.E.LOJ sola; ust yol ORKOY (yukari) ve BALCIOGLU (sola) diye ayrilir */
-var GOV = "M172 175C128 168 98 150 106 132C113 115 150 119 190 112C215 108 232 104 246 98";
-var UST = GOV+"C278 86 282 52 246 42C226 36 208 35 190 30";
+var GOV = "M172 175C138 170 112 162 118 150C123 141 160 142 194 138C218 135 234 132 246 127";
+var UST = GOV+"C278 115 282 84 246 74C226 68 208 66 190 61";
 var KOL = {
-  "ORKÖY":UST+"C172 25 160 15 152 -4","İSKEBE":GOV+"C274 87 308 72 320 34",
-  "BALCIOĞLU":UST+"C150 21 110 20 62 10","M.E.LOJ":GOV+"C264 91 262 80 236 80C180 80 126 78 58 68"};
-var LEV = {"ORKÖY":[152,-9],"İSKEBE":[316,29],"BALCIOĞLU":[52,5],"M.E.LOJ":[48,63]};
-var TEPE = 96, YUK = 760;                                     // sahne ust siniri ve yuksekligi (viewBox)
+  "ORKÖY":UST+"C172 56 160 47 154 30","İSKEBE":GOV+"C274 116 306 100 320 66",
+  "BALCIOĞLU":UST+"C150 51 110 50 62 42","M.E.LOJ":GOV+"C264 120 262 110 236 110C180 110 126 108 58 99"};
+var LEV = {"ORKÖY":[154,25],"İSKEBE":[316,61],"BALCIOĞLU":[52,37],"M.E.LOJ":[48,94]};
+var TEPE = 35, YUK = 699;                                     // sahne ust siniri ve yuksekligi (viewBox)
 /* durak yerleri: [x, hangi y civari] */
 var YER = [[88,600],[214,506],[146,426],[214,346],[106,266],[184,179]];
 var $ = function(id){ return document.getElementById(id); };
@@ -761,17 +762,17 @@ var isikG, yildizG, gunesE, ayE, gece, gokU, gokA, durakG = [];
   gokU = defs.querySelector("#gokU"); gokA = defs.querySelector("#gokA");
   el("rect",{x:-420,y:-110,width:1200,height:520,fill:"url(#gok)"},gokS);
   yildizG = el("g",{fill:"#fff"},gokS);
-  for(var i=0;i<70;i++) el("circle",{cx:-300+rnd()*960,cy:rnd()*150-94,r:.4+rnd()*.8,opacity:.4+rnd()*.6},yildizG);
+  for(var i=0;i<70;i++) el("circle",{cx:-300+rnd()*960,cy:rnd()*110-40,r:.4+rnd()*.8,opacity:.4+rnd()*.6},yildizG);
   gunesE = el("circle",{r:46,fill:"url(#gun)"},gokS);
   ayE = el("g",{},gokS); el("circle",{r:11,fill:"#F4F1DC"},ayE); el("circle",{r:2.4,cx:-3,cy:-2,fill:"#DAD6BC"},ayE); el("circle",{r:1.6,cx:4,cy:3,fill:"#DAD6BC"},ayE);
   /* uzak siradaglar */
-  el("path",{d:"M-420 190L-330 96L-270 138L-190 62L-120 128L-60 82L10 26L62 78L98 56L150 84L205 40L262 96L300 70L352 22L420 98L480 60L560 134L640 72L780 170V420H-420z",fill:"#7FA3B5",transform:"translate(0 -84)"},zemin);
-  el("path",{d:"M10 26L36 52L27 50L20 58L11 49L2 57L-6 47L-15 46zM205 40L232 66L223 64L215 71L206 61L197 67L187 54zM352 22L383 57L373 54L364 62L353 51L343 57L329 43zM-190 62L-158 92L-170 88L-180 96L-191 84L-202 88L-210 78zM640 72L672 94L660 92L648 98L638 88L624 86z",fill:"#F3F8FA",transform:"translate(0 -84)"},zemin);
-  el("path",{d:"M-420 270C-300 190-220 214-120 170S20 124 90 136S230 104 300 130S460 150 560 200S700 220 780 250V430H-420z",fill:"#5E8E7E",transform:"translate(0 -84)"},zemin);
+  el("path",{d:"M-420 190L-330 96L-270 138L-190 62L-120 128L-60 82L10 26L62 78L98 56L150 84L205 40L262 96L300 70L352 22L420 98L480 60L560 134L640 72L780 170V420H-420z",fill:"#7FA3B5",transform:"translate(0 -52)"},zemin);
+  el("path",{d:"M10 26L36 52L27 50L20 58L11 49L2 57L-6 47L-15 46zM205 40L232 66L223 64L215 71L206 61L197 67L187 54zM352 22L383 57L373 54L364 62L353 51L343 57L329 43zM-190 62L-158 92L-170 88L-180 96L-191 84L-202 88L-210 78zM640 72L672 94L660 92L648 98L638 88L624 86z",fill:"#F3F8FA",transform:"translate(0 -52)"},zemin);
+  el("path",{d:"M-420 270C-300 190-220 214-120 170S20 124 90 136S230 104 300 130S460 150 560 200S700 220 780 250V430H-420z",fill:"#5E8E7E",transform:"translate(0 -52)"},zemin);
 
   /* mahalleler sirti */
-  el("path",{"class":"teras",d:"M-420 200C-260 130 -90 40 30 0S250 -14 340 14S560 120 780 200V430H-420z",fill:"#74AE82"},zemin);
-  el("path",{"class":"teras",d:"M-420 250C-220 180 -40 110 70 88S270 84 350 70S600 170 780 240V430H-420z",fill:"#6AA87A"},zemin);
+  el("path",{"class":"teras",d:"M-420 215C-260 150 -90 68 30 32S250 18 340 44S560 140 780 215V430H-420z",fill:"#74AE82"},zemin);
+  el("path",{"class":"teras",d:"M-420 255C-220 190 -40 134 70 114S270 112 350 100S600 185 780 245V430H-420z",fill:"#6AA87A"},zemin);
   /* teraslar: ustten alta */
   var ton = ["#2F6B4A","#377652","#3F805A","#498B62","#54966B","#63A276"];
   for(var k=5;k>=0;k--){
@@ -788,8 +789,8 @@ var isikG, yildizG, gunesE, ayE, gece, gokU, gokA, durakG = [];
     }
   }
   var mh = el("g",{},zemin);
-  [[104,61],[122,62],[212,68],[290,116],[309,112],[42,112],[60,116],[330,72],[96,2]].forEach(function(p, i){ ev(mh, p[0], p[1], i); });
-  [[142,64],[162,65],[194,66],[272,122],[334,122],[22,118],[80,114],[222,20],[250,18],[272,24],[190,2],[214,-2],[348,68],[18,24],[150,104],[168,103]].forEach(function(p){ agac(mh, p[0], p[1], .6+rnd()*.35); });
+  [[104,93],[123,94],[214,98],[292,143],[311,140],[36,142],[334,104],[97,34]].forEach(function(p, i){ ev(mh, p[0], p[1], i); });
+  [[143,96],[162,96],[194,97],[274,146],[338,146],[16,146],[56,146],[80,144],[222,50],[250,48],[272,54],[196,32],[216,30],[349,98],[14,56]].forEach(function(p){ agac(mh, p[0], p[1], .6+rnd()*.35); });
   /* Coruh */
   el("path",{d:"M-420 632C-200 622 60 630 200 636S560 628 780 634V700H-420z",fill:"#2E8FA0"},zemin);
   var dg = el("g",{"class":"dalga",stroke:"#BDE9EC","stroke-width":1.4,"stroke-linecap":"round",opacity:.75},canliK);
@@ -857,8 +858,8 @@ function gokyuzu(dk){
   gokU.setAttribute("stop-color",U); gokA.setAttribute("stop-color",A); sahneEl.style.background = kar3(U,A,.3);
   gece.setAttribute("opacity",((1-gun)*.6).toFixed(3)); sahneEl.style.setProperty("--bu",(.8-(1-gun)*.62).toFixed(2)); 
   isikG.setAttribute("opacity",(1-sm(.1,.6,gun)).toFixed(3)); yildizG.setAttribute("opacity",((1-sm(0,.4,gun))*(1-kp)).toFixed(3));
-  gunesE.setAttribute("transform","translate("+(180+g.s*1.5).toFixed(1)+" "+Math.max(-40,40-Math.max(-12,g.h)*2.7).toFixed(1)+")"); gunesE.setAttribute("opacity",g.h>-6?(1-kp*.85):0);
-  ayE.setAttribute("transform","translate(236 -40)"); ayE.setAttribute("opacity",((1-sm(0,.35,gun))*(1-kp*.8)).toFixed(3));
+  gunesE.setAttribute("transform","translate("+(180+g.s*1.5).toFixed(1)+" "+Math.max(2,62-Math.max(-12,g.h)*2.7).toFixed(1)+")"); gunesE.setAttribute("opacity",g.h>-6?(1-kp*.85):0);
+  ayE.setAttribute("transform","translate(236 6)"); ayE.setAttribute("opacity",((1-sm(0,.35,gun))*(1-kp*.8)).toFixed(3));
   geceO = 1-gun; arac.style.setProperty("--bz",kar3("#8F9DBC","#FFFFFF",gun)); arac.style.setProperty("--mv",kar3("#1B3A72","#2C7BD0",gun)); arac.style.setProperty("--cm",kar3("#FFE2A0","#22323D",sm(.1,.6,gun)));
 }
 var geceO = 0;
@@ -879,7 +880,7 @@ function aracYap(s){
   g.addEventListener("click", function(e){ e.stopPropagation(); balonAc(s[0]); });
   return o;
 }
-var DUR = .35, GIR = .8, CIK = 4;                            // dakika: durakta bekleme, giris, mahalleye ayrilma (temsili)
+var DUR = .35, GIR = .8, CIK = 3.5;                            // dakika: durakta bekleme, giris, mahalleye ayrilma (temsili)
 function yerBul(s, g){
   if(g < 0) return {y:yAna, u:dUz[0]-170*Math.pow(-g/GIR,1), o:1, d:-1};
   if(g >= SON_OFS+DUR){ var t = (g-SON_OFS-DUR)/CIK, k = yKol[s[1]]; return {y:k, u:4+t*(k.L-4), o:1-sm(.7,1,t), d:-1, b:1-t*.35}; }
