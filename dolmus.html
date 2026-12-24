@@ -22,362 +22,192 @@
 <meta name="ICBM" content="41.1833, 41.8167">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="/img/artvin-dolmus-harita.webp">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;0,800;1,600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#f0f4f0;--white:#fff;--kart:#fff;
-  --koyu:#0f2318;--metin:#243320;--dim:#6b826e;--soluk:#9aaa9c;
-  --border:#dce8dc;--border2:#c8ddc8;
-  --yesil:#16a34a;--yesil-a:#dcfce7;--yesil-b:#bbf7d0;
-  --turuncu:#ea580c;--turuncu-a:#ffedd5;
-  --mavi:#2563eb;--mavi-a:#dbeafe;
-  --mor:#7c3aed;--mor-a:#ede9fe;
-  --deniz:#0891b2;--deniz-a:#cffafe;
-  --sarp:#d97706;--sarp-a:#fef3c7;
-}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-html,body{overflow-x:hidden;background:var(--bg);color:var(--metin);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh;line-height:1.6;}
-
-.nav{background:var(--white);border-bottom:2px solid var(--yesil);position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.25rem;box-shadow:0 1px 8px rgba(0,0,0,.06);}
-.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.14em;color:var(--yesil);text-decoration:none;}
-.nav-back{font-size:.7rem;font-weight:600;color:var(--dim);border:1.5px solid var(--border2);padding:.28rem .75rem;border-radius:6px;text-decoration:none;}
-
-.hero{background:var(--white);border-bottom:1px solid var(--border);padding:1.1rem 1.25rem .9rem;}
-.hero-rozet{display:inline-flex;align-items:center;gap:.4rem;background:var(--yesil-a);border:1.5px solid var(--yesil-b);border-radius:20px;padding:.25rem .85rem;font-size:.6rem;font-weight:700;color:var(--yesil);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem;}
-h1.hero-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,6.5vw,3rem);letter-spacing:.04em;color:var(--koyu);line-height:.95;margin-bottom:.5rem;}
-h1.hero-h span{color:var(--yesil);}
-.hero-sub{font-size:.82rem;color:var(--dim);line-height:1.7;max-width:480px;}
-
-.foto-wrap{overflow:hidden;max-height:220px;}
-.foto-wrap img{width:100%;height:220px;object-fit:cover;display:block;}
-
-.durak-wrap{padding:1rem 1.25rem .5rem;display:flex;flex-direction:column;gap:.75rem;}
-.durak{background:var(--white);border:1.5px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.04);}
-.durak::before{content:'';display:block;height:4px;background:var(--yesil);}
-.durak-ic{padding:1rem 1.1rem;}
-.durak-no{font-size:.58rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--yesil);margin-bottom:.3rem;}
-.durak-isim{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:.06em;color:var(--koyu);margin-bottom:.2rem;}
-.durak-adres{font-size:.75rem;color:var(--dim);margin-bottom:.4rem;line-height:1.6;}
-.durak-guzergah{font-size:.7rem;font-weight:600;color:var(--soluk);margin-bottom:.75rem;}
-.durak-guzergah span{color:var(--yesil);font-weight:700;}
-.durak-tel{display:flex;align-items:center;justify-content:space-between;text-decoration:none;background:var(--yesil-a);border:1.5px solid var(--yesil-b);border-radius:10px;padding:.65rem .9rem;}
-.durak-tel-ikon{font-size:1.1rem;}
-.durak-tel-bilgi{flex:1;padding:0 .65rem;}
-.durak-tel-label{font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);}
-.durak-tel-numara{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.08em;color:var(--koyu);}
-.durak-tel-ok{font-family:'Bebas Neue',sans-serif;font-size:.75rem;color:var(--yesil);font-weight:700;}
-
-.bolum{padding:.9rem 1.25rem .4rem;font-size:.6rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:.5rem;}
-.bolum::after{content:'';flex:1;height:1.5px;background:var(--border);}
-
-.bilgi{margin:0 1.25rem .6rem;background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:1rem;box-shadow:0 1px 4px rgba(0,0,0,.03);}
-.bilgi-h{font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--yesil);margin-bottom:.6rem;}
-.bilgi p{font-size:.82rem;color:var(--metin);line-height:1.85;}
-.bilgi strong{color:var(--koyu);}
-
-.durak-grid{display:grid;grid-template-columns:1fr;gap:.55rem;margin-bottom:.75rem;padding:0 1.25rem;}
-.dkart{border-radius:14px;padding:.9rem 1rem;border:1.5px solid;box-shadow:0 2px 6px rgba(0,0,0,.04);}
-.dk-ust{display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem;flex-wrap:wrap;}
-.dk-badge{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .65rem;border-radius:20px;flex-shrink:0;}
-.dk-yon{font-size:.72rem;color:var(--dim);font-weight:500;}
-.dk-isim{font-size:.88rem;font-weight:700;color:var(--koyu);margin-bottom:.2rem;}
-.dk-adres{font-size:.72rem;color:var(--dim);margin-bottom:.55rem;}
-.dk-tel{display:block;text-align:center;padding:.55rem;border-radius:8px;font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.08em;text-decoration:none;font-weight:700;}
-
-.dkart-yesil{background:var(--yesil-a);border-color:var(--yesil-b);}
-.badge-yesil{background:var(--yesil);color:#fff;}
-.dkart-yesil .dk-tel{background:var(--yesil);color:#fff;}
-.dkart-turuncu{background:var(--turuncu-a);border-color:#fed7aa;}
-.badge-turuncu{background:var(--turuncu);color:#fff;}
-.dkart-turuncu .dk-tel{background:var(--turuncu);color:#fff;}
-.dkart-mor{background:var(--mor-a);border-color:#ddd6fe;}
-.badge-mor{background:var(--mor);color:#fff;}
-.dkart-mor .dk-tel{background:var(--mor);color:#fff;}
-.dkart-mavi{background:var(--mavi-a);border-color:#bfdbfe;}
-.badge-mavi{background:var(--mavi);color:#fff;}
-.dkart-mavi .dk-tel{background:var(--mavi);color:#fff;}
-.dkart-deniz{background:var(--deniz-a);border-color:#a5f3fc;}
-.badge-deniz{background:var(--deniz);color:#fff;}
-.dkart-deniz .dk-tel{background:var(--deniz);color:#fff;}
-.dkart-sarp{background:var(--sarp-a);border-color:#fde68a;}
-.badge-sarp{background:var(--sarp);color:#fff;}
-.dkart-sarp .dk-tel{background:rgba(0,0,0,.06);color:var(--dim);cursor:default;}
-
-.tablo-wrap{margin:0 1.25rem .6rem;background:var(--white);border:1.5px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.04);}
-.tablo{width:100%;border-collapse:collapse;}
-.tablo thead tr{background:var(--yesil);color:#fff;}
-.tablo th{padding:.65rem 1rem;text-align:left;font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
-.tablo th:last-child{text-align:right;}
-.tablo td{padding:.65rem 1rem;font-size:.85rem;color:var(--metin);border-bottom:1px solid var(--border);}
-.tablo tr:last-child td{border-bottom:none;}
-.tablo tr:nth-child(even) td{background:var(--bg);}
-.tablo td:last-child{text-align:right;}
-.fiyat{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--yesil);letter-spacing:.05em;}
-.mesafe{font-size:.72rem;color:var(--soluk);}
-.durak-badge{font-size:.58rem;font-weight:700;padding:.12rem .45rem;border-radius:4px;margin-left:.35rem;vertical-align:middle;}
-.b1{background:var(--yesil-a);color:var(--yesil);}
-.b2{background:var(--mavi-a);color:var(--mavi);}
-
-.not{margin:0 1.25rem .6rem;background:#fffbeb;border:1.5px solid #fde68a;border-radius:12px;padding:.9rem 1rem;font-size:.78rem;color:#78350f;line-height:1.85;}
-.not b{color:#92400e;}
-
-.seo-bolum{background:var(--white);border-top:1px solid var(--border);padding:2rem 1.25rem 3rem;}
-.seo-bolum h2{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.06em;color:var(--koyu);margin-bottom:1rem;}
-.seo-bolum h3{font-size:.82rem;font-weight:800;color:var(--yesil);margin:.9rem 0 .4rem;text-transform:uppercase;letter-spacing:.06em;}
-.seo-bolum p{font-size:.82rem;color:var(--dim);line-height:1.9;margin-bottom:.5rem;}
-.seo-bolum strong{color:var(--metin);}
-.seo-bolum a{color:var(--yesil);font-weight:600;text-decoration:none;}
-
-.paylas{margin:0 1.25rem 2rem;display:flex;gap:.5rem;}
-.p-btn{flex:1;padding:.75rem .4rem;border-radius:10px;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:.35rem;transition:.15s;text-decoration:none;}
-.p-wp{background:#25D366;color:#fff;}
-.p-kop{background:var(--white);border:1.5px solid var(--border2);color:var(--metin);}
-
-footer{background:var(--koyu);padding:1.5rem 1.25rem;text-align:center;font-size:.68rem;color:rgba(255,255,255,.88);line-height:2;}
-.saat-uyari{margin-top:.75rem;padding:.75rem .85rem;border-radius:12px;background:#fff7e6;border:1px solid #f5c26b;color:#7a4b00;font-size:.78rem;line-height:1.6}
-.saat-uyari b{color:#5c3700}
-.gz-sonuc:not(:empty)+.saat-uyari.ust{display:none}
-footer a{color:var(--yesil-b);text-decoration:none;}
-
-/* GÜZERGAH SORGULAMA */
-.guzergah-modul{padding:.8rem 1rem .6rem;}
-.hz-yon{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#eef5f0;border-radius:12px;padding:4px;margin:.2rem 0 .7rem}
-.hz-yon button{border:0;background:transparent;border-radius:9px;padding:.55rem .3rem;font:inherit;font-weight:800;font-size:.8rem;color:var(--dim);cursor:pointer}
-.hz-yon button.on{background:var(--yesil);color:#fff;box-shadow:0 2px 8px rgba(22,101,52,.25)}
-.hz-l{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
-.hz-c{display:flex;flex-direction:column;align-items:flex-start;gap:.12rem;text-align:left;border:1.5px solid var(--border);background:#fff;border-radius:12px;padding:.6rem .7rem;cursor:pointer;font:inherit;color:var(--koyu);min-height:56px}
-.hz-c b{font-size:.98rem;font-weight:800}.hz-c small{font-size:.72rem;color:var(--dim);font-weight:700}
-.hz-c.on{border-color:var(--yesil);background:#f0fdf4;box-shadow:0 0 0 3px rgba(22,163,74,.15)}
-.hz-c:focus-visible{outline:2px solid var(--yesil);outline-offset:2px}
-.hz-not{font-size:.72rem;color:var(--dim);margin:.7rem 0 0;line-height:1.5}
-.gz-diger{margin-top:.75rem;border-top:1px dashed var(--border);padding-top:.6rem}
-.gz-diger summary{cursor:pointer;font-size:.78rem;font-weight:700;color:var(--yesil);list-style:none}
-.gz-diger summary::-webkit-details-marker{display:none}.gz-diger summary::before{content:"＋ "}.gz-diger[open] summary::before{content:"－ "}
-.gz-diger .gz-selects{margin-top:.6rem}
-.gz-gece{font-size:.76rem;background:#eef2ff;color:#3730a3;border-radius:10px;padding:.55rem .7rem;margin:0 0 .55rem;line-height:1.5}
-.gz-kart{background:var(--white);border-radius:16px;padding:1.1rem;box-shadow:0 2px 12px rgba(0,0,0,.07);border:1px solid var(--border);}
-.gz-h{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.08em;color:var(--koyu);margin-bottom:.85rem;}
-.gz-selects{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.65rem;}
-.gz-grup{display:flex;flex-direction:column;gap:.25rem;}
-.gz-label{font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soluk);}
-.gz-select{background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:.65rem .75rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.82rem;font-weight:600;color:var(--metin);width:100%;-webkit-appearance:none;appearance:none;}
-.gz-select:focus{outline:none;border-color:var(--yesil);}
-.gz-btn{width:100%;background:var(--yesil);color:#fff;border:none;border-radius:10px;padding:.8rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.4rem;}
-.gz-btn:active{transform:scale(.98);}
-.gz-sonuc{display:none;margin-top:.85rem;}
-.gz-sonuc-baslik{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.06em;color:var(--koyu);margin-bottom:.65rem;}
-.gz-bilgi-grid{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-bottom:.75rem;}
-.gz-bilgi{background:var(--bg);border-radius:10px;padding:.6rem .5rem;text-align:center;border:1px solid var(--border);}
-.gz-bilgi-etiket{font-size:.56rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soluk);margin-bottom:.2rem;}
-.gz-bilgi-deger{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.04em;color:var(--koyu);}
-.gz-bilgi-deger.yesil{color:var(--yesil);}
-.gz-durak{background:var(--yesil-a);border:1.5px solid var(--yesil-b);border-radius:12px;padding:.85rem;}
-.gz-durak-h{font-size:.78rem;font-weight:700;color:var(--koyu);margin-bottom:.2rem;}
-.gz-durak-adres{font-size:.63rem;color:var(--dim);margin-bottom:.55rem;}
-.gz-durak-btns{display:flex;gap:.4rem;}
-.gz-ara{flex:1;display:flex;align-items:center;justify-content:center;gap:.3rem;background:var(--yesil);color:#fff;border-radius:8px;padding:.55rem;text-decoration:none;font-size:.75rem;font-weight:700;}
-.gz-rezerv{flex:1;display:flex;align-items:center;justify-content:center;gap:.3rem;background:var(--white);color:var(--yesil);border:1.5px solid var(--yesil-b);border-radius:8px;padding:.55rem;text-decoration:none;font-size:.75rem;font-weight:700;}
-
-/* ===== DURAK FOTOGRAFLARI — tek ebat + karartma + filigran ===== */
-.durak-foto-kutu{
-  position:relative;
-  width:100%;
-  aspect-ratio:16/9;          /* hepsi ayni ebat */
-  border-radius:12px;
-  overflow:hidden;
-  margin-bottom:.75rem;
-  background:#e8f0e8;
-}
-.durak-foto-kutu img{
-  width:100%;
-  height:100%;
-  object-fit:cover;           /* tasmadan doldur */
-  display:block;
-  filter:brightness(.86) saturate(1.05);  /* hafif karartma */
-  transition:transform .35s ease, filter .35s ease;
-}
-.durak-foto-kutu:hover img{
-  transform:scale(1.03);
-  filter:brightness(.94) saturate(1.08);
-}
-/* Ust karartma gradyani - yazi okunsun */
-.durak-foto-kutu::before{
-  content:'';
-  position:absolute;inset:0;
-  background:linear-gradient(to bottom, rgba(0,0,0,.06) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,.28) 100%);
-  pointer-events:none;z-index:1;
-}
-/* Filigran */
-.durak-foto-kutu::after{
-  content:'Artvin Rehber';
-  position:absolute;
-  right:10px;bottom:8px;
-  font-size:.6rem;
-  font-weight:700;
-  letter-spacing:.08em;
-  color:rgba(255,255,255,.88);
-  text-shadow:0 1px 4px rgba(0,0,0,.55);
-  pointer-events:none;z-index:2;
-  font-family:'Inter',sans-serif;
-}
-
-/* ===== IMKAN ETIKETLERI ===== */
-.imkan-satir{
-  display:flex;flex-wrap:wrap;gap:.4rem;
-  margin:.65rem 0 .2rem;
-}
-.imkan-etk{
-  display:inline-flex;align-items:center;gap:.3rem;
-  font-size:.66rem;font-weight:600;
-  background:var(--yesil-a);
-  border:1px solid var(--yesil-b);
-  color:#15803d;
-  padding:.3rem .6rem;
-  border-radius:20px;
-  white-space:nowrap;
-}
-.imkan-etk .ik{font-size:.78rem;line-height:1}
-
-/* ===== KONUM BUTONU ===== */
-.durak-konum-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:.35rem;
-  width:100%;
-  font-size:.72rem;font-weight:700;
-  background:var(--mavi);color:#fff;
-  border:none;border-radius:10px;
-  padding:.6rem .8rem;
-  text-decoration:none;
-  margin-top:.5rem;
-  transition:.15s;
-}
-.durak-konum-btn:hover{background:#1d4ed8;transform:translateY(-1px)}
-
-/* Tam durak karti */
-.tam-durak-kart{
-  background:var(--kart);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:.9rem;
-  margin-bottom:1rem;
-}
-.tam-durak-kart.artvin-merkez{
-  border-color:var(--yesil-b);
-  background:linear-gradient(180deg, var(--yesil-a) 0%, var(--kart) 30%);
-}
-.tdk-isim{font-size:.92rem;font-weight:800;color:var(--koyu);margin-bottom:.2rem}
-.tdk-adres{font-size:.7rem;color:var(--dim);margin-bottom:.15rem}
-.tdk-hatlar{font-size:.66rem;color:var(--soluk);margin-bottom:.5rem}
-.tdk-rozet{
-  display:inline-block;font-size:.58rem;font-weight:800;
-  background:var(--yesil);color:#fff;
-  padding:.15rem .5rem;border-radius:10px;
-  letter-spacing:.05em;margin-left:.4rem;vertical-align:middle;
-}
-
-/* ===== DURAK FOTOGRAFLARI (tek ebat + karartma + filigran) ===== */
-.dk-foto{
-  position:relative;
-  width:100%;
-  aspect-ratio:16/9;
-  border-radius:10px;
-  overflow:hidden;
-  margin-bottom:.7rem;
-  background:rgba(0,0,0,.25);
-}
-.dk-foto img{
-  width:100%;height:100%;
-  object-fit:cover;
-  display:block;
-  filter:brightness(.88);
-  transition:transform .35s ease, filter .25s ease;
-}
-.dk-foto:hover img{transform:scale(1.04);filter:brightness(.95)}
-/* Ust gradyan (yazi okunurlugu) */
-.dk-foto::before{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg, rgba(0,0,0,.12) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,.30) 100%);
-  pointer-events:none;z-index:1;
-}
-/* Filigran */
-.dk-foto::after{
-  content:"Artvin Rehber";
-  position:absolute;right:.6rem;bottom:.5rem;z-index:2;
-  font-size:.58rem;font-weight:700;letter-spacing:.06em;
-  color:rgba(255,255,255,.88);
-  text-shadow:0 1px 4px rgba(0,0,0,.75);
-  pointer-events:none;
-}
-
-/* ===== IMKAN ETIKETLERI ===== */
-.dk-imkan{
-  display:flex;flex-wrap:wrap;gap:.32rem;
-  margin:.55rem 0 .6rem;
-}
-.imk{
-  display:inline-flex;align-items:center;gap:.22rem;
-  font-size:.6rem;font-weight:600;
-  padding:.24rem .52rem;border-radius:20px;
-  background:rgba(255,255,255,.06);
-  border:1px solid rgba(255,255,255,.1);
-  color:rgba(255,255,255,.88);
-  white-space:nowrap;
-}
-.imk-cay{background:rgba(217,119,6,.12);border-color:rgba(217,119,6,.28);color:#fbbf24}
-.imk-yemek{background:rgba(220,38,38,.1);border-color:rgba(220,38,38,.25);color:#f87171}
-.imk-corba{background:rgba(234,88,12,.1);border-color:rgba(234,88,12,.25);color:#fb923c}
-.imk-aparatif{background:rgba(101,163,13,.1);border-color:rgba(101,163,13,.25);color:#a3e635}
-.imk-bankamatik{background:rgba(37,99,235,.1);border-color:rgba(37,99,235,.25);color:#60a5fa}
-.imk-kapali{background:rgba(124,58,237,.1);border-color:rgba(124,58,237,.25);color:#a78bfa}
-.imk-alisveris{background:rgba(8,145,178,.1);border-color:rgba(8,145,178,.25);color:#22d3ee}
-
-/* ===== KONUM BUTONU ===== */
-.dk-konum{
-  display:flex;align-items:center;justify-content:center;gap:.35rem;
-  width:100%;
-  font-size:.7rem;font-weight:700;
-  text-decoration:none;
-  padding:.6rem .8rem;
-  margin-top:.45rem;
-  border-radius:9px;
-  background:rgba(37,99,235,.12);
-  border:1px solid rgba(37,99,235,.32);
-  color:#60a5fa;
-  transition:all .16s;
-}
-.dk-konum:hover{background:#2563eb;color:#fff;transform:translateY(-1px)}
-
-/* ═══ FLOATING INSTAGRAM BUTONU (sabit, kaydırdıkça takip eder) ═══ */
-#igFloat{position:fixed;bottom:1.5rem;left:1rem;z-index:495;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(220,39,67,.4);text-decoration:none;transition:.2s;animation:igNabiz 2.5s ease-in-out 2}
-#igFloat:hover{transform:scale(1.1)}
-#igFloat svg{width:26px;height:26px}
-@keyframes igNabiz{0%,100%{box-shadow:0 4px 16px rgba(220,39,67,.4)}50%{box-shadow:0 4px 24px rgba(220,39,67,.7)}}
-@media(max-width:380px){#igFloat{width:46px;height:46px;bottom:1.2rem;left:.8rem}#igFloat svg{width:22px;height:22px}}
+:root{--ink:#152420;--bg:#EEF3EF;--card:#fff;--line:#D6E0D9;--mut:#51635B;--koyu:#103B34;--tur:#E4581A;--tur-k:#B53F0B;--yes:#0B7A45}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:1.15;letter-spacing:.01em}
+a{color:var(--yes)}[hidden]{display:none!important}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+:is(button,a,summary,select):focus-visible{outline:3px solid #2F7BE8;outline-offset:2px}
+.nav{position:sticky;top:0;z-index:60;background:var(--koyu)}
+.nav .wrap{height:46px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font:600 15px Oswald,sans-serif;letter-spacing:.14em;text-decoration:none;color:#fff}.nav-back{font-size:14px;font-weight:600;text-decoration:none;color:#C4D8D0}
+.ust{background:var(--koyu);color:#fff;padding:5px 0 12px}.ust h1{font-size:clamp(22px,6.500vw,34px);font-weight:700}.ust h1 span{color:#FFB37A}.ust p{font-size:14px;color:#C4D8D0;margin-top:3px}
+/* pano: nereden-nereye + harita + sonuç */
+.pano{background:var(--card);margin:0 -16px 20px;border-radius:0 0 20px 20px;box-shadow:0 10px 26px -18px rgba(16,59,52,.6);overflow:hidden}
+.sor{background:var(--koyu);margin-top:-1px;padding:1px 16px 13px;display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:7px;align-items:end}
+.sor label{font-size:13px;font-weight:600;color:#C4D8D0;min-width:0}
+.sor select{display:block;width:100%;height:48px;margin-top:3px;border:0;border-radius:12px;background:#fff;color:var(--ink);font:700 16px Figtree,sans-serif;padding:0 9px}
+.sor button{height:48px;border:1.5px solid #4C7A6F;border-radius:12px;background:none;color:#fff;font-size:20px;cursor:pointer}
+.har{position:relative;aspect-ratio:360/322.2;background:#C9D6CC url(/img/artvin-dolmus-harita.webp) center/100% 100%;overflow:hidden}
+.har svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.yb{fill:none;stroke:#23423A;stroke-width:3.400;stroke-linecap:round;stroke-linejoin:round;opacity:.55}.yi{fill:none;stroke:#fff;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+.ya{fill:none;stroke:var(--tur);stroke-width:4.200;stroke-linecap:round;stroke-linejoin:round}.yg{fill:none;stroke:#fff;stroke-width:6.600;stroke-linecap:round;stroke-linejoin:round}
+.uc{stroke:#152420;stroke-width:.9;opacity:.65}.nk{fill:#fff;stroke:#152420;stroke-width:1.800}.nk.on{fill:var(--tur)}
+.lv{position:absolute;transform:translate(-50%,-50%);border:0;border-radius:9px;background:rgba(255,255,255,.95);color:var(--ink);padding:3px 8px 4px;text-align:center;white-space:nowrap;cursor:pointer;font:600 13.500px/1.15 Oswald,"Arial Narrow",sans-serif;letter-spacing:.02em;box-shadow:0 2px 7px rgba(10,40,32,.32)}
+.lv::before{content:"";position:absolute;inset:-7px -4px}.lv small{display:block;font:700 12.500px/1.2 Figtree,sans-serif;letter-spacing:0;color:var(--tur-k);font-variant-numeric:tabular-nums}
+.lv.bas{background:var(--koyu);color:#fff}.lv.bas small{color:#FFC59B}.lv.var{background:var(--tur-k);color:#fff}.lv.var small{color:#fff}
+/* sonuç */
+.son{padding:14px 16px 16px}
+.bek{font-size:15.500px;line-height:1.5;color:var(--mut);text-align:center}.bek b{color:var(--ink)}
+.sb{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.sb h2{font-size:23px}.sb p{font-size:14.500px;line-height:1.4;color:var(--mut);margin-top:3px}
+.uc-f{font:700 32px/1 Oswald,sans-serif;color:var(--tur-k);white-space:nowrap;text-align:right}.uc-f small{display:block;font:600 13px/1.3 Figtree,sans-serif;color:var(--mut)}
+.bacak{border:1px solid var(--line);border-radius:14px;margin-top:11px;overflow:hidden}
+.bacak h3{background:#E6EFE9;font:700 14.500px/1.35 Figtree,sans-serif;padding:8px 13px}
+.bi{display:grid;grid-template-columns:1fr 1fr}.bi div{padding:10px 13px 9px;min-width:0}.bi div+div{border-left:1px solid var(--line)}.bi span{display:block;font-size:13px;color:var(--mut)}.bi b{display:block;font-size:16px;line-height:1.3}
+.dr{display:flex;gap:12px;align-items:center;padding:10px 13px;border-top:1px solid var(--line)}.dr img{width:92px;height:64px;object-fit:cover;border-radius:9px;flex:none;background:#DDE6E0}.dr b{display:block;font-size:15.500px;line-height:1.3}.dr span{display:block;font-size:14px;line-height:1.35;color:var(--mut)}
+.dg{display:grid;grid-template-columns:1.350fr 1fr;gap:8px;padding:0 13px 13px}
+.dg a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:12px;font-weight:800;font-size:15.500px;text-decoration:none;white-space:nowrap}.dg .ara{background:var(--yes);color:#fff}.dg .yer{border:1.5px solid var(--line);color:var(--ink)}.dg.tek{grid-template-columns:1fr}
+.nt{font-size:14.500px;line-height:1.45;color:var(--mut);margin-top:10px}.nt b{color:var(--ink)}.nt.uy{background:#FFF1DE;color:#663400;border-radius:11px;padding:9px 12px}
+/* bölümler */
+.bl{margin-bottom:22px}.bl>h2{font-size:21px;margin-bottom:9px}
+.kart{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.tb{width:100%;border-collapse:collapse}.tb th,.tb td{text-align:left;padding:10px 6px;border-top:1px solid var(--line);vertical-align:middle}.tb thead th{border-top:0;font-size:13px;font-weight:600;color:var(--mut);padding:9px 6px 7px}
+.tb :is(th,td):first-child{padding-left:14px}.tb :is(th,td):last-child{text-align:right;padding-right:14px}
+.tb tbody th{font-weight:700;font-size:16px;line-height:1.25}.tb small{display:block;font-weight:400;font-size:13px;line-height:1.35;color:var(--mut)}.tb td{font-size:14.500px;line-height:1.3}.tb td:last-child{font:600 19px/1.2 Oswald,sans-serif;white-space:nowrap}
+.dn{display:inline-block;min-width:26px;text-align:center;border-radius:7px;font-weight:800;font-size:14px;padding:2px 7px;background:#DCEBE2;color:#0B5A35}.dn.d2{background:#FFE3CF;color:#8A3208}
+.ek{border-top:1px solid var(--line);padding:11px 14px;font-size:14.500px;line-height:1.5;color:var(--mut)}.ek b{color:var(--ink)}.ek a{font-weight:700}
+.iki{display:grid;gap:11px}
+.du img{display:block;width:100%;height:158px;object-fit:cover;background:#DDE6E0}.du .ic{padding:12px 14px 0}.du h3{font-size:18.500px;display:flex;align-items:center;gap:8px}.du p{font-size:14.500px;line-height:1.45;color:var(--mut);margin-top:4px}.du p b{color:var(--ink)}.du .dg{padding:11px 14px 14px}
+.sat{position:relative}.sat+.sat{border-top:1px solid var(--line)}
+.sat summary{list-style:none;cursor:pointer;min-height:58px;padding:9px 156px 9px 14px;display:flex;flex-direction:column;justify-content:center;font-weight:700;font-size:16px;line-height:1.25}.sat summary{align-items:flex-start;gap:7px;padding-top:11px;padding-bottom:12px}
+.gor{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 12px 4px 9px;border-radius:99px;background:var(--tur-k);color:#fff;font-size:14.500px;font-weight:800;line-height:1.2;white-space:nowrap;animation:gorat 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*.3s)}
+.gor i{font-style:normal}.gor .kp{display:none}
+.gor svg{width:19px;height:19px;flex:none;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;animation:gorsal 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*.3s)}
+.gor::before{content:"";position:absolute;inset:0;border-radius:99px;box-shadow:0 0 0 2px var(--tur);opacity:0;animation:gorhal 3.6s ease-out infinite;animation-delay:calc(var(--i)*.3s);pointer-events:none}
+@keyframes gorat{0%,34%,100%{transform:none;background:var(--tur-k)}8%{transform:scale(1.07);background:#D14A0E}17%{transform:none}25%{transform:scale(1.045);background:#D14A0E}}
+@keyframes gorsal{0%,30%,100%{transform:none}7%{transform:rotate(-14deg)}14%{transform:rotate(12deg)}22%{transform:rotate(-7deg)}}
+@keyframes gorhal{0%{opacity:.95;transform:none}32%,100%{opacity:0;transform:scale(1.17,1.6)}}
+.sat [open] .gor{animation:none;background:#E9EFEB;color:var(--ink)}.sat [open] .gor::before,.sat [open] .gor svg{animation:none}.sat [open] .gor svg{stroke:var(--ink)}.sat [open] .ac1{display:none}.sat [open] .gor .kp{display:inline}
+summary::-webkit-details-marker{display:none}
+.sat>a{position:absolute;right:10px;top:20px;height:40px;width:138px;display:flex;align-items:center;justify-content:center;border-radius:11px;background:#E3F1E8;color:#0B5A35;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+.sat .ac{padding:0 14px 13px}.sat .ac img{width:100%;height:170px;object-fit:cover;border-radius:12px;display:block;background:#DDE6E0}.sat .ac p{font-size:14.500px;color:var(--mut);margin:8px 0}.sat .ac a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;border:1.5px solid var(--line);font-weight:700;font-size:15px;color:var(--ink);text-decoration:none}
+.sss details+details{border-top:1px solid var(--line)}.sss summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 14px;font-weight:700;font-size:15.500px;line-height:1.35}.sss summary::after{content:"+";font:500 22px/1 Oswald,sans-serif;color:var(--yes);transition:transform .2s;flex:none}.sss [open]>summary::after{transform:rotate(45deg)}
+.sss p{padding:0 14px 14px;font-size:15px;line-height:1.55;color:#2E403A}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.pay>button,.pay .kart-btn{display:flex;align-items:center;justify-content:center;min-height:50px;width:auto;margin:0;border:1.5px solid var(--line);border-radius:12px;background:#fff;box-shadow:none;color:var(--ink);font:700 15px/1.2 Figtree,sans-serif;cursor:pointer;padding:5px}.pay .kart-btn{order:-1;background:var(--koyu);border-color:var(--koyu);color:#fff}
+.wp-ilt{display:flex;align-items:center;gap:13px;background:#0B7A45;color:#fff;text-decoration:none;border-radius:14px;padding:13px 16px;margin-bottom:22px}
+.wp-ilt svg{width:34px;height:34px;fill:#fff;flex:none}.wp-ilt b{display:block;font:700 16px/1.3 Figtree,sans-serif}.wp-ilt small{display:block;font:600 14px/1.4 Figtree,sans-serif;color:#E2F6EB}
+.ilg{display:grid;grid-template-columns:1fr 1fr;gap:7px}.ilg a{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 11px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-weight:700;font-size:14.500px;line-height:1.25;color:var(--ink);text-decoration:none}
+footer{border-top:1px solid var(--line);padding:16px;text-align:center;font-size:14px;line-height:1.9;color:var(--mut)}footer a{font-weight:600;text-decoration:none}
+@media(min-width:800px){.pano{margin:0 0 22px}.lv{font-size:18px;padding:5px 12px 6px}.lv small{font-size:15px}.iki{grid-template-columns:1fr 1fr}.ilg{grid-template-columns:repeat(3,1fr)}.bacaklar{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 11px}}
+@media(max-width:350px){.gor i{display:none}.gor .ac1{text-transform:none}.gor .ac1::first-letter{text-transform:uppercase}.gor .ac1{display:inline-block}.gor{padding-right:9px}.lv{font-size:12.500px;padding:2px 5px 3px}.sat summary{padding-right:148px}.dg a{font-size:14.500px}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5859270127915377"
      crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://www.artvinrehber.com/dolmus.html","dateModified": "2026-11-21","datePublished":"2026-01-01"}</script>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "Artvin Borçka dolmuş ücreti kaç TL?", "acceptedAnswer": {"@type": "Answer", "text": "Artvin merkez ile Borçka arası dolmuş ücreti 22 Eylül 2026 tarifesine göre 250₺'dir."}},
-    {"@type": "Question", "name": "Artvin Hopa dolmuş ücreti kaç TL?", "acceptedAnswer": {"@type": "Answer", "text": "Artvin merkez ile Hopa arası dolmuş ücreti 22 Eylül 2026 tarifesine göre 400₺'dir."}},
-    {"@type": "Question", "name": "Artvin Şavşat dolmuş ücreti kaç TL?", "acceptedAnswer": {"@type": "Answer", "text": "Artvin merkez ile Şavşat arası dolmuş ücreti 22 Eylül 2026 tarifesine göre 400₺'dir."}},
-    {"@type": "Question", "name": "Artvin Yusufeli dolmuş ücreti kaç TL?", "acceptedAnswer": {"@type": "Answer", "text": "Artvin merkez ile Yusufeli arası dolmuş ücreti 22 Eylül 2026 tarifesine göre 400₺'dir."}},
-    {"@type": "Question", "name": "Artvin Ardanuç dolmuş ücreti kaç TL?", "acceptedAnswer": {"@type": "Answer", "text": "Artvin merkez ile Ardanuç arası dolmuş ücreti 22 Eylül 2026 tarifesine göre 350₺'dir."}},
-    {"@type": "Question", "name": "Artvin Hopa dolmuşu kaçta kalkar?", "acceptedAnswer": {"@type": "Answer", "text": "Artvin'den Hopa'ya ilk dolmuş otogar yanındaki Durak 1'den saat 07:00'de kalkar; sonrasında genellikle saat başı sefer vardır. Araç dolmazsa sefer gecikebilir, yola çıkmadan durağı (0466 212 22 36) aramak en doğrusudur."}},
-    {"@type": "Question", "name": "Artvin Şavşat ve Yusufeli dolmuşu kaçta kalkar?", "acceptedAnswer": {"@type": "Answer", "text": "Artvin'den Şavşat ve Yusufeli dolmuşlarının ilk seferi otogar yanındaki Durak 1'den saat 08:30'da kalkar; sonrasında genellikle saat başı sefer vardır. Güncel saat için durağı (0466 212 22 36) arayın."}},
-    {"@type": "Question", "name": "Artvin dolmuş durağı nerede?", "acceptedAnswer": {"@type": "Answer", "text": "Artvin merkez dolmuş durağı otogar yakınında bulunmaktadır. Tüm ilçelere giden minibüsler buradan kalkmaktadır."}},
-    {"@type": "Question", "name": "Artvin Arhavi dolmuş ücreti kaç TL?", "acceptedAnswer": {"@type": "Answer", "text": "Artvin merkez ile Arhavi arası dolmuş ücreti 22 Eylül 2026 tarifesine göre 450₺'dir."}},
-    {"@type": "Question", "name": "Hopa'dan Kemalpaşa'ya dolmuş var mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, Hopa-Kemalpaşa arası sahil hattında sık dolmuş seferi bulunur ve yolculuk yaklaşık 15-20 dakika sürer."}},
-    {"@type": "Question", "name": "Borçka'dan Hopa'ya doğrudan dolmuş var mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, Borçka'dan Hopa'ya doğrudan dolmuş vardır; Borçka'daki Hopa durağından kalkar (0466 415 31 56). Arhavi'ye doğrudan dolmuş yoktur, Hopa'da aktarma yapılır."}},
-    {"@type": "Question", "name": "Rize'den Artvin'e dolmuş var mı?", "acceptedAnswer": {"@type": "Answer", "text": "Rize ile Artvin arasında düzenli bir dolmuş seferi bulunmamaktadır; bu güzergahta genellikle şehirlerarası otobüs firmaları tercih edilir. Alternatif olarak Rize-Artvin Havalimanı üzerinden Havaş ile ulaşım sağlanabilir."}},
-    {"@type": "Question", "name": "Artvin dolmuş durağı telefon numarası nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Artvin otogar yanı durağı (Hopa, Arhavi, Şavşat, Yusufeli) 0466 212 22 36; Artrium AVM alt virajı durağı (Borçka, Ardanuç, Murgul) 0466 212 22 32. İlçelerden: Hopa 0466 351 66 70, Hopa-Kemalpaşa-Sarp 0466 351 57 75, Arhavi 0466 312 60 50, Borçka 0466 415 33 53, Şavşat 0466 517 12 50, Ardanuç 0466 611 34 35, Murgul 0466 711 30 66, Yusufeli 0466 811 24 74."}}
-  ]
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Artvin Dolmuş Saatleri, Fiyatları ve Durak Telefonları 2026",
+ "url": "https://www.artvinrehber.com/dolmus.html",
+ "inLanguage": "tr",
+ "datePublished": "2026-01-01",
+ "dateModified": "2026-12-24"
 }
 </script>
-
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Artvin dolmuş durağı nerede?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Artvin merkezde iki durak var. Hopa, Arhavi, Şavşat ve Yusufeli dolmuşları otogar yanındaki ana duraktan (Erzurum Caddesi No:9), Borçka, Ardanuç ve Murgul dolmuşları Artrium AVM alt virajındaki duraktan kalkar. Otogardaki görevliye söylersen Borçka, Ardanuç ve Murgul'a otogardan da binebilirsin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Artvin ilçe dolmuş ücretleri ne kadar?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "22 Eylül 2026 tarifesine göre Artvin merkezden Borçka 250 TL, Murgul 330 TL, Ardanuç 350 TL, Hopa, Şavşat ve Yusufeli 400 TL, Arhavi ve Kemalpaşa 450 TL'dir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Artvin Hopa dolmuşu kaçta kalkar?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Artvin'den Hopa'ya ilk dolmuş otogar yanındaki Durak 1'den saat 07:00'de kalkar; sonrasında genellikle saat başı sefer vardır. Araç dolmazsa sefer gecikebilir, yola çıkmadan durağı (0466 212 22 36) aramak en doğrusudur."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Artvin Şavşat ve Yusufeli dolmuşu kaçta kalkar?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Artvin'den Şavşat ve Yusufeli dolmuşlarının ilk seferi otogar yanındaki Durak 1'den saat 08:30'da kalkar; sonrasında genellikle saat başı sefer vardır. Güncel saat için durağı (0466 212 22 36) ara."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Artvin'den son dolmuş kaçta?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Son sefer saati ilçeye ve güne göre değişir, bu yüzden sayfada saat vermiyoruz. Akşam seferler azalır; akşam yola çıkacaksan mutlaka önce durağı ara."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Murgul'a dolmuş ne zaman kalkıyor?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Artvin'den Murgul'a günde tek sefer vardır ve saat 16:00'da Artrium altındaki Durak 2'den kalkar. Önceden ararsan otogardan da yolcu alır. Dönüş saatini Murgul durağına (0466 711 30 66) sor."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Borçka'dan Hopa'ya doğrudan dolmuş var mı?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Evet, Borçka'dan Hopa'ya doğrudan dolmuş vardır; Borçka'daki Hopa durağından kalkar (0466 415 31 56). Arhavi'ye doğrudan dolmuş yoktur, Hopa'da aktarma yapılır."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hopa'dan Kemalpaşa'ya dolmuş var mı?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Evet, Hopa-Kemalpaşa arası sahil hattında sık dolmuş seferi bulunur ve yolculuk yaklaşık 15-20 dakika sürer. Durak telefonu 0466 351 57 75."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Rize'den Artvin'e dolmuş var mı?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Rize ile Artvin arasında düzenli bir dolmuş seferi yoktur; bu yolda genellikle şehirler arası otobüsler kullanılır. Rize-Artvin Havalimanı'ndan ise Havaş ile gelebilirsin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kışın ilçe dolmuşları çalışır mı?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Çalışır, ancak kar ve buzlanma nedeniyle özellikle Şavşat ve Ardanuç seferlerinde gecikme olabilir. Yola çıkmadan hava durumuna bak ve durağı ara."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Artvin dolmuş durağı telefon numarası nedir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Artvin otogar yanı durağı (Hopa, Arhavi, Şavşat, Yusufeli) 0466 212 22 36; Artrium AVM alt virajı durağı (Borçka, Ardanuç, Murgul) 0466 212 22 32. İlçelerden: Hopa 0466 351 66 70, Hopa-Kemalpaşa-Sarp 0466 351 57 75, Arhavi 0466 312 60 50, Borçka 0466 415 33 53, Şavşat 0466 517 12 50, Ardanuç 0466 611 34 35, Murgul 0466 711 30 66, Yusufeli 0466 811 24 74."
+   }
+  }
+ ]
+}
+</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -393,629 +223,202 @@ footer a{color:var(--yesil-b);text-decoration:none;}
 </script>
 </head>
 <body>
+<nav class="nav"><div class="wrap"><a class="nav-logo" href="/">ARTVİN REHBERİ</a><a class="nav-back" href="/">← Ana Sayfa</a></div></nav>
+<header class="ust"><div class="wrap"><h1>Artvin İlçe <span>Dolmuş</span> Saatleri ve Fiyatları 2026</h1><p>22 Eylül 2026 kooperatif tarifesi</p></div></header>
 
-<nav class="nav">
-  <a class="nav-logo" href="/">ARTVİN REHBERİ</a>
-  <a class="nav-back" href="/">← Ana Sayfa</a>
-</nav>
-
-<div class="hero">
-  <div class="hero-rozet">🚐 2026 Güncel Tarife</div>
-  <h1 class="hero-h">Artvin İlçeler Arası Dolmuş Durakları ve Fiyatları 2026</h1>
-  <p class="hero-sub">Gideceğin ilçeye dokun: ilk sefer, ücret, durak ve telefon tek kartta.</p>
-</div>
-
-
-<!-- DURAK TELEFONLARI -->
-<style>
-.dt{max-width:760px;margin:1rem auto 0;padding:0 1rem}
-.ilk-kutu{margin-top:.8rem;background:#f0f9f4;border:1px solid #bfe3cf;border-radius:14px;padding:.8rem .85rem}
-.ilk-h{font-weight:800;font-size:.9rem;color:var(--koyu);margin-bottom:.5rem}
-.ilk-l{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
-.ilk-l div{background:#fff;border:1px solid #d7eee1;border-radius:10px;padding:.45rem .55rem;display:flex;flex-direction:column;gap:.1rem}
-.ilk-l b{font-size:.86rem;color:var(--koyu)}.ilk-l span{font-size:.72rem;color:var(--dim);font-weight:600}
-.ilk-not{font-size:.72rem;color:var(--dim);margin:.55rem 0 0;line-height:1.5}
-.dt h2{font-size:1.05rem;font-weight:800;color:var(--koyu);margin:0 0 .2rem}
-.dt p{font-size:.78rem;color:var(--dim);margin:0 0 .7rem}
-.dt-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.4rem}
-.dt-k{display:flex;flex-direction:column;gap:.25rem;background:var(--kart);border:1px solid var(--border);border-radius:12px;padding:.55rem .65rem;text-decoration:none;color:var(--metin)}
-.dt-k:focus-visible{outline:2px solid var(--yesil);outline-offset:2px}
-.dt-y b{display:block;font-size:.86rem;color:var(--koyu)}.dt-y small{font-size:.7rem;color:var(--dim)}
-.dt-n{font-weight:800;font-size:.82rem;color:var(--yesil);white-space:nowrap}
-.dt-n::before{content:"📞 "}
-</style>
-<!-- GÜZERGAH SORGULAMA MODÜLÜ -->
-<div class="guzergah-modul">
-  <div class="gz-kart">
-    <div class="gz-h">🚐 Nereye gidiyorsun?</div>
-    <div class="hz-yon" role="group" aria-label="Yön"><button type="button" class="on" data-yon="git">Artvin'den ilçeye</button><button type="button" data-yon="gel">İlçeden Artvin'e</button></div>
-    <div class="hz-l" id="hzL" aria-live="polite"></div>
-    <div class="gz-sonuc" id="gzSonuc"></div>
-    <details class="gz-diger"><summary>İlçeden ilçeye mi gideceksin? (ör. Borçka → Hopa)</summary>
-    <div class="gz-selects">
-      <div class="gz-grup">
-        <label class="gz-label">Nereden</label>
-        <select class="gz-select" id="gzNereden">
-          <option value="">Seç...</option>
-          <option value="artvin">Artvin Merkez</option>
-          <option value="hopa">Hopa</option>
-          <option value="borcka">Borçka</option>
-          <option value="ardanuc">Ardanuç</option>
-          <option value="murgul">Murgul</option>
-          <option value="savsat">Şavşat</option>
-          <option value="arhavi">Arhavi</option>
-          <option value="yusufeli">Yusufeli</option>
-          <option value="kemalpasa">Kemalpaşa</option>
-        </select>
-      </div>
-      <div class="gz-grup">
-        <label class="gz-label">Nereye</label>
-        <select class="gz-select" id="gzNereye">
-          <option value="">Seç...</option>
-          <option value="artvin">Artvin Merkez</option>
-          <option value="hopa">Hopa</option>
-          <option value="borcka">Borçka</option>
-          <option value="ardanuc">Ardanuç</option>
-          <option value="murgul">Murgul</option>
-          <option value="savsat">Şavşat</option>
-          <option value="arhavi">Arhavi</option>
-          <option value="yusufeli">Yusufeli</option>
-          <option value="kemalpasa">Kemalpaşa</option>
-        </select>
-      </div>
-    </div>
-    <button class="gz-btn" id="gzBtn">🔍 Güzergahı Göster</button>
-    </details>
-    <p class="hz-not">⏰ Saatler kesin değildir: dolmuş dolmazsa gecikebilir. Yola çıkmadan durağı aramak en doğrusu.</p>
-    <div class="ilk-kutu" id="ilk-kalkis">
-      <div class="ilk-h">🕖 Artvin'den ilk kalkışlar</div>
-      <div class="ilk-l">
-        <div><b>Hopa</b><span>07:00 · Durak 1</span></div>
-        <div><b>Şavşat</b><span>08:30 · Durak 1</span></div>
-        <div><b>Yusufeli</b><span>08:30 · Durak 1</span></div>
-        <div><b>Ardanuç</b><span>İlk sefer 08:30 · Durak 1</span></div>
-        <div><b>Borçka</b><span>Genellikle saat başı · Durak 2</span></div>
-        <div><b>Ardanuç</b><span>Gün içi genellikle saat başı · Durak 2</span></div>
-        <div><b>Murgul</b><span>Günde tek sefer 16:00 · Durak 2</span></div>
-      </div>
-      <p class="ilk-not">İlk seferden sonra dolmuşlar genellikle saat başı kalkar; araç dolmazsa gecikebilir. Son sefer saatleri durağa göre değişir, akşam yolculuğunda mutlaka durağı arayın.</p>
-    </div>
-
+<main class="wrap">
+<!-- NEREDEN - NEREYE: harita, ücret, durak ve telefon -->
+<section class="pano" id="guzergah" aria-label="Dolmuş güzergâhı seç">
+  <div class="sor">
+    <label>Nereden<select id="nereden"><option value="artvin" selected>Artvin</option><option value="hopa">Hopa</option><option value="borcka">Borçka</option><option value="savsat">Şavşat</option><option value="yusufeli">Yusufeli</option><option value="ardanuc">Ardanuç</option><option value="arhavi">Arhavi</option><option value="murgul">Murgul</option><option value="kemalpasa">Kemalpaşa</option><option value="sarp">Sarp</option></select></label>
+    <button type="button" id="cevir" aria-label="Yönü çevir">⇄</button>
+    <label>Nereye<select id="nereye"><option value="">Seç</option><option value="artvin">Artvin</option><option value="hopa">Hopa</option><option value="borcka">Borçka</option><option value="savsat">Şavşat</option><option value="yusufeli">Yusufeli</option><option value="ardanuc">Ardanuç</option><option value="arhavi">Arhavi</option><option value="murgul">Murgul</option><option value="kemalpasa">Kemalpaşa</option><option value="sarp">Sarp</option></select></label>
   </div>
-</div>
-
-
-
-
-<!-- GÜNCELLEME BANDI -->
-<a href="/blog55-dolmus-ucretleri-guncellendi.html" style="background:linear-gradient(135deg,#166534,#15803d);display:flex;align-items:center;justify-content:space-between;padding:.65rem 1.25rem;text-decoration:none;gap:.75rem;">
-  <div style="display:flex;align-items:center;gap:.5rem;">
-    <span style="font-size:.9rem;">🆕</span>
-    <div>
-      <div style="font-size:.72rem;font-weight:800;color:#fff;letter-spacing:.04em;">Yeni tarife: ücretler güncellendi</div>
-      <div style="font-size:.62rem;color:rgba(255,255,255,.8);">22 Eylül 2026 tarifesi · Eski ve yeni ücretleri gör →</div>
-    </div>
+  <div class="har" id="har">
+    <svg viewBox="0 0 360 322.2" aria-hidden="true">
+      <g id="yollar"><path class="yb" d="M186.3 159.6C185.4 158.9 183.0 157.4 180.8 155.2C178.5 153.1 174.5 149.2 172.6 146.7C170.8 144.2 170.2 141.8 169.8 140.2C169.3 138.6 170.1 138.3 169.8 137.0C169.5 135.6 168.1 133.3 167.9 132.1C167.6 130.9 168.5 130.8 168.3 129.7C168.1 128.6 167.3 126.8 166.5 125.7C165.7 124.6 164.5 124.7 163.4 123.2C162.4 121.7 161.6 118.5 160.3 116.8C159.0 115.0 156.7 114.2 155.8 112.7C154.9 111.3 155.9 109.3 155.1 108.0C154.4 106.7 152.6 105.7 151.4 105.0C150.3 104.3 149.5 104.6 148.3 103.7C147.1 102.9 145.6 101.7 144.2 99.7C142.9 97.7 140.8 93.1 140.1 91.7"/><path class="yb" d="M140.1 91.7C139.3 91.4 136.7 90.3 135.2 90.0C133.7 89.7 133.2 90.6 131.2 89.8C129.1 89.1 125.9 86.2 123.1 85.4C120.2 84.6 116.3 85.6 114.1 85.2C111.9 84.8 111.3 83.0 109.8 82.8C108.3 82.6 107.0 83.2 105.2 84.0C103.4 84.9 100.4 87.3 98.9 87.8C97.4 88.3 97.9 88.2 96.3 87.3C94.6 86.4 92.9 82.9 89.0 82.1C85.1 81.4 76.1 82.9 72.8 82.6C69.4 82.3 69.4 80.8 68.7 80.4"/><path class="yb" d="M68.7 80.4C67.5 81.2 64.5 84.1 61.4 85.0C58.3 85.9 53.8 84.0 50.0 85.7C46.2 87.3 40.6 93.4 38.7 95.0"/><path class="yb" d="M68.7 80.4C69.3 79.8 71.4 78.4 72.4 76.4C73.4 74.4 73.5 70.5 74.8 68.3C76.0 66.1 78.2 65.2 79.7 63.2C81.1 61.2 81.3 58.7 83.4 56.3C85.5 53.8 89.8 50.0 92.2 48.6C94.6 47.1 97.0 47.6 97.9 47.4"/><path class="yb" d="M97.9 47.4C98.3 46.7 99.8 44.8 100.2 43.3C100.7 41.9 100.0 40.0 100.7 38.5C101.4 37.0 103.8 35.2 104.4 34.5"/><path class="yb" d="M140.1 91.7C140.3 92.3 140.7 94.1 141.3 94.9C141.9 95.8 143.5 96.1 143.7 96.8C143.9 97.4 143.1 98.3 142.5 99.0C141.9 99.7 141.6 100.1 140.1 100.8C138.6 101.5 135.5 102.3 133.6 103.3C131.7 104.4 130.3 105.6 128.8 107.2C127.3 108.7 126.6 111.1 124.7 112.4C122.8 113.8 120.1 113.8 117.4 115.4C114.7 117.1 109.9 121.3 108.4 122.4"/><path class="yb" d="M186.3 159.6C186.7 159.5 187.7 159.0 188.8 158.8C189.8 158.7 191.8 158.4 192.7 159.0C193.7 159.6 193.7 161.6 194.5 162.3C195.4 163.0 196.8 162.8 197.7 163.3C198.6 163.8 199.1 164.4 199.8 165.3C200.5 166.2 201.5 167.5 201.9 168.6C202.3 169.6 201.9 171.1 202.1 171.8C202.4 172.5 201.8 172.8 203.4 172.8C204.9 172.8 209.1 172.8 211.5 171.8C213.9 170.8 216.9 167.7 218.0 166.9"/><path class="yb" d="M218.0 166.9C218.5 166.7 220.0 166.7 221.1 165.3C222.2 164.0 222.9 161.2 224.6 158.8C226.2 156.5 228.3 152.8 231.0 151.0C233.6 149.3 237.6 149.9 240.6 148.3C243.6 146.7 246.5 142.6 248.8 141.2C251.1 139.9 252.9 140.8 254.5 140.1C256.1 139.5 257.2 138.0 258.5 137.4C259.9 136.7 261.0 137.3 262.6 136.4C264.2 135.4 266.4 132.8 268.3 131.7C270.2 130.6 272.1 130.1 274.0 129.8C275.8 129.5 278.1 130.2 279.6 129.9C281.1 129.7 281.3 129.6 282.9 128.5C284.5 127.4 287.5 124.5 289.4 123.3C291.3 122.0 293.2 121.5 294.2 121.2C295.3 120.9 294.6 120.6 295.9 121.2C297.1 121.8 299.1 123.9 301.5 124.8C304.0 125.8 308.2 125.9 310.5 126.9C312.8 127.8 313.4 129.8 315.3 130.4C317.2 131.0 319.4 130.2 321.8 130.6C324.3 131.0 328.6 132.6 329.9 132.9"/><path class="yb" d="M218.0 166.9C218.8 166.7 221.4 165.4 222.8 165.4C224.3 165.5 224.9 166.0 226.9 167.3C228.9 168.6 232.5 171.9 235.0 173.2C237.6 174.6 239.9 174.1 242.2 175.3C244.5 176.6 247.7 179.8 248.8 180.7"/><path class="yb" d="M186.3 159.6C187.3 159.5 190.6 158.2 192.0 158.7C193.4 159.1 193.3 161.4 194.5 162.3C195.8 163.3 198.0 163.5 199.2 164.5C200.5 165.6 201.5 166.5 201.9 168.6C202.3 170.6 201.8 175.1 201.6 176.6C201.5 178.2 202.3 177.1 200.8 177.7C199.4 178.3 195.0 179.0 192.8 180.3C190.7 181.5 189.7 184.1 188.0 185.3C186.2 186.5 183.6 186.8 182.3 187.6C181.0 188.3 180.6 188.7 180.3 189.6C180.0 190.5 181.1 190.8 180.3 192.9C179.4 194.9 175.9 199.0 175.1 201.8C174.3 204.6 175.6 208.2 175.4 209.9C175.2 211.6 174.6 211.6 173.9 212.1C173.2 212.7 171.9 212.2 171.3 213.3C170.8 214.4 171.1 217.4 170.5 218.7C170.0 220.1 168.8 220.0 168.0 221.3C167.1 222.5 166.3 223.0 165.4 226.1C164.6 229.2 162.8 236.3 162.8 239.9C162.9 243.6 165.3 246.3 165.8 248.1C166.2 249.8 166.8 249.0 165.7 250.5C164.6 252.0 160.5 255.3 159.0 257.1C157.5 258.8 157.3 259.6 156.7 261.1C156.0 262.5 156.2 264.9 155.3 265.8C154.4 266.7 152.7 265.9 151.4 266.6C150.2 267.3 148.5 268.9 147.8 270.0C147.0 271.1 147.0 271.9 147.0 273.3C147.1 274.6 148.4 276.8 148.0 278.1C147.6 279.4 146.0 280.4 144.9 281.0C143.7 281.7 142.0 281.5 141.3 282.0C140.6 282.6 141.4 283.2 140.5 284.6C139.6 285.9 137.1 289.2 135.7 290.2C134.4 291.3 133.5 290.3 132.5 290.9C131.4 291.6 130.9 293.8 129.5 293.9C128.0 294.1 126.3 291.8 123.9 292.0C121.4 292.2 117.9 294.7 114.9 295.1C112.0 295.5 108.3 294.4 106.0 294.4C103.7 294.5 102.4 295.4 101.1 295.4C99.9 295.4 99.1 294.6 98.7 294.4"/><path class="yi" d="M186.3 159.6C185.4 158.9 183.0 157.4 180.8 155.2C178.5 153.1 174.5 149.2 172.6 146.7C170.8 144.2 170.2 141.8 169.8 140.2C169.3 138.6 170.1 138.3 169.8 137.0C169.5 135.6 168.1 133.3 167.9 132.1C167.6 130.9 168.5 130.8 168.3 129.7C168.1 128.6 167.3 126.8 166.5 125.7C165.7 124.6 164.5 124.7 163.4 123.2C162.4 121.7 161.6 118.5 160.3 116.8C159.0 115.0 156.7 114.2 155.8 112.7C154.9 111.3 155.9 109.3 155.1 108.0C154.4 106.7 152.6 105.7 151.4 105.0C150.3 104.3 149.5 104.6 148.3 103.7C147.1 102.9 145.6 101.7 144.2 99.7C142.9 97.7 140.8 93.1 140.1 91.7"/><path class="yi" d="M140.1 91.7C139.3 91.4 136.7 90.3 135.2 90.0C133.7 89.7 133.2 90.6 131.2 89.8C129.1 89.1 125.9 86.2 123.1 85.4C120.2 84.6 116.3 85.6 114.1 85.2C111.9 84.8 111.3 83.0 109.8 82.8C108.3 82.6 107.0 83.2 105.2 84.0C103.4 84.9 100.4 87.3 98.9 87.8C97.4 88.3 97.9 88.2 96.3 87.3C94.6 86.4 92.9 82.9 89.0 82.1C85.1 81.4 76.1 82.9 72.8 82.6C69.4 82.3 69.4 80.8 68.7 80.4"/><path class="yi" d="M68.7 80.4C67.5 81.2 64.5 84.1 61.4 85.0C58.3 85.9 53.8 84.0 50.0 85.7C46.2 87.3 40.6 93.4 38.7 95.0"/><path class="yi" d="M68.7 80.4C69.3 79.8 71.4 78.4 72.4 76.4C73.4 74.4 73.5 70.5 74.8 68.3C76.0 66.1 78.2 65.2 79.7 63.2C81.1 61.2 81.3 58.7 83.4 56.3C85.5 53.8 89.8 50.0 92.2 48.6C94.6 47.1 97.0 47.6 97.9 47.4"/><path class="yi" d="M97.9 47.4C98.3 46.7 99.8 44.8 100.2 43.3C100.7 41.9 100.0 40.0 100.7 38.5C101.4 37.0 103.8 35.2 104.4 34.5"/><path class="yi" d="M140.1 91.7C140.3 92.3 140.7 94.1 141.3 94.9C141.9 95.8 143.5 96.1 143.7 96.8C143.9 97.4 143.1 98.3 142.5 99.0C141.9 99.7 141.6 100.1 140.1 100.8C138.6 101.5 135.5 102.3 133.6 103.3C131.7 104.4 130.3 105.6 128.8 107.2C127.3 108.7 126.6 111.1 124.7 112.4C122.8 113.8 120.1 113.8 117.4 115.4C114.7 117.1 109.9 121.3 108.4 122.4"/><path class="yi" d="M186.3 159.6C186.7 159.5 187.7 159.0 188.8 158.8C189.8 158.7 191.8 158.4 192.7 159.0C193.7 159.6 193.7 161.6 194.5 162.3C195.4 163.0 196.8 162.8 197.7 163.3C198.6 163.8 199.1 164.4 199.8 165.3C200.5 166.2 201.5 167.5 201.9 168.6C202.3 169.6 201.9 171.1 202.1 171.8C202.4 172.5 201.8 172.8 203.4 172.8C204.9 172.8 209.1 172.8 211.5 171.8C213.9 170.8 216.9 167.7 218.0 166.9"/><path class="yi" d="M218.0 166.9C218.5 166.7 220.0 166.7 221.1 165.3C222.2 164.0 222.9 161.2 224.6 158.8C226.2 156.5 228.3 152.8 231.0 151.0C233.6 149.3 237.6 149.9 240.6 148.3C243.6 146.7 246.5 142.6 248.8 141.2C251.1 139.9 252.9 140.8 254.5 140.1C256.1 139.5 257.2 138.0 258.5 137.4C259.9 136.7 261.0 137.3 262.6 136.4C264.2 135.4 266.4 132.8 268.3 131.7C270.2 130.6 272.1 130.1 274.0 129.8C275.8 129.5 278.1 130.2 279.6 129.9C281.1 129.7 281.3 129.6 282.9 128.5C284.5 127.4 287.5 124.5 289.4 123.3C291.3 122.0 293.2 121.5 294.2 121.2C295.3 120.9 294.6 120.6 295.9 121.2C297.1 121.8 299.1 123.9 301.5 124.8C304.0 125.8 308.2 125.9 310.5 126.9C312.8 127.8 313.4 129.8 315.3 130.4C317.2 131.0 319.4 130.2 321.8 130.6C324.3 131.0 328.6 132.6 329.9 132.9"/><path class="yi" d="M218.0 166.9C218.8 166.7 221.4 165.4 222.8 165.4C224.3 165.5 224.9 166.0 226.9 167.3C228.9 168.6 232.5 171.9 235.0 173.2C237.6 174.6 239.9 174.1 242.2 175.3C244.5 176.6 247.7 179.8 248.8 180.7"/><path class="yi" d="M186.3 159.6C187.3 159.5 190.6 158.2 192.0 158.7C193.4 159.1 193.3 161.4 194.5 162.3C195.8 163.3 198.0 163.5 199.2 164.5C200.5 165.6 201.5 166.5 201.9 168.6C202.3 170.6 201.8 175.1 201.6 176.6C201.5 178.2 202.3 177.1 200.8 177.7C199.4 178.3 195.0 179.0 192.8 180.3C190.7 181.5 189.7 184.1 188.0 185.3C186.2 186.5 183.6 186.8 182.3 187.6C181.0 188.3 180.6 188.7 180.3 189.6C180.0 190.5 181.1 190.8 180.3 192.9C179.4 194.9 175.9 199.0 175.1 201.8C174.3 204.6 175.6 208.2 175.4 209.9C175.2 211.6 174.6 211.6 173.9 212.1C173.2 212.7 171.9 212.2 171.3 213.3C170.8 214.4 171.1 217.4 170.5 218.7C170.0 220.1 168.8 220.0 168.0 221.3C167.1 222.5 166.3 223.0 165.4 226.1C164.6 229.2 162.8 236.3 162.8 239.9C162.9 243.6 165.3 246.3 165.8 248.1C166.2 249.8 166.8 249.0 165.7 250.5C164.6 252.0 160.5 255.3 159.0 257.1C157.5 258.8 157.3 259.6 156.7 261.1C156.0 262.5 156.2 264.9 155.3 265.8C154.4 266.7 152.7 265.9 151.4 266.6C150.2 267.3 148.5 268.9 147.8 270.0C147.0 271.1 147.0 271.9 147.0 273.3C147.1 274.6 148.4 276.8 148.0 278.1C147.6 279.4 146.0 280.4 144.9 281.0C143.7 281.7 142.0 281.5 141.3 282.0C140.6 282.6 141.4 283.2 140.5 284.6C139.6 285.9 137.1 289.2 135.7 290.2C134.4 291.3 133.5 290.3 132.5 290.9C131.4 291.6 130.9 293.8 129.5 293.9C128.0 294.1 126.3 291.8 123.9 292.0C121.4 292.2 117.9 294.7 114.9 295.1C112.0 295.5 108.3 294.4 106.0 294.4C103.7 294.5 102.4 295.4 101.1 295.4C99.9 295.4 99.1 294.6 98.7 294.4"/></g><path class="yg" id="yolG" d=""/><path class="ya" id="yolA" d=""/>
+      <path class="uc" d="M98.2 47.6L42 23"/><path class="uc" d="M104.6 34.1L141 19"/><path class="uc" d="M68.5 80.8L30 62"/><path class="uc" d="M38.4 95.2L34 121"/><path class="uc" d="M139.8 92.1L172 67"/><path class="uc" d="M108.6 122.7L98 149"/><path class="uc" d="M186.6 159.5L216 132"/><path class="uc" d="M248.6 181.0L270 207"/><path class="uc" d="M329.8 133.1L320 98"/><path class="uc" d="M99.1 294.2L60 274"/><circle class="nk" data-n="artvin" cx="186.6" cy="159.5" r="4.6"/><circle class="nk" data-n="hopa" cx="68.5" cy="80.8" r="3.4"/><circle class="nk" data-n="borcka" cx="139.8" cy="92.1" r="3.4"/><circle class="nk" data-n="savsat" cx="329.8" cy="133.1" r="3.4"/><circle class="nk" data-n="yusufeli" cx="99.1" cy="294.2" r="3.4"/><circle class="nk" data-n="ardanuc" cx="248.6" cy="181.0" r="3.4"/><circle class="nk" data-n="arhavi" cx="38.4" cy="95.2" r="3.4"/><circle class="nk" data-n="murgul" cx="108.6" cy="122.7" r="3.4"/><circle class="nk" data-n="kemalpasa" cx="98.2" cy="47.6" r="3.4"/><circle class="nk" data-n="sarp" cx="104.6" cy="34.1" r="3.4"/>
+      <g id="bus" style="display:none"><g id="busY"><ellipse cx="0" cy="7" rx="13" ry="2" opacity=".28"/><path fill="#fff" stroke="#152420" stroke-width=".9" d="M-13 5V-5Q-13-8-10-8H5Q8-8 10-5L12.500-1Q13.500 0 13.500 2V5Z"/><path fill="#24414E" d="M-11-5.800H-6V-1.500H-11ZM-4.800-5.800H.2V-1.500H-4.800ZM1.400-5.800H5.200Q7-5.800 8-4L9.400-1.500H1.400Z"/><path fill="#E4581A" d="M-13 .3H13.300V2H-13Z"/><circle cx="-7.500" cy="5.200" r="2.700" fill="#152420"/><circle cx="7.500" cy="5.200" r="2.700" fill="#152420"/><circle cx="-7.500" cy="5.200" r="1" fill="#C9D6CC"/><circle cx="7.500" cy="5.200" r="1" fill="#C9D6CC"/></g></g>
+    </svg>
+    <button type="button" class="lv" data-k="kemalpasa" style="left:11.67%;top:7.14%">Kemalpaşa<small></small></button><button type="button" class="lv" data-k="sarp" style="left:39.17%;top:5.90%">Sarp<small></small></button><button type="button" class="lv" data-k="hopa" style="left:8.33%;top:19.24%">Hopa<small></small></button><button type="button" class="lv" data-k="arhavi" style="left:9.44%;top:37.55%">Arhavi<small></small></button><button type="button" class="lv" data-k="borcka" style="left:47.78%;top:20.79%">Borçka<small></small></button><button type="button" class="lv" data-k="murgul" style="left:27.22%;top:46.24%">Murgul<small></small></button><button type="button" class="lv" data-k="artvin" style="left:60.00%;top:40.97%">Artvin<small></small></button><button type="button" class="lv" data-k="ardanuc" style="left:75.00%;top:64.25%">Ardanuç<small></small></button><button type="button" class="lv" data-k="savsat" style="left:88.89%;top:30.42%">Şavşat<small></small></button><button type="button" class="lv" data-k="yusufeli" style="left:16.67%;top:85.04%">Yusufeli<small></small></button>
   </div>
-  <div style="font-size:.62rem;color:rgba(255,255,255,.88);text-align:right;white-space:nowrap;">Son güncelleme:<br>21 Kasım 2026</div>
-</a>
-<section class="dt" id="durak-telefonlari" aria-labelledby="dtBaslik">
-  <h2 id="dtBaslik">Dolmuş durağı telefon numaraları</h2>
-  <p>Numaraya dokun, durağı ara. Kalkış saatini yola çıkmadan teyit et.</p>
-  <div class="dt-l"><a class="dt-k" href="tel:04662122236"><span class="dt-y"><b>Artvin Otogar</b><small>→ Hopa · Arhavi · Şavşat · Yusufeli</small></span><span class="dt-n">0466 212 22 36</span></a><a class="dt-k" href="tel:04662122232"><span class="dt-y"><b>Artvin Artrium</b><small>→ Borçka · Ardanuç · Murgul</small></span><span class="dt-n">0466 212 22 32</span></a><a class="dt-k" href="tel:04663516670"><span class="dt-y"><b>Hopa</b><small>→ Artvin</small></span><span class="dt-n">0466 351 66 70</span></a><a class="dt-k" href="tel:04663515775"><span class="dt-y"><b>Hopa</b><small>→ Kemalpaşa · Sarp</small></span><span class="dt-n">0466 351 57 75</span></a><a class="dt-k" href="tel:04663126050"><span class="dt-y"><b>Arhavi</b><small>→ Hopa</small></span><span class="dt-n">0466 312 60 50</span></a><a class="dt-k" href="tel:04664153353"><span class="dt-y"><b>Borçka</b><small>→ Artvin</small></span><span class="dt-n">0466 415 33 53</span></a><a class="dt-k" href="tel:04664153156"><span class="dt-y"><b>Borçka</b><small>→ Hopa</small></span><span class="dt-n">0466 415 31 56</span></a><a class="dt-k" href="tel:04665171250"><span class="dt-y"><b>Şavşat</b><small>→ Artvin</small></span><span class="dt-n">0466 517 12 50</span></a><a class="dt-k" href="tel:04666113435"><span class="dt-y"><b>Ardanuç</b><small>→ Artvin</small></span><span class="dt-n">0466 611 34 35</span></a><a class="dt-k" href="tel:04667113066"><span class="dt-y"><b>Murgul</b><small>→ Borçka</small></span><span class="dt-n">0466 711 30 66</span></a><a class="dt-k" href="tel:04668112474"><span class="dt-y"><b>Yusufeli</b><small>→ Artvin</small></span><span class="dt-n">0466 811 24 74</span></a></div>
+  <div class="son" id="sonuc" aria-live="polite"><p class="bek"><b>Gideceğin ilçeye dokun.</b><br>Ücret, ilk sefer, durak ve telefon burada çıkar.</p></div>
 </section>
 
-
-<div class="foto-wrap">
-  <img src="/img/1784311993237-zwlclfls.webp" alt="Artvin ilçeler arası dolmuş durağı minibüs kooperatifi garajı terminal">
-</div>
-
-<div class="bolum">📍 Artvin Merkez Kalkış Durakları</div>
-<div class="durak-wrap">
-  <div class="durak">
-    <div class="durak-ic">
-      <div class="durak-no">Durak 1 — Ana Terminal & Garaj</div>
-      <div class="durak-isim">Artvin İlçeler Arası Dolmuş Durağı</div>
-      <div class="durak-adres">📍 Erzurum Caddesi No:9 — Artvin Otobüs Terminali Yanı</div>
-      <div class="durak-guzergah">Güzergahlar: <span>Hopa · Arhavi · Şavşat · Yusufeli</span> · <span style="color:var(--sarp)">Meydancık (yaz sezonu)</span></div>
-      <a class="durak-tel" href="tel:04662122236">
-        <span class="durak-tel-ikon">📞</span>
-        <div class="durak-tel-bilgi">
-          <div class="durak-tel-label">Kooperatif Hattı</div>
-          <div class="durak-tel-numara">0466 212 22 36</div>
-        </div>
-        <span class="durak-tel-ok">ARA →</span>
-      </a>
-    </div>
+<section class="bl" id="fiyatlar">
+  <h2>Artvin'den ilçelere dolmuş fiyatları 2026</h2>
+  <div class="kart">
+    <table class="tb"><thead><tr><th scope="col">Nereye</th><th scope="col">Kalkış</th><th scope="col">Durak</th><th scope="col">Ücret</th></tr></thead><tbody>
+<tr><th scope="row">Borçka<small>32 km</small></th><td>Genellikle saat başı</td><td><span class="dn d2">2</span></td><td>250 ₺</td></tr>
+<tr><th scope="row">Murgul<small>47 km</small></th><td>Tek sefer <b>16:00</b></td><td><span class="dn d2">2</span></td><td>330 ₺</td></tr>
+<tr><th scope="row">Ardanuç<small>35 km</small></th><td>İlk <b>08:30</b><small>Durak 1'den</small></td><td><span class="dn d2">2</span></td><td>350 ₺</td></tr>
+<tr><th scope="row">Hopa<small>55 km</small></th><td>İlk <b>07:00</b></td><td><span class="dn d1">1</span></td><td>400 ₺</td></tr>
+<tr><th scope="row">Şavşat<small>65 km</small></th><td>İlk <b>08:30</b></td><td><span class="dn d1">1</span></td><td>400 ₺</td></tr>
+<tr><th scope="row">Yusufeli<small>70 km</small></th><td>İlk <b>08:30</b></td><td><span class="dn d1">1</span></td><td>400 ₺</td></tr>
+<tr><th scope="row">Arhavi<small>65 km</small></th><td>Genellikle saat başı</td><td><span class="dn d1">1</span></td><td>450 ₺</td></tr>
+<tr><th scope="row">Kemalpaşa<small>72 km</small></th><td>Hopa aktarmalı</td><td><span class="dn d1">1</span></td><td>450 ₺</td></tr>
+<tr><th scope="row">Meydancık<small>80 km</small></th><td>Yalnız yaz sezonu</td><td><span class="dn d1">1</span></td><td><span style="font:600 14px Figtree,sans-serif">Durağa sor</span></td></tr>
+    </tbody></table>
+    <p class="ek">Saatler kesin değildir: araç dolmazsa sefer gecikebilir ya da iptal olabilir. <b>Yola çıkmadan durağı ara.</b> <a href="/blog55-dolmus-ucretleri-guncellendi.html">Eski ve yeni ücretleri karşılaştır →</a></p>
   </div>
-  <div class="durak">
-    <div class="durak-ic">
-      <div class="durak-no">Durak 2 — Artrium AVM Alt Virajı</div>
-      <div class="durak-isim">Artvin İlçeler Arası Dolmuş Durağı</div>
-      <div class="durak-adres">📍 Artrium AVM Alt Virajı, Artvin</div>
-      <div class="durak-guzergah">Güzergahlar: <span>Borçka · Ardanuç · Murgul</span></div>
-      <a class="durak-tel" href="tel:04662122232">
-        <span class="durak-tel-ikon">📞</span>
-        <div class="durak-tel-bilgi">
-          <div class="durak-tel-label">Kooperatif Hattı</div>
-          <div class="durak-tel-numara">0466 212 22 32</div>
-        </div>
-        <span class="durak-tel-ok">ARA →</span>
-      </a>
-    </div>
+</section>
+
+<section class="bl" id="durak-telefonlari">
+  <h2>Artvin'de iki dolmuş durağı var</h2>
+  <div class="iki">
+<article class="kart du"><img src="/img/mg-20260709-wa0012-nd0hzkyd.webp" alt="Artvin Durak 1, Otogar yanı: ilçe dolmuşları" loading="lazy" width="640" height="360"><div class="ic"><h3><span class="dn d1">1</span>Otogar yanı</h3><p><b>Hopa · Arhavi · Şavşat · Yusufeli · Meydancık (yaz)</b><br>Erzurum Caddesi No:9, otobüs terminalinin yanı<br>Çay ve kahve, yemek ve kahvaltı, 300 m ileride bankamatik</p></div><div class="dg"><a class="ara" href="tel:04662122236">📞 0466 212 22 36</a><a class="yer" href="https://maps.app.goo.gl/t3yCrPd9uQ1xtHZy6" target="_blank" rel="noopener">📍 Harita</a></div></article>
+<article class="kart du"><img src="/img/1783596269660-kvkfvw5k.webp" alt="Artvin Durak 2, Artrium AVM altı: ilçe dolmuşları" loading="lazy" width="640" height="360"><div class="ic"><h3><span class="dn d2">2</span>Artrium AVM altı</h3><p><b>Borçka · Ardanuç · Murgul</b><br>Artrium AVM alt virajı<br>Çay ve kahve, atıştırmalık, kapalı bekleme alanı, 300 m ileride bankamatik</p></div><div class="dg"><a class="ara" href="tel:04662122232">📞 0466 212 22 32</a><a class="yer" href="https://maps.app.goo.gl/dmyK4eYJA7hQ5xRLA" target="_blank" rel="noopener">📍 Harita</a></div></article>
   </div>
-</div>
+  <p class="nt">Borçka, Ardanuç ve Murgul'a otogardan binmek istersen <b>otogardaki görevliye söyle</b>, oradan da alabilirler.</p>
+</section>
 
-<div class="bilgi">
-  <div class="bilgi-h">ℹ️ Önemli Bilgi</div>
-  <p>Artvin'de iki ayrı dolmuş kalkış noktası bulunmaktadır. Borçka, Ardanuç ve Murgul dolmuşları Artrium AVM alt virajındaki Durak 2'den kalkmaktadır. Ancak <strong>otogardaki görevliye bildirmeniz durumunda</strong>, otogar üzerinden de bu güzergahlara biniş yapılabilmektedir. Murgul güzergahına Artvin'den <strong>günde tek sefer: saat 16:00'da</strong> Durak 2'den kalkış yapılır; yolcu varsa ve önceden aranırsa Murgul dolmuşu Durak 1'den (otogar) de yolcu alır.</p>
-</div>
-
-<div class="bolum">🚌 Tüm Dolmuş Durakları & Garajlar</div>
-
-<div style="padding:0 1.25rem .35rem;font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--yesil);">📍 Artvin Merkez Kalkışlı</div>
-<div class="durak-grid">
-  <div class="dkart dkart-yesil">
-    <div class="dk-foto"><img src="/img/mg-20260709-wa0012-nd0hzkyd.webp" alt="Artvin Merkez Durak 1 - ilceler arasi dolmus duragi" loading="lazy" width="640" height="360"></div>
-    <div class="dk-ust"><span class="dk-badge badge-yesil">Artvin</span><span class="dk-yon">→ Hopa · Arhavi · Şavşat · Yusufeli</span></div>
-    <div class="dk-isim">Artvin İlçeler Arası Dolmuş Durağı</div>
-    <div class="dk-adres">📍 Erzurum Caddesi No:9, Artvin</div>
-    <div class="dk-imkan"><span class="imk imk-cay">☕ Çay & Kahve</span><span class="imk imk-yemek">🍽️ Yemek & Kahvaltı</span><span class="imk imk-bankamatik">🏧 Bankamatik 300m</span></div>
-    <a class="dk-tel" href="tel:04662122236">📞 0466 212 22 36</a>
-    <a class="dk-konum" href="https://maps.app.goo.gl/t3yCrPd9uQ1xtHZy6" target="_blank" rel="noopener">📍 Konumu Haritada Aç</a>
+<section class="bl">
+  <h2>İlçelerdeki duraklar ve telefonları</h2>
+  <div class="kart">
+<div class="sat" style="--i:0"><details><summary>Hopa → Artvin<span class="gor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h3.200L9 5h6l1.800 2.500H20a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 20 19.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500Z"/><circle cx="12" cy="13.200" r="3.600"/></svg><span class="ac1"><i>Tıkla, </i>durağı gör</span><span class="kp">Fotoğrafı kapat</span></span></summary><div class="ac"><img src="/img/1783603971681-ycd08zv0.webp" alt="Hopa – Artvin dolmuş durağı" loading="lazy" width="640" height="360"><p>Hopa merkez. Çay ve kahve, atıştırmalık.</p><a href="https://maps.app.goo.gl/FqDGkJMT6tQ5sAV47" target="_blank" rel="noopener">📍 Konumu haritada aç</a></div></details><a href="tel:04663516670" aria-label="Hopa → Artvin durağını ara: 0466 351 66 70">0466 351 66 70</a></div>
+<div class="sat" style="--i:1"><details><summary>Hopa → Kemalpaşa, Sarp<span class="gor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h3.200L9 5h6l1.800 2.500H20a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 20 19.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500Z"/><circle cx="12" cy="13.200" r="3.600"/></svg><span class="ac1"><i>Tıkla, </i>durağı gör</span><span class="kp">Fotoğrafı kapat</span></span></summary><div class="ac"><img src="/img/1783603971681-ycd08zv0.webp" alt="Hopa – Kemalpaşa, Sarp dolmuş durağı" loading="lazy" width="640" height="360"><p>Hopa merkez. Çay ve kahve, atıştırmalık.</p><a href="https://maps.app.goo.gl/FqDGkJMT6tQ5sAV47" target="_blank" rel="noopener">📍 Konumu haritada aç</a></div></details><a href="tel:04663515775" aria-label="Hopa → Kemalpaşa, Sarp durağını ara: 0466 351 57 75">0466 351 57 75</a></div>
+<div class="sat" style="--i:2"><details><summary>Hopa → Arhavi<span class="gor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h3.200L9 5h6l1.800 2.500H20a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 20 19.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500Z"/><circle cx="12" cy="13.200" r="3.600"/></svg><span class="ac1"><i>Tıkla, </i>durağı gör</span><span class="kp">Fotoğrafı kapat</span></span></summary><div class="ac"><img src="/img/1783603429201-zqjrhnd.webp" alt="Hopa – Arhavi dolmuş durağı" loading="lazy" width="640" height="360"><p>Hopa merkez. Çay ve kahve, atıştırmalık.</p><a href="https://maps.app.goo.gl/TrHvLecWMDAZHYCP6" target="_blank" rel="noopener">📍 Konumu haritada aç</a></div></details><a href="tel:04663516670" aria-label="Hopa → Arhavi durağını ara: 0466 351 66 70">0466 351 66 70</a></div>
+<div class="sat" style="--i:3"><details><summary>Arhavi → Hopa, Artvin<span class="gor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h3.200L9 5h6l1.800 2.500H20a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 20 19.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500Z"/><circle cx="12" cy="13.200" r="3.600"/></svg><span class="ac1"><i>Tıkla, </i>durağı gör</span><span class="kp">Fotoğrafı kapat</span></span></summary><div class="ac"><img src="/img/screenshot-2026-07-10-00-26-33-204-com-facebook-katana-edit-fvp8k1mz.webp" alt="Arhavi – Hopa, Artvin dolmuş durağı" loading="lazy" width="640" height="360"><p>Arhavi merkez. Çay ve kahve, atıştırmalık.</p><a href="https://maps.app.goo.gl/bCSJo6npsqeVovyw9" target="_blank" rel="noopener">📍 Konumu haritada aç</a></div></details><a href="tel:04663126050" aria-label="Arhavi → Hopa, Artvin durağını ara: 0466 312 60 50">0466 312 60 50</a></div>
+<div class="sat" style="--i:4"><details><summary>Borçka → Artvin<span class="gor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h3.200L9 5h6l1.800 2.500H20a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 20 19.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500Z"/><circle cx="12" cy="13.200" r="3.600"/></svg><span class="ac1"><i>Tıkla, </i>durağı gör</span><span class="kp">Fotoğrafı kapat</span></span></summary><div class="ac"><img src="/img/screenshot-2026-07-09-14-45-34-765-com-google-android-apps-m-csnhhm0y.webp" alt="Borçka – Artvin dolmuş durağı" loading="lazy" width="640" height="360"><p>Artvin dolmuşlarının kalktığı durak. Çay ve kahve, çorba, atıştırmalık.</p><a href="https://maps.app.goo.gl/Doyfy8VnYBuSPBch7" target="_blank" rel="noopener">📍 Konumu haritada aç</a></div></details><a href="tel:04664153353" aria-label="Borçka → Artvin durağını ara: 0466 415 33 53">0466 415 33 53</a></div>
+<div class="sat" style="--i:5"><details><summary>Borçka → Hopa<span class="gor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h3.200L9 5h6l1.800 2.500H20a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 20 19.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500Z"/><circle cx="12" cy="13.200" r="3.600"/></svg><span class="ac1"><i>Tıkla, </i>durağı gör</span><span class="kp">Fotoğrafı kapat</span></span></summary><div class="ac"><img src="/img/mg-20260709-145908-g4tfq992.webp" alt="Borçka – Hopa dolmuş durağı" loading="lazy" width="640" height="360"><p>Hopa dolmuşlarının kalktığı durak. Çay ve kahve, yakında alışveriş.</p><a href="https://maps.app.goo.gl/rt2zALXqfJtzGyCTA" target="_blank" rel="noopener">📍 Konumu haritada aç</a></div></details><a href="tel:04664153156" aria-label="Borçka → Hopa durağını ara: 0466 415 31 56">0466 415 31 56</a></div>
+<div class="sat" style="--i:6"><details><summary>Borçka → Murgul<span class="gor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h3.200L9 5h6l1.800 2.500H20a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 20 19.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500Z"/><circle cx="12" cy="13.200" r="3.600"/></svg><span class="ac1"><i>Tıkla, </i>durağı gör</span><span class="kp">Fotoğrafı kapat</span></span></summary><div class="ac"><img src="/img/screenshot-2026-07-09-14-45-34-765-com-google-android-apps-m-8gk3mj4b.webp" alt="Borçka – Murgul dolmuş durağı" loading="lazy" width="640" height="360"><p>Murgul dolmuşlarının kalktığı durak. Çay ve kahve, yakında alışveriş.</p><a href="https://maps.app.goo.gl/fC3hfwQnfiK1FVTG6" target="_blank" rel="noopener">📍 Konumu haritada aç</a></div></details><a href="tel:04664153353" aria-label="Borçka → Murgul durağını ara: 0466 415 33 53">0466 415 33 53</a></div>
+<div class="sat" style="--i:7"><details><summary>Murgul → Borçka, Artvin<span class="gor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h3.200L9 5h6l1.800 2.500H20a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 20 19.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500Z"/><circle cx="12" cy="13.200" r="3.600"/></svg><span class="ac1"><i>Tıkla, </i>durağı gör</span><span class="kp">Fotoğrafı kapat</span></span></summary><div class="ac"><img src="/img/1783600934295-c5lzqp0.webp" alt="Murgul – Borçka, Artvin dolmuş durağı" loading="lazy" width="640" height="360"><p>Murgul merkez. Çay ve kahve, atıştırmalık.</p><a href="https://maps.app.goo.gl/vES42fALiduUBHUZA" target="_blank" rel="noopener">📍 Konumu haritada aç</a></div></details><a href="tel:04667113066" aria-label="Murgul → Borçka, Artvin durağını ara: 0466 711 30 66">0466 711 30 66</a></div>
+<div class="sat" style="--i:8"><details><summary>Şavşat → Artvin<span class="gor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h3.200L9 5h6l1.800 2.500H20a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 20 19.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500Z"/><circle cx="12" cy="13.200" r="3.600"/></svg><span class="ac1"><i>Tıkla, </i>durağı gör</span><span class="kp">Fotoğrafı kapat</span></span></summary><div class="ac"><img src="/img/screenshot-2026-07-09-15-12-59-113-com-google-android-apps-m-3yvqyntg.webp" alt="Şavşat – Artvin dolmuş durağı" loading="lazy" width="640" height="360"><p>Şavşat merkez. Çay ve kahve, yakında alışveriş, kapalı bekleme alanı.</p><a href="https://maps.app.goo.gl/ABZAZ2SrgNjNKC517" target="_blank" rel="noopener">📍 Konumu haritada aç</a></div></details><a href="tel:04665171250" aria-label="Şavşat → Artvin durağını ara: 0466 517 12 50">0466 517 12 50</a></div>
+<div class="sat" style="--i:9"><details><summary>Ardanuç → Artvin<span class="gor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h3.200L9 5h6l1.800 2.500H20a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 20 19.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500Z"/><circle cx="12" cy="13.200" r="3.600"/></svg><span class="ac1"><i>Tıkla, </i>durağı gör</span><span class="kp">Fotoğrafı kapat</span></span></summary><div class="ac"><img src="/img/mg-20260709-150954-tbfc5kg4.webp" alt="Ardanuç – Artvin dolmuş durağı" loading="lazy" width="640" height="360"><p>Ardanuç merkez. Çay ve kahve, yakında alışveriş.</p><a href="https://maps.app.goo.gl/cQ3FKyEurcV4C3zb9" target="_blank" rel="noopener">📍 Konumu haritada aç</a></div></details><a href="tel:04666113435" aria-label="Ardanuç → Artvin durağını ara: 0466 611 34 35">0466 611 34 35</a></div>
+<div class="sat" style="--i:10"><details><summary>Yusufeli → Artvin<span class="gor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h3.200L9 5h6l1.800 2.500H20a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 20 19.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500Z"/><circle cx="12" cy="13.200" r="3.600"/></svg><span class="ac1"><i>Tıkla, </i>durağı gör</span><span class="kp">Fotoğrafı kapat</span></span></summary><div class="ac"><img src="/img/1783603193949-t6r6jdq.webp" alt="Yusufeli – Artvin dolmuş durağı" loading="lazy" width="640" height="360"><p>Yusufeli merkez. Çay ve kahve, atıştırmalık.</p><a href="https://maps.app.goo.gl/Z9SSzNjonAKqjusb9" target="_blank" rel="noopener">📍 Konumu haritada aç</a></div></details><a href="tel:04668112474" aria-label="Yusufeli → Artvin durağını ara: 0466 811 24 74">0466 811 24 74</a></div>
+<div class="sat" style="--i:11"><details><summary>Sarp → Hopa<span class="gor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h3.200L9 5h6l1.800 2.500H20a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 20 19.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500Z"/><circle cx="12" cy="13.200" r="3.600"/></svg><span class="ac1"><i>Tıkla, </i>durağı gör</span><span class="kp">Fotoğrafı kapat</span></span></summary><div class="ac"><img src="/img/screenshot-2026-07-09-17-11-43-056-com-google-android-apps-m-gq29p2w6.webp" alt="Sarp – Hopa dolmuş durağı" loading="lazy" width="640" height="360"><p>Sabit durak yok, cami yanından binilir. Çay ve kahve.</p><a href="https://maps.app.goo.gl/9ZLWTBKHqQV6ajnM6" target="_blank" rel="noopener">📍 Konumu haritada aç</a></div></details><a href="tel:04663515775" aria-label="Sarp → Hopa durağını ara: 0466 351 57 75">0466 351 57 75</a></div>
   </div>
-  <div class="dkart dkart-yesil">
-    <div class="dk-foto"><img src="/img/1783596269660-kvkfvw5k.webp" alt="Artvin Merkez Durak 2 - Artrium alt viraj dolmus duragi" loading="lazy" width="640" height="360"></div>
-    <div class="dk-ust"><span class="dk-badge badge-yesil">Artvin</span><span class="dk-yon">→ Borçka · Ardanuç · Murgul</span></div>
-    <div class="dk-isim">Artvin İlçeler Arası Dolmuş Durağı</div>
-    <div class="dk-adres">📍 Artrium AVM Alt Virajı, Artvin</div>
-    <div class="dk-imkan"><span class="imk imk-cay">☕ Çay & Kahve</span><span class="imk imk-aparatif">🥪 Aparatif</span><span class="imk imk-kapali">🏠 Kapalı Alan</span><span class="imk imk-bankamatik">🏧 Bankamatik 300m</span></div>
-    <a class="dk-tel" href="tel:04662122232">📞 0466 212 22 32</a>
-    <a class="dk-konum" href="https://maps.app.goo.gl/dmyK4eYJA7hQ5xRLA" target="_blank" rel="noopener">📍 Konumu Haritada Aç</a>
-  </div>
-</div>
+</section>
 
-<div style="padding:0 1.25rem .35rem;font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--turuncu);">🏔️ İlçe Kalkışlı Duraklar</div>
-<div class="durak-grid">
-  <div class="dkart dkart-turuncu">
-    <div class="dk-foto"><img src="/img/screenshot-2026-07-09-14-45-34-765-com-google-android-apps-m-csnhhm0y.webp" alt="Borcka Terminali - Artvin dolmus duragi" loading="lazy" width="640" height="360"></div>
-    <div class="dk-ust"><span class="dk-badge badge-turuncu">Borçka</span><span class="dk-yon">→ Artvin</span></div>
-    <div class="dk-isim">Borçka → Artvin Dolmuş Durağı</div>
-    <div class="dk-adres">📍 Kalkış: Borçka</div>
-    <div class="dk-imkan"><span class="imk imk-cay">☕ Çay & Kahve</span><span class="imk imk-corba">🍲 Çorba</span><span class="imk imk-aparatif">🥪 Aparatif</span></div>
-    <a class="dk-tel" href="tel:04664153353">📞 0466 415 33 53</a>
-    <a class="dk-konum" href="https://maps.app.goo.gl/Doyfy8VnYBuSPBch7" target="_blank" rel="noopener">📍 Konumu Haritada Aç</a>
+<section class="bl">
+  <h2>Sık sorulanlar</h2>
+  <div class="kart sss">
+<details><summary>Artvin dolmuş durağı nerede?</summary><p>Artvin merkezde iki durak var. Hopa, Arhavi, Şavşat ve Yusufeli dolmuşları otogar yanındaki ana duraktan (Erzurum Caddesi No:9), Borçka, Ardanuç ve Murgul dolmuşları Artrium AVM alt virajındaki duraktan kalkar. Otogardaki görevliye söylersen Borçka, Ardanuç ve Murgul'a otogardan da binebilirsin.</p></details>
+<details><summary>Artvin ilçe dolmuş ücretleri ne kadar?</summary><p>22 Eylül 2026 tarifesine göre Artvin merkezden Borçka 250 TL, Murgul 330 TL, Ardanuç 350 TL, Hopa, Şavşat ve Yusufeli 400 TL, Arhavi ve Kemalpaşa 450 TL'dir.</p></details>
+<details><summary>Artvin Hopa dolmuşu kaçta kalkar?</summary><p>Artvin'den Hopa'ya ilk dolmuş otogar yanındaki Durak 1'den saat 07:00'de kalkar; sonrasında genellikle saat başı sefer vardır. Araç dolmazsa sefer gecikebilir, yola çıkmadan durağı (0466 212 22 36) aramak en doğrusudur.</p></details>
+<details><summary>Artvin Şavşat ve Yusufeli dolmuşu kaçta kalkar?</summary><p>Artvin'den Şavşat ve Yusufeli dolmuşlarının ilk seferi otogar yanındaki Durak 1'den saat 08:30'da kalkar; sonrasında genellikle saat başı sefer vardır. Güncel saat için durağı (0466 212 22 36) ara.</p></details>
+<details><summary>Artvin'den son dolmuş kaçta?</summary><p>Son sefer saati ilçeye ve güne göre değişir, bu yüzden sayfada saat vermiyoruz. Akşam seferler azalır; akşam yola çıkacaksan mutlaka önce durağı ara.</p></details>
+<details><summary>Murgul'a dolmuş ne zaman kalkıyor?</summary><p>Artvin'den Murgul'a günde tek sefer vardır ve saat 16:00'da Artrium altındaki Durak 2'den kalkar. Önceden ararsan otogardan da yolcu alır. Dönüş saatini Murgul durağına (0466 711 30 66) sor.</p></details>
+<details><summary>Borçka'dan Hopa'ya doğrudan dolmuş var mı?</summary><p>Evet, Borçka'dan Hopa'ya doğrudan dolmuş vardır; Borçka'daki Hopa durağından kalkar (0466 415 31 56). Arhavi'ye doğrudan dolmuş yoktur, Hopa'da aktarma yapılır.</p></details>
+<details><summary>Hopa'dan Kemalpaşa'ya dolmuş var mı?</summary><p>Evet, Hopa-Kemalpaşa arası sahil hattında sık dolmuş seferi bulunur ve yolculuk yaklaşık 15-20 dakika sürer. Durak telefonu 0466 351 57 75.</p></details>
+<details><summary>Rize'den Artvin'e dolmuş var mı?</summary><p>Rize ile Artvin arasında düzenli bir dolmuş seferi yoktur; bu yolda genellikle şehirler arası otobüsler kullanılır. Rize-Artvin Havalimanı'ndan ise Havaş ile gelebilirsin.</p></details>
+<details><summary>Kışın ilçe dolmuşları çalışır mı?</summary><p>Çalışır, ancak kar ve buzlanma nedeniyle özellikle Şavşat ve Ardanuç seferlerinde gecikme olabilir. Yola çıkmadan hava durumuna bak ve durağı ara.</p></details>
+<details><summary>Artvin dolmuş durağı telefon numarası nedir?</summary><p>Artvin otogar yanı durağı (Hopa, Arhavi, Şavşat, Yusufeli) 0466 212 22 36; Artrium AVM alt virajı durağı (Borçka, Ardanuç, Murgul) 0466 212 22 32. İlçelerden: Hopa 0466 351 66 70, Hopa-Kemalpaşa-Sarp 0466 351 57 75, Arhavi 0466 312 60 50, Borçka 0466 415 33 53, Şavşat 0466 517 12 50, Ardanuç 0466 611 34 35, Murgul 0466 711 30 66, Yusufeli 0466 811 24 74.</p></details>
   </div>
-  <div class="dkart dkart-turuncu">
-    <div class="dk-foto"><img src="/img/screenshot-2026-07-09-14-45-34-765-com-google-android-apps-m-8gk3mj4b.webp" alt="Borcka - Murgul dolmus duragi" loading="lazy" width="640" height="360"></div>
-    <div class="dk-ust"><span class="dk-badge badge-turuncu">Borçka</span><span class="dk-yon">→ Murgul</span></div>
-    <div class="dk-isim">Borçka → Murgul Dolmuş Durağı</div>
-    <div class="dk-adres">📍 Kalkış: Borçka</div>
-    <div class="dk-imkan"><span class="imk imk-cay">☕ Çay & Kahve</span><span class="imk imk-alisveris">🛍️ Alışveriş</span></div>
-    <a class="dk-tel" href="tel:04664153353">📞 0466 415 33 53</a>
-    <a class="dk-konum" href="https://maps.app.goo.gl/fC3hfwQnfiK1FVTG6" target="_blank" rel="noopener">📍 Konumu Haritada Aç</a>
+</section>
+
+<div class="pay" id="paylas"><button type="button" id="payBtn">📤 Sayfayı paylaş</button></div>
+<a class="wp-ilt" href="https://wa.me/905434290908" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-2.970.78.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.140c-.25-.12-1.460-.72-1.690-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.43.25-.4.72-1.340.08-.16.04-.3-.02-.43l-.76-1.830c-.2-.48-.4-.41-.56-.42h-.47c-.16 0-.43.06-.66.3-.22.25-.86.85-.86 2.060s.88 2.390 1 2.550c.13.17 1.740 2.650 4.210 3.720 1.570.67 2.180.73 2.960.61.48-.07 1.460-.6 1.670-1.170.2-.58.2-1.070.14-1.180-.06-.1-.22-.16-.47-.29z"/></svg><span><b>Yanlış bir bilgi mi gördün? Bize yaz</b><small>Artvin Rehberi WhatsApp <span style="white-space:nowrap">0543 429 09 08</span></small></span></a>
+
+<section class="bl">
+  <h2>Diğer ulaşım yolları</h2>
+  <div class="ilg">
+    <a href="/sehirici-dolmus.html">🚏 Şehir içi dolmuş</a><a href="/havas.html">🚌 Havaş saatleri</a>
+    <a href="/taksi.html">🚕 Taksi ücretleri</a><a href="/artvin-nasil-gidilir.html">🗺️ Artvin'e nasıl gidilir</a>
+    <a href="/havalimani-sarp-batum.html">✈️ Havalimanından Batum'a</a><a href="/blog14.html">🛂 Artvin'den Batum'a</a>
+    <a href="/artvin-kampus-ulasim.html">🏫 Kampüs ulaşımı</a><a href="/eczane-rehber.html">💊 Nöbetçi eczane</a>
   </div>
-  <div class="dkart dkart-turuncu">
-    <div class="dk-foto"><img src="/img/mg-20260709-145908-g4tfq992.webp" alt="Borcka - Hopa ve Arhavi dolmus duragi" loading="lazy" width="640" height="360"></div>
-    <div class="dk-ust"><span class="dk-badge badge-turuncu">Borçka</span><span class="dk-yon">→ Hopa</span></div>
-    <div class="dk-isim">Borçka → Hopa Dolmuş Durağı</div>
-    <div class="dk-adres">📍 Kalkış: Borçka</div>
-    <div class="dk-imkan"><span class="imk imk-cay">☕ Çay & Kahve</span><span class="imk imk-alisveris">🛍️ Alışveriş</span></div>
-    <a class="dk-tel" href="tel:04664153156">📞 0466 415 31 56</a>
-    <a class="dk-konum" href="https://maps.app.goo.gl/rt2zALXqfJtzGyCTA" target="_blank" rel="noopener">📍 Konumu Haritada Aç</a>
-  </div>
-  <div class="dkart dkart-mor">
-    <div class="dk-foto"><img src="/img/mg-20260709-150954-tbfc5kg4.webp" alt="Ardanuc - Artvin dolmus duragi" loading="lazy" width="640" height="360"></div>
-    <div class="dk-ust"><span class="dk-badge badge-mor">Ardanuç</span><span class="dk-yon">→ Artvin</span></div>
-    <div class="dk-isim">Ardanuç → Artvin Dolmuş Durağı</div>
-    <div class="dk-adres">📍 Kalkış: Ardanuç</div>
-    <div class="dk-imkan"><span class="imk imk-cay">☕ Çay & Kahve</span><span class="imk imk-alisveris">🛍️ Alışveriş</span></div>
-    <a class="dk-tel" href="tel:04666113435">📞 0466 611 34 35</a>
-    <a class="dk-konum" href="https://maps.app.goo.gl/cQ3FKyEurcV4C3zb9" target="_blank" rel="noopener">📍 Konumu Haritada Aç</a>
-  </div>
-  <div class="dkart dkart-mavi">
-    <div class="dk-foto"><img src="/img/screenshot-2026-07-09-15-12-59-113-com-google-android-apps-m-3yvqyntg.webp" alt="Savsat - Artvin dolmus duragi" loading="lazy" width="640" height="360"></div>
-    <div class="dk-ust"><span class="dk-badge badge-mavi">Şavşat</span><span class="dk-yon">→ Artvin</span></div>
-    <div class="dk-isim">Şavşat → Artvin Dolmuş Durağı</div>
-    <div class="dk-adres">📍 Kalkış: Şavşat</div>
-    <div class="dk-imkan"><span class="imk imk-cay">☕ Çay & Kahve</span><span class="imk imk-alisveris">🛍️ Alışveriş</span><span class="imk imk-kapali">🏠 Kapalı Alan</span></div>
-    <a class="dk-tel" href="tel:04665171250">📞 0466 517 12 50</a>
-    <a class="dk-konum" href="https://maps.app.goo.gl/ABZAZ2SrgNjNKC517" target="_blank" rel="noopener">📍 Konumu Haritada Aç</a>
-  </div>
-  <div class="dkart dkart-mavi">
-    <div class="dk-foto"><img src="/img/1783603193949-t6r6jdq.webp" alt="Yusufeli - Artvin dolmus duragi" loading="lazy" width="640" height="360"></div>
-    <div class="dk-ust"><span class="dk-badge badge-mavi">Yusufeli</span><span class="dk-yon">→ Artvin</span></div>
-    <div class="dk-isim">Yusufeli → Artvin Dolmuş Durağı</div>
-    <div class="dk-adres">📍 Kalkış: Yusufeli</div>
-    <div class="dk-imkan"><span class="imk imk-cay">☕ Çay & Kahve</span><span class="imk imk-aparatif">🥪 Aparatif</span></div>
-    <a class="dk-tel" href="tel:04668112474">📞 0466 811 24 74</a>
-    <a class="dk-konum" href="https://maps.app.goo.gl/Z9SSzNjonAKqjusb9" target="_blank" rel="noopener">📍 Konumu Haritada Aç</a>
-  </div>
-  <div class="dkart dkart-turuncu">
-    <div class="dk-foto"><img src="/img/1783600934295-c5lzqp0.webp" alt="Murgul - Borcka dolmus duragi" loading="lazy" width="640" height="360"></div>
-    <div class="dk-ust"><span class="dk-badge badge-turuncu">Murgul</span><span class="dk-yon">→ Borçka</span></div>
-    <div class="dk-isim">Murgul → Borçka Dolmuş Durağı</div>
-    <div class="dk-adres">📍 Kalkış: Murgul</div>
-    <div class="dk-imkan"><span class="imk imk-cay">☕ Çay & Kahve</span><span class="imk imk-aparatif">🥪 Aparatif</span></div>
-    <a class="dk-tel" href="tel:04667113066">📞 0466 711 30 66</a>
-    <a class="dk-konum" href="https://maps.app.goo.gl/vES42fALiduUBHUZA" target="_blank" rel="noopener">📍 Konumu Haritada Aç</a>
-  </div>
-</div>
+</section>
+</main>
 
-<div style="padding:0 1.25rem .35rem;font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--deniz);">🌊 Sahil Hattı Durakları</div>
-<div class="durak-grid">
-  <div class="dkart dkart-deniz">
-    <div class="dk-foto"><img src="/img/1783603971681-ycd08zv0.webp" alt="Hopa - Artvin dolmus duragi" loading="lazy" width="640" height="360"></div>
-    <div class="dk-ust"><span class="dk-badge badge-deniz">Hopa</span><span class="dk-yon">→ Artvin</span></div>
-    <div class="dk-isim">Hopa → Artvin Dolmuş Durağı</div>
-    <div class="dk-adres">📍 Kalkış: Hopa</div>
-    <div class="dk-imkan"><span class="imk imk-cay">☕ Çay & Kahve</span><span class="imk imk-aparatif">🥪 Aparatif</span></div>
-    <a class="dk-tel" href="tel:04663516670">📞 0466 351 66 70</a>
-    <a class="dk-konum" href="https://maps.app.goo.gl/FqDGkJMT6tQ5sAV47" target="_blank" rel="noopener">📍 Konumu Haritada Aç</a>
-  </div>
-  <div class="dkart dkart-deniz">
-    <div class="dk-foto"><img src="/img/1783603971681-ycd08zv0.webp" alt="Hopa - Kemalpasa ve Sarp dolmus duragi" loading="lazy" width="640" height="360"></div>
-    <div class="dk-ust"><span class="dk-badge badge-deniz">Hopa</span><span class="dk-yon">→ Kemalpaşa · Sarp</span></div>
-    <div class="dk-isim">Hopa → Kemalpaşa & Sarp Dolmuş Durağı</div>
-    <div class="dk-adres">📍 Kalkış: Hopa</div>
-    <div class="dk-imkan"><span class="imk imk-cay">☕ Çay & Kahve</span><span class="imk imk-aparatif">🥪 Aparatif</span></div>
-    <a class="dk-tel" href="tel:04663515775">📞 0466 351 57 75</a>
-    <a class="dk-konum" href="https://maps.app.goo.gl/FqDGkJMT6tQ5sAV47" target="_blank" rel="noopener">📍 Konumu Haritada Aç</a>
-  </div>
-  <div class="dkart dkart-deniz">
-    <div class="dk-foto"><img src="/img/1783603429201-zqjrhnd.webp" alt="Hopa - Arhavi dolmus duragi" loading="lazy" width="640" height="360"></div>
-    <div class="dk-ust"><span class="dk-badge badge-deniz">Hopa</span><span class="dk-yon">→ Arhavi</span></div>
-    <div class="dk-isim">Hopa → Arhavi Dolmuş Durağı</div>
-    <div class="dk-adres">📍 Kalkış: Hopa</div>
-    <div class="dk-imkan"><span class="imk imk-cay">☕ Çay & Kahve</span><span class="imk imk-aparatif">🥪 Aparatif</span></div>
-    <a class="dk-tel" href="tel:04663516670">📞 0466 351 66 70</a>
-    <a class="dk-konum" href="https://maps.app.goo.gl/TrHvLecWMDAZHYCP6" target="_blank" rel="noopener">📍 Konumu Haritada Aç</a>
-  </div>
-  <div class="dkart dkart-deniz">
-    <div class="dk-foto"><img src="/img/screenshot-2026-07-10-00-26-33-204-com-facebook-katana-edit-fvp8k1mz.webp" alt="Arhavi - Hopa dolmus duragi" loading="lazy" width="640" height="360"></div>
-    <div class="dk-ust"><span class="dk-badge badge-deniz">Arhavi</span><span class="dk-yon">→ Hopa</span></div>
-    <div class="dk-isim">Arhavi → Hopa Dolmuş Durağı</div>
-    <div class="dk-adres">📍 Kalkış: Arhavi</div>
-    <div class="dk-imkan"><span class="imk imk-cay">☕ Çay & Kahve</span><span class="imk imk-aparatif">🥪 Aparatif</span></div>
-    <a class="dk-tel" href="tel:04663126050">📞 0466 312 60 50</a>
-    <a class="dk-konum" href="https://maps.app.goo.gl/bCSJo6npsqeVovyw9" target="_blank" rel="noopener">📍 Konumu Haritada Aç</a>
-  </div>
-  <div class="dkart dkart-sarp">
-    <div class="dk-foto"><img src="/img/screenshot-2026-07-09-17-11-43-056-com-google-android-apps-m-gq29p2w6.webp" alt="Sarp - Hopa dolmus duragi, Sarp Sinir Kapisi" loading="lazy" width="640" height="360"></div>
-    <div class="dk-ust"><span class="dk-badge badge-sarp">Sarp</span><span class="dk-yon">→ Hopa</span></div>
-    <div class="dk-isim">Sarp → Hopa Dolmuş</div>
-    <div class="dk-adres">📍 Sarp Camii yanı · Sabit durak yok</div>
-    <div class="dk-imkan"><span class="imk imk-cay">☕ Çay & Kahve</span></div>
-    <div class="dk-tel">⏱️ Sabit kalkış saati bulunmamaktadır</div>
-    <a class="dk-konum" href="https://maps.app.goo.gl/9ZLWTBKHqQV6ajnM6" target="_blank" rel="noopener">📍 Konumu Haritada Aç</a>
-  </div>
-</div>
-
-<h2 style="font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:.07em;color:var(--koyu);padding:.75rem 1.25rem .1rem;">Artvin İlçeler Arası Dolmuş Fiyatları 2026</h2>
-<div class="bolum">💰 2026 Güncel Kooperatif Tarifesi</div>
-<div class="tablo-wrap">
-  <table class="tablo">
-    <thead>
-      <tr>
-        <th>Güzergah</th>
-        <th style="text-align:center">Mesafe</th>
-        <th style="text-align:center">Durak</th>
-        <th>Ücret</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td>Artvin → Borçka</td><td class="mesafe" style="text-align:center">32 km</td><td style="text-align:center"><span class="durak-badge b2">Durak 2</span></td><td><span class="fiyat">250 ₺</span></td></tr>
-      <tr><td>Artvin → Ardanuç</td><td class="mesafe" style="text-align:center">35 km</td><td style="text-align:center"><span class="durak-badge b2">Durak 2</span></td><td><span class="fiyat">350 ₺</span></td></tr>
-      <tr><td>Artvin → Murgul</td><td class="mesafe" style="text-align:center">47 km</td><td style="text-align:center"><span class="durak-badge b2">Durak 2</span></td><td><span class="fiyat">330 ₺</span></td></tr>
-      <tr><td>Artvin → Hopa</td><td class="mesafe" style="text-align:center">55 km</td><td style="text-align:center"><span class="durak-badge b1">Durak 1</span></td><td><span class="fiyat">400 ₺</span></td></tr>
-      <tr><td>Artvin → Şavşat</td><td class="mesafe" style="text-align:center">65 km</td><td style="text-align:center"><span class="durak-badge b1">Durak 1</span></td><td><span class="fiyat">400 ₺</span></td></tr>
-      <tr><td>Artvin → Arhavi</td><td class="mesafe" style="text-align:center">65 km</td><td style="text-align:center"><span class="durak-badge b1">Durak 1</span></td><td><span class="fiyat">450 ₺</span></td></tr>
-      <tr><td>Artvin → Yusufeli</td><td class="mesafe" style="text-align:center">70 km</td><td style="text-align:center"><span class="durak-badge b1">Durak 1</span></td><td><span class="fiyat">400 ₺</span></td></tr>
-      <tr><td>Artvin → Kemalpaşa<br><small style="color:var(--dim);font-size:.66rem">Hopa aktarmalı</small></td><td class="mesafe" style="text-align:center">72 km</td><td style="text-align:center"><span class="durak-badge b1">Durak 1</span></td><td><span class="fiyat">450 ₺</span></td></tr>
-      <tr><td>Artvin → Meydancık</td><td class="mesafe" style="text-align:center">80 km</td><td style="text-align:center"><span class="durak-badge b1">Durak 1</span></td><td><span class="fiyat" style="color:var(--sarp)">Yaz Sezonu</span></td></tr>
-    </tbody>
-  </table>
-</div>
-
-<div class="not">
-  <b>📌 Notlar:</b><br>
-  • Fiyatlar 22 Eylül 2026 tarihli kooperatif tarifesidir<br>
-  • Murgul güzergahına Artvin'den günde tek sefer: <b>saat 16:00</b><br>
-  • Meydancık seferleri yalnızca yaz sezonunda düzenlenmektedir<br>
-  • Dolmuşlar genellikle saat başı kalkar; araç dolmazsa sefer gecikebilir ya da iptal olabilir. <b>Güncel saati durağı arayarak öğrenin.</b>
-</div>
-
-<div class="seo-bolum">
-  <h2>Artvin İlçeler Arası Dolmuş & Minibüs Kooperatifi Rehberi</h2>
-  <h3>Artvin Dolmuş Terminali, Garajı ve Durağı Nerede?</h3>
-  <p>Artvin ilçeler arası dolmuş <strong>minibüs kooperatifinin ana terminali ve garajı</strong>, Erzurum Caddesi No:9 adresinde, Artvin Otobüs Terminali'nin hemen yanındadır. Hopa, Arhavi, Şavşat ve Yusufeli güzergahları bu duraktan kalkmaktadır. Borçka, Ardanuç ve Murgul güzergahları ise Artrium AVM alt virajındaki ikinci duraktan hizmet vermektedir; Ardanuç'un sabah ilk seferi (08:30) ve önceden aranırsa Murgul dolmuşu otogar tarafından da yolcu alır.</p>
-  <h3>Artvin Dolmuş Fiyatları 2026</h3>
-  <p>22 Eylül 2026 tarihli kooperatif tarifesine göre: <strong>Borçka 250 TL</strong>, Murgul 330 TL, Ardanuç 350 TL, <strong>Hopa, Şavşat ve Yusufeli 400 TL</strong>, Arhavi ve Kemalpaşa <strong>450 TL</strong>'dir. <a href="/blog55-dolmus-ucretleri-guncellendi.html">Eski ve yeni ücretlerin karşılaştırması için haberimize bak.</a></p>
-  <h3>Artvin İlçeler Arası Minibüs Kooperatifi</h3>
-  <p>Artvin'de ilçeler arası ulaşım, <strong>minibüs kooperatifleri</strong> tarafından yürütülmektedir. Her ilçenin kendi kalkış durağı, garajı ve telefon numarası bulunmaktadır.</p>
-  <h3>Artvin'den Dolmuş ile Havalimanına Gidilebilir mi?</h3>
-  <p>Artvin'den <a href="/havas.html">Havaş otobüsü</a> ile Rize-Artvin Havalimanı'na ulaşım mümkündür. Alternatif olarak <a href="/taksi.html">Artvin taksi</a> ile havalimanı transferi de tercih edilebilir.</p>
-  <h3>Sahil Hattı Dolmuş Seferleri</h3>
-  <p>Hopa, Arhavi, Kemalpaşa ve Sarp arasında sahil hattı boyunca sık seferler yapılmaktadır — <strong>Hopa-Kemalpaşa arası yaklaşık 15-20 dakika</strong> sürer ve dolmuşlar sık aralıklarla kalkar. Sarp'tan Hopa'ya minibüsler sık aralıklarla kalkar; biniş noktası Sarp Camii yanıdır ve yoğun saatlerde bekleme süresi kısalır. Sarp sınır kapısından Gürcistan tarafındaki Batum'a geçiş, sınır kapısının kendi taşıma sistemiyle (yaya geçişi sonrası Gürcistan tarafı minibüsleri) sağlanır; detaylı bilgi için <a href="/blog14.html">Sarp Sınır Kapısı Ulaşım Rehberi</a>'ni inceleyebilirsiniz.</p>
-  <h3>Borçka'dan Hopa'ya Dolmuş Var mı, Rize'den Dolmuş Var mı?</h3>
-  <p><strong>Borçka'dan Hopa'ya doğrudan dolmuş vardır</strong>; Borçka'daki Hopa durağından kalkar (0466 415 31 56). Borçka'dan <strong>Arhavi'ye doğrudan dolmuş yoktur</strong>, Hopa'da aktarma yapılır. Benzer şekilde <strong>Rize ile Artvin arasında düzenli dolmuş seferi yoktur</strong>; bu güzergahta genellikle şehirlerarası otobüs firmaları tercih edilir. Rize-Artvin Havalimanı üzerinden ulaşım için <a href="/havas.html">Havaş saatleri</a> sayfasına bakabilirsiniz.</p>
-</div>
-
-<div class="paylas">
-  <a class="p-btn p-wp" href="https://api.whatsapp.com/send?text=Artvin%20Dolmu%C5%9F%20Fiyatlar%C4%B1%202026%20%F0%9F%9A%90%0Ahttps%3A%2F%2Fartvinrehber.com%2Fdolmus.html" target="_blank" rel="noopener">📱 WhatsApp'ta Paylaş</a>
-  <button class="p-btn p-kop" id="kopBtn" onclick="navigator.clipboard.writeText('https://www.artvinrehber.com/dolmus.html').then(function(){var b=document.getElementById('kopBtn');b.textContent='✅ Kopyalandı!';setTimeout(function(){b.textContent='📋 Linki Kopyala'},2000)})">📋 Linki Kopyala</button>
-</div>
-
-
-
-
-<!-- İÇ LİNKLEME -->
-<div style="padding:1rem 1.25rem 1.5rem;border-top:1px solid var(--border);">
-  <div style="font-size:.58rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--soluk);margin-bottom:.65rem;">🔗 İlginizi Çekebilir</div>
-  <div style="display:flex;flex-direction:column;gap:.4rem;">
-    <a href="/havas.html" style="display:flex;align-items:center;gap:.65rem;background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:.7rem .9rem;text-decoration:none;">
-      <span style="font-size:1.1rem;flex-shrink:0;">✈️</span>
-      <div style="min-width:0;">
-        <div style="font-size:.8rem;font-weight:700;color:var(--koyu);">Artvin Havaş Rehberi 2026</div>
-        <div style="font-size:.63rem;color:var(--soluk);">Havalimanı transfer · Saatler · Fiyatlar</div>
-      </div>
-      <span style="margin-left:auto;font-size:.75rem;color:var(--yesil);font-weight:700;flex-shrink:0;">→</span>
-    </a>
-    <a href="/taksi.html" style="display:flex;align-items:center;gap:.65rem;background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:.7rem .9rem;text-decoration:none;">
-      <span style="font-size:1.1rem;flex-shrink:0;">🚕</span>
-      <div style="min-width:0;">
-        <div style="font-size:.8rem;font-weight:700;color:var(--koyu);">Artvin Taksi Ücretleri 2026</div>
-        <div style="font-size:.63rem;color:var(--soluk);">Şehir içi · İlçeler · Havalimanı</div>
-      </div>
-      <span style="margin-left:auto;font-size:.75rem;color:var(--yesil);font-weight:700;flex-shrink:0;">→</span>
-    </a>
-    <a href="/artvin-nasil-gidilir.html" style="display:flex;align-items:center;gap:.65rem;background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:.7rem .9rem;text-decoration:none;">
-      <span style="font-size:1.1rem;flex-shrink:0;">🗺️</span>
-      <div style="min-width:0;">
-        <div style="font-size:.8rem;font-weight:700;color:var(--koyu);">Artvin'e Nasıl Gidilir?</div>
-        <div style="font-size:.63rem;color:var(--soluk);">Uçak · Otobüs · Araç ile ulaşım</div>
-      </div>
-      <span style="margin-left:auto;font-size:.75rem;color:var(--yesil);font-weight:700;flex-shrink:0;">→</span>
-    </a>
-    <a href="/artvin-kampus-ulasim.html" style="display:flex;align-items:center;gap:.65rem;background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:.7rem .9rem;text-decoration:none;">
-      <span style="font-size:1.1rem;flex-shrink:0;">🏫</span>
-      <div style="min-width:0;">
-        <div style="font-size:.8rem;font-weight:700;color:var(--koyu);">Artvin Kampüs Ulaşım</div>
-        <div style="font-size:.63rem;color:var(--soluk);">Seyitler kampüsü · Servis · Taksi</div>
-      </div>
-      <span style="margin-left:auto;font-size:.75rem;color:var(--yesil);font-weight:700;flex-shrink:0;">→</span>
-    </a>
-    <a href="/eczane-rehber.html" style="display:flex;align-items:center;gap:.65rem;background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:.7rem .9rem;text-decoration:none;">
-      <span style="font-size:1.1rem;flex-shrink:0;">💊</span>
-      <div style="min-width:0;">
-        <div style="font-size:.8rem;font-weight:700;color:var(--koyu);">Artvin Nöbetçi Eczane</div>
-        <div style="font-size:.63rem;color:var(--soluk);">GPS ile en yakın eczane</div>
-      </div>
-      <span style="margin-left:auto;font-size:.75rem;color:var(--yesil);font-weight:700;flex-shrink:0;">→</span>
-    </a>
-  </div>
-</div>
-
-<!-- BILGI METNI SEO -->
-<div style="max-width:520px;margin:1.5rem auto;padding:1.25rem;background:linear-gradient(160deg,#17462e,#0f2f1f);border:1px solid rgba(240,192,64,.25);border-radius:16px;box-shadow:0 8px 24px rgba(15,47,31,.18);font-family:'Inter',sans-serif">
-  <h2 style="font-size:1rem;font-weight:800;color:#f0c040;margin-bottom:.75rem">Artvin'de Dolmuş ile Ulaşım</h2>
-  <p style="font-size:.82rem;color:rgba(255,255,255,.88);line-height:1.7;margin-bottom:.75rem">Artvin, dağlık ve engebeli coğrafyası nedeniyle ilçeler arası ulaşımın büyük ölçüde dolmuş ve minibüslerle sağlandığı bir ildir. Çoruh Nehri vadisi boyunca uzanan yollar, ilçeleri birbirine bağlayan ana güzergahları oluşturur. Merkez ile Borçka, Hopa, Arhavi, Şavşat, Yusufeli ve Ardanuç arasında düzenli dolmuş seferleri bulunur. Bu seferler özellikle sabah ve öğleden sonra yoğunlaşır; akşam saatlerinde sefer sıklığı azalır.</p>
-  <p style="font-size:.82rem;color:rgba(255,255,255,.88);line-height:1.7;margin-bottom:.75rem">İlçelere göre ücretler mesafeye bağlı olarak değişir. Örneğin Artvin merkeze yakın olan Borçka ve Ardanuç için ücretler daha uygunken, Hopa, Şavşat ve Yusufeli gibi daha uzak noktalarda ücret artar. Artvin merkezde iki kalkış noktası vardır: Hopa, Arhavi, Şavşat ve Yusufeli dolmuşları otogar yanındaki ana duraktan, Borçka, Ardanuç ve Murgul dolmuşları Artrium AVM alt virajındaki duraktan kalkar; yolcular güzergah üzerindeki duraklardan da binebilir. Yoğun dönemlerde, özellikle hafta sonları ve resmi tatillerde dolmuşların dolması beklenenden hızlı olabileceği için erken gitmekte fayda vardır.</p>
-  <p style="font-size:.82rem;color:rgba(255,255,255,.88);line-height:1.7">Dağ yollarındaki hava koşulları dolmuş seferlerini doğrudan etkiler. Kış aylarında kar ve buzlanma nedeniyle özellikle Şavşat ve Ardanuç gibi yüksek rakımlı ilçelere giden seferlerde gecikmeler yaşanabilir. Bu nedenle kış döneminde yolculuk planlarken hava durumunu da göz önünde bulundurmak gerekir. Güncel sefer saatleri ve ücretler için ilgili dolmuş kooperatifiyle iletişime geçmeniz en doğru bilgiyi sağlar.</p>
-</div>
-
-
-<div style="max-width:520px;margin:1.5rem auto;padding:1.25rem;background:linear-gradient(160deg,#17462e,#0f2f1f);border:1px solid rgba(240,192,64,.25);border-radius:16px;box-shadow:0 8px 24px rgba(15,47,31,.18);font-family:'Inter',sans-serif">
-  <h2 style="font-size:1rem;font-weight:800;color:#f0c040;margin-bottom:1rem">Sıkça Sorulan Sorular</h2>
-  <h3 style="font-size:.85rem;font-weight:700;color:#fff;margin:1rem 0 .4rem">Artvin'de dolmuş nereden kalkar?</h3>
-  <p style="font-size:.8rem;color:rgba(255,255,255,.86);line-height:1.6">Artvin merkezde iki kalkış noktası var. Hopa, Arhavi, Şavşat ve Yusufeli dolmuşları otogar yanındaki ana duraktan (Erzurum Caddesi No:9) kalkar. Borçka, Ardanuç ve Murgul dolmuşları ise Artrium AVM alt virajındaki duraktan kalkar; otogardaki görevliye bildirirseniz bu güzergahlara otogardan da binebilirsiniz.</p>
-  <h3 style="font-size:.85rem;font-weight:700;color:#fff;margin:1rem 0 .4rem">Artvin dolmuş ücretleri ne kadar?</h3>
-  <p style="font-size:.8rem;color:rgba(255,255,255,.86);line-height:1.6">22 Eylül 2026 tarifesine göre Artvin merkezden: Borçka 250 ₺, Murgul 330 ₺, Ardanuç 350 ₺, Hopa, Şavşat ve Yusufeli 400 ₺, Arhavi ve Kemalpaşa 450 ₺.</p>
-  <h3 style="font-size:.85rem;font-weight:700;color:#fff;margin:1rem 0 .4rem">Kışın dolmuş seferleri çalışır mı?</h3>
-  <p style="font-size:.8rem;color:rgba(255,255,255,.86);line-height:1.6">Kış aylarında kar ve buzlanma nedeniyle özellikle Şavşat ve Ardanuç gibi yüksek rakımlı ilçelere giden seferlerde gecikmeler yaşanabilir. Yolculuk öncesi hava durumunu kontrol etmek önerilir.</p>
-  <h3 style="font-size:.85rem;font-weight:700;color:#fff;margin:1rem 0 .4rem">Hopa'dan Kemalpaşa'ya dolmuş var mı?</h3>
-  <p style="font-size:.8rem;color:rgba(255,255,255,.86);line-height:1.6">Evet, Hopa-Kemalpaşa arası sahil hattında sık dolmuş seferi bulunur ve yolculuk yaklaşık 15-20 dakika sürer.</p>
-  <h3 style="font-size:.85rem;font-weight:700;color:#fff;margin:1rem 0 .4rem">Borçka'dan Hopa'ya doğrudan dolmuş var mı?</h3>
-  <p style="font-size:.8rem;color:rgba(255,255,255,.86);line-height:1.6">Evet, Borçka'dan Hopa'ya doğrudan dolmuş vardır; Borçka'daki Hopa durağından kalkar (0466 415 31 56). Arhavi'ye doğrudan dolmuş yoktur, Hopa'da aktarma yapılır.</p>
-  <h3 style="font-size:.85rem;font-weight:700;color:#fff;margin:1rem 0 .4rem">Rize'den Artvin'e dolmuş var mı?</h3>
-  <p style="font-size:.8rem;color:rgba(255,255,255,.86);line-height:1.6">Rize ile Artvin arasında düzenli bir dolmuş seferi bulunmamaktadır; bu güzergahta genellikle şehirlerarası otobüs firmaları tercih edilir. Alternatif olarak Rize-Artvin Havalimanı üzerinden Havaş ile ulaşım sağlanabilir.</p>
-  <h3 style="font-size:.85rem;font-weight:700;color:#fff;margin:1rem 0 .4rem">Artvin dolmuş durağı telefon numarası nedir?</h3>
-  <p style="font-size:.8rem;color:rgba(255,255,255,.86);line-height:1.6">Hopa, Arhavi, Şavşat ve Yusufeli güzergahı için ana terminal (otogar yanı) kooperatif hattı 0466 212 22 36'dır. Borçka, Ardanuç ve Murgul güzergahı için Artrium AVM alt viraj durağı 0466 212 22 32 numaralı hattan aranabilir.</p>
-</div>
-
-<div style="max-width:720px;margin:1.4rem auto;padding:0 1.1rem"><a href="/havalimani-sarp-batum.html" style="display:flex;align-items:center;gap:.8rem;padding:.9rem 1rem;border:1px solid rgba(127,127,127,.35);background:rgba(127,127,127,.1);border-radius:14px;text-decoration:none;color:inherit"><span style="font-size:1.5rem">✈️</span><span style="flex:1"><strong style="display:block;font-size:.95rem">Rize-Artvin Havalimanı'ndan Batum'a nasıl gidilir?</strong><span style="display:block;font-size:.8rem;opacity:.75">Sarp yolu: Havaş, dolmuş ve taksi, adım adım rota</span></span><span style="opacity:.6">›</span></a></div>
 <footer>
-  <p>© 2026 <a href="/">artvinrehber.com</a> — Artvin Dolmuş Rehberi</p>
-  <p><a href="/">Ana Sayfa</a> · <a href="/taksi.html">Artvin Taksi</a> · <a href="/havas.html">Artvin Havaş</a> · <a href="/gizlilik.html">Gizlilik</a></p>
+  <p>© 2026 <a href="/">artvinrehber.com</a> · Son güncelleme: <time datetime="2026-12-24">24 Aralık 2026</time></p>
+  <p><a href="/">Ana Sayfa</a> · <a href="/gizlilik.html">Gizlilik</a> · <a href="https://instagram.com/artvinrehber" target="_blank" rel="noopener">Instagram</a></p>
+  <p>Harita: gerçek arazi verisi, yollar yaklaşıktır · © OpenStreetMap katkıcıları</p>
 </footer>
 
-
-
-
-
-<!-- FLOATING INSTAGRAM BUTONU -->
-<a id="igFloat" href="https://instagram.com/artvinrehber" target="_blank" rel="noopener" aria-label="Artvin Rehber Instagram">
-  <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-</a>
+<script>
+(function () {
+var $ = function (i) { return document.getElementById(i); }, AD = {"artvin": "Artvin", "hopa": "Hopa", "borcka": "Borçka", "savsat": "Şavşat", "yusufeli": "Yusufeli", "ardanuc": "Ardanuç", "arhavi": "Arhavi", "murgul": "Murgul", "kemalpasa": "Kemalpaşa", "sarp": "Sarp"}, HAT = [{"a":"artvin","b":"hopa","u":400,"km":55,"d":"d1","s":"Genellikle saat başı","ilk":"07:00"},{"a":"hopa","b":"artvin","u":400,"km":55,"d":"hopa","s":"Genellikle saat başı"},{"a":"artvin","b":"savsat","u":400,"km":65,"d":"d1","s":"Genellikle saat başı","ilk":"08:30"},{"a":"savsat","b":"artvin","u":400,"km":65,"d":"savsat","s":"Genellikle saat başı"},{"a":"artvin","b":"yusufeli","u":400,"km":70,"d":"d1","s":"Genellikle saat başı","ilk":"08:30"},{"a":"yusufeli","b":"artvin","u":400,"km":70,"d":"yusufeli","s":"Genellikle saat başı"},{"a":"artvin","b":"arhavi","u":450,"km":65,"d":"d1","s":"Genellikle saat başı"},{"a":"arhavi","b":"artvin","u":450,"km":65,"d":"arhavi","s":"Genellikle saat başı"},{"a":"artvin","b":"borcka","u":250,"km":32,"d":"d2","s":"Genellikle saat başı"},{"a":"borcka","b":"artvin","u":250,"km":32,"d":"borcka","s":"Genellikle saat başı"},{"a":"artvin","b":"ardanuc","u":350,"km":35,"d":"d2","s":"Genellikle saat başı","ilk":"08:30","n":"Sabahki ilk sefer (08:30) Durak 1'den, sonrakiler Durak 2'den kalkar."},{"a":"ardanuc","b":"artvin","u":350,"km":35,"d":"ardanuc","s":"Genellikle saat başı"},{"a":"artvin","b":"murgul","u":330,"km":47,"d":"d2","s":"Günde tek sefer","ilk":"16:00","tek":1,"n":"Önceden ararsan otogardan (Durak 1) da yolcu alır."},{"a":"murgul","b":"artvin","u":330,"km":47,"d":"murgul","s":"Saatini durağa sor"},{"a":"borcka","b":"hopa","km":27,"d":"borcka_arhavi","s":"Saatini durağa sor","kmy":1},{"a":"borcka","b":"murgul","km":17,"d":"borcka_murgul","s":"Saatini durağa sor","kmy":1},{"a":"murgul","b":"borcka","km":17,"d":"murgul","s":"Saatini durağa sor","kmy":1},{"a":"hopa","b":"arhavi","km":11,"d":"hopa_arhavi","s":"Sık sefer var","kmy":1},{"a":"arhavi","b":"hopa","km":11,"d":"arhavi","s":"Sık sefer var","kmy":1},{"a":"hopa","b":"kemalpasa","km":15,"d":"kemalpasa","s":"Sık sefer, 15-20 dakika","kmy":1},{"a":"kemalpasa","b":"hopa","km":15,"d":"kemalpasa_hat","s":"Sık sefer, 15-20 dakika","kmy":1},{"a":"hopa","b":"sarp","km":20,"d":"kemalpasa","s":"Sık sefer var","kmy":1},{"a":"sarp","b":"hopa","km":20,"d":"sarp","s":"Sık sefer, sabit saat yok","kmy":1},{"a":"hopa","b":"borcka","km":27,"d":"hopa","s":"Genellikle saat başı","kmy":1,"n":"Artvin dolmuşu Borçka'dan geçer. Borçka'da ineceğini ve ücreti durakta sor.","g":"Artvin dolmuşuyla, yol üstünde"},{"a":"arhavi","b":"borcka","km":38,"d":"arhavi","s":"Genellikle saat başı","kmy":1,"n":"Artvin dolmuşu Borçka'dan geçer. Borçka'da ineceğini ve ücreti durakta sor.","g":"Artvin dolmuşuyla, yol üstünde"},{"a":"kemalpasa","b":"sarp","km":5,"d":"kemalpasa_hat","s":"Durağa sor","kmy":1,"n":"Kemalpaşa, Hopa–Sarp yolunun üstünde. Sarp dolmuşunun seni alıp almayacağını hatta sor.","g":"Hopa–Sarp yolu üstünde"},{"a":"sarp","b":"kemalpasa","km":5,"d":"sarp","s":"Durağa sor","kmy":1,"n":"Kemalpaşa, Hopa–Sarp yolunun üstünde. Sarp dolmuşunun seni alıp almayacağını hatta sor.","g":"Hopa–Sarp yolu üstünde"}], DUR = {"d1":{"ad":"Durak 1 · Otogar yanı","yer":"Erzurum Caddesi No:9, otobüs terminalinin yanı","t":"04662122236","f":"0466 212 22 36","m":"https://maps.app.goo.gl/t3yCrPd9uQ1xtHZy6","g":"/img/mg-20260709-wa0012-nd0hzkyd.webp"},"d2":{"ad":"Durak 2 · Artrium altı","yer":"Artrium AVM alt virajı","t":"04662122232","f":"0466 212 22 32","m":"https://maps.app.goo.gl/dmyK4eYJA7hQ5xRLA","g":"/img/1783596269660-kvkfvw5k.webp"},"borcka":{"ad":"Borçka terminali","yer":"Artvin dolmuşlarının kalktığı durak","t":"04664153353","f":"0466 415 33 53","m":"https://maps.app.goo.gl/Doyfy8VnYBuSPBch7","g":"/img/screenshot-2026-07-09-14-45-34-765-com-google-android-apps-m-csnhhm0y.webp"},"borcka_arhavi":{"ad":"Borçka, Hopa durağı","yer":"Hopa dolmuşlarının kalktığı durak","t":"04664153156","f":"0466 415 31 56","m":"https://maps.app.goo.gl/rt2zALXqfJtzGyCTA","g":"/img/mg-20260709-145908-g4tfq992.webp"},"borcka_murgul":{"ad":"Borçka, Murgul durağı","yer":"Murgul dolmuşlarının kalktığı durak","t":"04664153353","f":"0466 415 33 53","m":"https://maps.app.goo.gl/fC3hfwQnfiK1FVTG6","g":"/img/screenshot-2026-07-09-14-45-34-765-com-google-android-apps-m-8gk3mj4b.webp"},"ardanuc":{"ad":"Ardanuç dolmuş durağı","yer":"Ardanuç merkez","t":"04666113435","f":"0466 611 34 35","m":"https://maps.app.goo.gl/cQ3FKyEurcV4C3zb9","g":"/img/mg-20260709-150954-tbfc5kg4.webp"},"savsat":{"ad":"Şavşat dolmuş durağı","yer":"Şavşat merkez","t":"04665171250","f":"0466 517 12 50","m":"https://maps.app.goo.gl/ABZAZ2SrgNjNKC517","g":"/img/screenshot-2026-07-09-15-12-59-113-com-google-android-apps-m-3yvqyntg.webp"},"yusufeli":{"ad":"Yusufeli dolmuş durağı","yer":"Yusufeli merkez","t":"04668112474","f":"0466 811 24 74","m":"https://maps.app.goo.gl/Z9SSzNjonAKqjusb9","g":"/img/1783603193949-t6r6jdq.webp"},"murgul":{"ad":"Murgul dolmuş durağı","yer":"Murgul merkez","t":"04667113066","f":"0466 711 30 66","m":"https://maps.app.goo.gl/vES42fALiduUBHUZA","g":"/img/1783600934295-c5lzqp0.webp"},"hopa_arhavi":{"ad":"Hopa, Arhavi durağı","yer":"Hopa merkez","t":"04663516670","f":"0466 351 66 70","m":"https://maps.app.goo.gl/TrHvLecWMDAZHYCP6","g":"/img/1783603429201-zqjrhnd.webp"},"hopa":{"ad":"Hopa, Artvin durağı","yer":"Hopa merkez","t":"04663516670","f":"0466 351 66 70","m":"https://maps.app.goo.gl/FqDGkJMT6tQ5sAV47","g":"/img/1783603971681-ycd08zv0.webp"},"kemalpasa":{"ad":"Hopa, Kemalpaşa ve Sarp durağı","yer":"Hopa merkez","t":"04663515775","f":"0466 351 57 75","m":"https://maps.app.goo.gl/FqDGkJMT6tQ5sAV47","g":"/img/1783603971681-ycd08zv0.webp"},"sarp":{"ad":"Sarp Camii yanı","yer":"Sabit durak yok, cami yanından binilir","t":"04663515775","f":"0466 351 57 75","m":"https://maps.app.goo.gl/9ZLWTBKHqQV6ajnM6","g":"/img/screenshot-2026-07-09-17-11-43-056-com-google-android-apps-m-gq29p2w6.webp"},"arhavi":{"ad":"Arhavi dolmuş durağı","yer":"Arhavi merkez","t":"04663126050","f":"0466 312 60 50","m":"https://maps.app.goo.gl/bCSJo6npsqeVovyw9","g":"/img/screenshot-2026-07-10-00-26-33-204-com-facebook-katana-edit-fvp8k1mz.webp"},"kemalpasa_hat":{"ad":"Hopa–Kemalpaşa hattı","yer":"Kemalpaşa'daki biniş yerini hatta sor","t":"04663515775","f":"0466 351 57 75","m":"","g":""}}, YOL = {"artvin-borcka":"M186.3 159.6C185.4 158.9 183.0 157.4 180.8 155.2C178.5 153.1 174.5 149.2 172.6 146.7C170.8 144.2 170.2 141.8 169.8 140.2C169.3 138.6 170.1 138.3 169.8 137.0C169.5 135.6 168.1 133.3 167.9 132.1C167.6 130.9 168.5 130.8 168.3 129.7C168.1 128.6 167.3 126.8 166.5 125.7C165.7 124.6 164.5 124.7 163.4 123.2C162.4 121.7 161.6 118.5 160.3 116.8C159.0 115.0 156.7 114.2 155.8 112.7C154.9 111.3 155.9 109.3 155.1 108.0C154.4 106.7 152.6 105.7 151.4 105.0C150.3 104.3 149.5 104.6 148.3 103.7C147.1 102.9 145.6 101.7 144.2 99.7C142.9 97.7 140.8 93.1 140.1 91.7","borcka-hopa":"M140.1 91.7C139.3 91.4 136.7 90.3 135.2 90.0C133.7 89.7 133.2 90.6 131.2 89.8C129.1 89.1 125.9 86.2 123.1 85.4C120.2 84.6 116.3 85.6 114.1 85.2C111.9 84.8 111.3 83.0 109.8 82.8C108.3 82.6 107.0 83.2 105.2 84.0C103.4 84.9 100.4 87.3 98.9 87.8C97.4 88.3 97.9 88.2 96.3 87.3C94.6 86.4 92.9 82.9 89.0 82.1C85.1 81.4 76.1 82.9 72.8 82.6C69.4 82.3 69.4 80.8 68.7 80.4","hopa-arhavi":"M68.7 80.4C67.5 81.2 64.5 84.1 61.4 85.0C58.3 85.9 53.8 84.0 50.0 85.7C46.2 87.3 40.6 93.4 38.7 95.0","hopa-kemalpasa":"M68.7 80.4C69.3 79.8 71.4 78.4 72.4 76.4C73.4 74.4 73.5 70.5 74.8 68.3C76.0 66.1 78.2 65.2 79.7 63.2C81.1 61.2 81.3 58.7 83.4 56.3C85.5 53.8 89.8 50.0 92.2 48.6C94.6 47.1 97.0 47.6 97.9 47.4","kemalpasa-sarp":"M97.9 47.4C98.3 46.7 99.8 44.8 100.2 43.3C100.7 41.9 100.0 40.0 100.7 38.5C101.4 37.0 103.8 35.2 104.4 34.5","borcka-murgul":"M140.1 91.7C140.3 92.3 140.7 94.1 141.3 94.9C141.9 95.8 143.5 96.1 143.7 96.8C143.9 97.4 143.1 98.3 142.5 99.0C141.9 99.7 141.6 100.1 140.1 100.8C138.6 101.5 135.5 102.3 133.6 103.3C131.7 104.4 130.3 105.6 128.8 107.2C127.3 108.7 126.6 111.1 124.7 112.4C122.8 113.8 120.1 113.8 117.4 115.4C114.7 117.1 109.9 121.3 108.4 122.4","artvin-ay":"M186.3 159.6C186.7 159.5 187.7 159.0 188.8 158.8C189.8 158.7 191.8 158.4 192.7 159.0C193.7 159.6 193.7 161.6 194.5 162.3C195.4 163.0 196.8 162.8 197.7 163.3C198.6 163.8 199.1 164.4 199.8 165.3C200.5 166.2 201.5 167.5 201.9 168.6C202.3 169.6 201.9 171.1 202.1 171.8C202.4 172.5 201.8 172.8 203.4 172.8C204.9 172.8 209.1 172.8 211.5 171.8C213.9 170.8 216.9 167.7 218.0 166.9","ay-savsat":"M218.0 166.9C218.5 166.7 220.0 166.7 221.1 165.3C222.2 164.0 222.9 161.2 224.6 158.8C226.2 156.5 228.3 152.8 231.0 151.0C233.6 149.3 237.6 149.9 240.6 148.3C243.6 146.7 246.5 142.6 248.8 141.2C251.1 139.9 252.9 140.8 254.5 140.1C256.1 139.5 257.2 138.0 258.5 137.4C259.9 136.7 261.0 137.3 262.6 136.4C264.2 135.4 266.4 132.8 268.3 131.7C270.2 130.6 272.1 130.1 274.0 129.8C275.8 129.5 278.1 130.2 279.6 129.9C281.1 129.7 281.3 129.6 282.9 128.5C284.5 127.4 287.5 124.5 289.4 123.3C291.3 122.0 293.2 121.5 294.2 121.2C295.3 120.9 294.6 120.6 295.9 121.2C297.1 121.8 299.1 123.9 301.5 124.8C304.0 125.8 308.2 125.9 310.5 126.9C312.8 127.8 313.4 129.8 315.3 130.4C317.2 131.0 319.4 130.2 321.8 130.6C324.3 131.0 328.6 132.6 329.9 132.9","ay-ardanuc":"M218.0 166.9C218.8 166.7 221.4 165.4 222.8 165.4C224.3 165.5 224.9 166.0 226.9 167.3C228.9 168.6 232.5 171.9 235.0 173.2C237.6 174.6 239.9 174.1 242.2 175.3C244.5 176.6 247.7 179.8 248.8 180.7","artvin-yusufeli":"M186.3 159.6C187.3 159.5 190.6 158.2 192.0 158.7C193.4 159.1 193.3 161.4 194.5 162.3C195.8 163.3 198.0 163.5 199.2 164.5C200.5 165.6 201.5 166.5 201.9 168.6C202.3 170.6 201.8 175.1 201.6 176.6C201.5 178.2 202.3 177.1 200.8 177.7C199.4 178.3 195.0 179.0 192.8 180.3C190.7 181.5 189.7 184.1 188.0 185.3C186.2 186.5 183.6 186.8 182.3 187.6C181.0 188.3 180.6 188.7 180.3 189.6C180.0 190.5 181.1 190.8 180.3 192.9C179.4 194.9 175.9 199.0 175.1 201.8C174.3 204.6 175.6 208.2 175.4 209.9C175.2 211.6 174.6 211.6 173.9 212.1C173.2 212.7 171.9 212.2 171.3 213.3C170.8 214.4 171.1 217.4 170.5 218.7C170.0 220.1 168.8 220.0 168.0 221.3C167.1 222.5 166.3 223.0 165.4 226.1C164.6 229.2 162.8 236.3 162.8 239.9C162.9 243.6 165.3 246.3 165.8 248.1C166.2 249.8 166.8 249.0 165.7 250.5C164.6 252.0 160.5 255.3 159.0 257.1C157.5 258.8 157.3 259.6 156.7 261.1C156.0 262.5 156.2 264.9 155.3 265.8C154.4 266.7 152.7 265.9 151.4 266.6C150.2 267.3 148.5 268.9 147.8 270.0C147.0 271.1 147.0 271.9 147.0 273.3C147.1 274.6 148.4 276.8 148.0 278.1C147.6 279.4 146.0 280.4 144.9 281.0C143.7 281.7 142.0 281.5 141.3 282.0C140.6 282.6 141.4 283.2 140.5 284.6C139.6 285.9 137.1 289.2 135.7 290.2C134.4 291.3 133.5 290.3 132.5 290.9C131.4 291.6 130.9 293.8 129.5 293.9C128.0 294.1 126.3 291.8 123.9 292.0C121.4 292.2 117.9 294.7 114.9 295.1C112.0 295.5 108.3 294.4 106.0 294.4C103.7 294.5 102.4 295.4 101.1 295.4C99.9 295.4 99.1 294.6 98.7 294.4"}, NOK = {"artvin": [186.6, 159.5], "hopa": [68.5, 80.8], "borcka": [139.8, 92.1], "savsat": [329.8, 133.1], "yusufeli": [99.1, 294.2], "ardanuc": [248.6, 181.0], "arhavi": [38.4, 95.2], "murgul": [108.6, 122.7], "kemalpasa": [98.2, 47.6], "sarp": [104.6, 34.1]};
+var AZ = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, SVG = 'http://www.w3.org/2000/svg', raf = 0;
+var n1 = $('nereden'), n2 = $('nereye'), son = $('sonuc');
+/* en kısa bağlantı: km + her aktarma için pay */
+function bul(a, b) {
+  var D = {}, P = {}, Q = [a]; D[a] = 0;
+  while (Q.length) {
+    Q.sort(function (x, y) { return D[x] - D[y]; }); var u = Q.shift();
+    HAT.forEach(function (h) { if (h.a !== u) return; var c = D[u] + h.km + 12; if (D[h.b] === undefined || c < D[h.b]) { D[h.b] = c; P[h.b] = h; if (Q.indexOf(h.b) < 0) Q.push(h.b); } });
+  }
+  var r = [], k = b; while (k !== a) { if (!P[k]) return null; r.unshift(P[k]); k = P[k].a; } return r;
+}
+/* tarifede yazan toplam: Artvin – Kemalpaşa 450 */
+function tarife(a, b) { return (a === 'artvin' && b === 'kemalpasa') || (a === 'kemalpasa' && b === 'artvin') ? 450 : 0; }
+function ucret(a, b) { var t = tarife(a, b); if (t) return t; var r = bul(a, b); if (!r) return 0; var s = 0; for (var i = 0; i < r.length; i++) { if (!r[i].u) return 0; s += r[i].u; } return s; }
+/* yol çizgisi: parçaları uç uca ekler */
+var KOM = { 'artvin-borcka':['artvin-borcka'], 'artvin-hopa':['artvin-borcka','borcka-hopa'], 'artvin-arhavi':['artvin-borcka','borcka-hopa','hopa-arhavi'], 'artvin-murgul':['artvin-borcka','borcka-murgul'], 'artvin-ardanuc':['artvin-ay','ay-ardanuc'], 'artvin-savsat':['artvin-ay','ay-savsat'], 'artvin-yusufeli':['artvin-yusufeli'], 'borcka-hopa':['borcka-hopa'], 'borcka-murgul':['borcka-murgul'], 'hopa-arhavi':['hopa-arhavi'], 'hopa-kemalpasa':['hopa-kemalpasa'], 'hopa-sarp':['hopa-kemalpasa','kemalpasa-sarp'], 'borcka-arhavi':['borcka-hopa','hopa-arhavi'], 'kemalpasa-sarp':['kemalpasa-sarp'] };
+var OL = document.createElementNS(SVG, 'path');
+function nokta(d) { OL.setAttribute('d', d); var L = OL.getTotalLength(), n = Math.max(2, Math.round(L / 2)), o = []; for (var i = 0; i <= n; i++) { var p = OL.getPointAtLength(L * i / n); o.push([p.x, p.y]); } return o; }
+var NC = {}; function parca(k) { return NC[k] || (NC[k] = nokta(YOL[k])); }
+function hatYolu(h) {
+  var k = h.a + '-' + h.b, ters = !KOM[k]; if (ters) k = h.b + '-' + h.a; var o = [];
+  KOM[k].forEach(function (s) { o = o.concat(parca(s)); }); return ters ? o.slice().reverse() : o;
+}
+function ciz(r) {
+  cancelAnimationFrame(raf); var bus = $('bus'), P = [];
+  if (!r) { $('yolA').setAttribute('d', ''); $('yolG').setAttribute('d', ''); bus.style.display = 'none'; return; }
+  r.forEach(function (h) { P = P.concat(hatYolu(h)); });
+  var U = [0], i; for (i = 1; i < P.length; i++) U.push(U[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+  var T = U[U.length - 1], sag = P[P.length - 1][0] >= P[0][0];
+  function kare(e) {
+    var u = T * e, d = 'M' + P[0][0].toFixed(1) + ' ' + P[0][1].toFixed(1), j = 1; for (; j < P.length && U[j] <= u; j++) d += 'L' + P[j][0].toFixed(1) + ' ' + P[j][1].toFixed(1);
+    var a = P[Math.min(j, P.length - 1)], b = P[j - 1], l = j < P.length && U[j] > U[j - 1] ? (u - U[j - 1]) / (U[j] - U[j - 1]) : 0, x = b[0] + (a[0] - b[0]) * l, y = b[1] + (a[1] - b[1]) * l; d += 'L' + x.toFixed(1) + ' ' + y.toFixed(1);
+    $('yolA').setAttribute('d', d); $('yolG').setAttribute('d', d);
+    var q = P[Math.min(P.length - 1, j + 4)]; if (Math.abs(q[0] - x) > 1.5) sag = q[0] > x;
+    bus.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + (y - 8).toFixed(1) + ')'); $('busY').setAttribute('transform', sag ? '' : 'scale(-1 1)');
+  }
+  bus.style.display = ''; if (AZ) return kare(1);
+  var t0 = null, S = Math.min(2600, 900 + T * 7);
+  raf = requestAnimationFrame(function f(t) { if (t0 === null) t0 = t; var p = Math.min(1, (t - t0) / S), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; kare(e); if (p < 1) raf = requestAnimationFrame(f); });
+}
+/* Türkiye saati */
+function dk() { try { var p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date()).split(':'); return +p[0] * 60 + +p[1]; } catch (e) { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); } }
+function bacak(h, no, cok) {
+  var d = DUR[h.d], s = '<div class="bacak">' + (cok ? '<h3>' + no + '. ' + AD[h.a] + ' → ' + AD[h.b] + '</h3>' : '') + '<div class="bi"><div><span>' + (h.tek ? 'Kalkış' : h.ilk ? 'İlk sefer' : 'Sefer') + '</span><b>' + (h.ilk || h.s) + '</b></div><div>';
+  if (cok) s += '<span>Ücret</span><b>' + (h.u ? h.u + ' ₺' : 'Durağa sor') + '</b>'; else s += '<span>' + (h.ilk ? (h.tek ? 'Sefer' : 'Sonrasında') : 'Mesafe') + '</span><b>' + (h.ilk ? h.s : (h.kmy ? 'yaklaşık ' : '') + h.km + ' km') + '</b>';
+  s += '</div></div><div class="dr">' + (d.g ? '<img src="' + d.g + '" alt="' + d.ad + '" width="92" height="64">' : '') + '<div><b>' + d.ad + '</b><span>' + d.yer + '</span></div></div><div class="dg' + (d.m ? '' : ' tek') + '"><a class="ara" href="tel:' + d.t + '">📞 ' + d.f + '</a>' + (d.m ? '<a class="yer" href="' + d.m + '" target="_blank" rel="noopener">📍 Harita</a>' : '') + '</div></div>';
+  if (h.n) s += '<p class="nt">' + h.n + '</p>'; return s;
+}
+function goster(kaydir) {
+  var a = n1.value, b = n2.value, r = b && a !== b ? bul(a, b) : null;
+  document.querySelectorAll('.lv').forEach(function (e) { var k = e.dataset.k, u = k !== a ? ucret(a, k) : 0; e.className = 'lv' + (k === a ? ' bas' : k === b ? ' var' : ''); e.setAttribute('aria-pressed', k === b); e.querySelector('small').textContent = k === a ? 'Kalkış' : u ? u + ' ₺' : ''; });
+  document.querySelectorAll('.nk').forEach(function (e) { e.classList.toggle('on', e.dataset.n === a || e.dataset.n === b); });
+  ciz(r);
+  if (!r) { son.innerHTML = '<p class="bek"><b>' + (a === 'artvin' ? 'Gideceğin ilçeye dokun.' : AD[a] + ek(a)) + '</b><br>Ücret, ilk sefer, durak ve telefon burada çıkar.</p>'; return adres(''); }
+  var cok = r.length > 1, u = ucret(a, b), t = tarife(a, b), km = r.reduce(function (s, h) { return s + h.km; }, 0), h0 = r[0], n = dk(), s = '';
+  var alt = cok ? r.slice(1).map(function (h) { return AD[h.a]; }).join(' ve ') + ' aktarmalı' : (h0.g || 'Doğrudan dolmuş') + ' · ' + (h0.kmy ? 'yaklaşık ' : '') + km + ' km';
+  s += '<div class="sb"><div><h2>' + AD[a] + ' → ' + AD[b] + '</h2><p>' + alt + '</p></div><div class="uc-f">' + (u ? u + ' ₺<small>' + (t ? 'tarifede' : cok ? 'toplam' : 'tek yön') + '</small>' : '<small style="font-size:14.500px">Ücreti<br>durağa sor</small>') + '</div></div>';
+  if (h0.tek && n > 960) s += '<p class="nt uy">Bugünün 16:00 seferinin saati geçti. Yarın için durağı ara.</p>';
+  else if (n >= 1140 || n < 420) s += '<p class="nt uy">Akşam ve gece sefer olmayabilir. Yola çıkmadan son dolmuşu durağa sor.</p>';
+  s += '<div class="bacaklar">' + r.map(function (h, i) { return '<div>' + bacak(h, i + 1, cok) + '</div>'; }).join('') + '</div>';
+  s += '<p class="nt">Araç dolmazsa sefer gecikebilir. <b>Çıkmadan durağı ara.</b></p>'; son.innerHTML = s; adres(a + '-' + b);
+  if (kaydir) setTimeout(function () { var q = son.getBoundingClientRect(); if (q.top > innerHeight - 230) window.scrollBy({ top: Math.min(q.top - 60 - $('har').offsetHeight * .55, q.bottom - innerHeight + 8), behavior: AZ ? 'auto' : 'smooth' }); }, 60);
+}
+function ek(k) { return { artvin: "'den", hopa: "'dan", borcka: "'dan", savsat: "'tan", yusufeli: "'nden", ardanuc: "'tan", arhavi: "'den", murgul: "'dan", kemalpasa: "'dan", sarp: "'tan" }[k] + ' nereye?'; }
+function adres(k) { try { history.replaceState(null, '', location.pathname + location.search + (k ? '#' + k : '')); } catch (e) {} }
+n1.addEventListener('change', function () { if (n1.value === n2.value) n2.value = n1.value === 'artvin' ? '' : 'artvin'; goster(); });
+n2.addEventListener('change', function () { if (n1.value === n2.value) n1.value = n2.value === 'artvin' ? 'hopa' : 'artvin'; goster(true); });
+$('cevir').addEventListener('click', function () { if (!n2.value) { n2.value = n1.value; n1.value = n1.value === 'artvin' ? 'hopa' : 'artvin'; if (n1.value === n2.value) n2.value = ''; } else { var t = n1.value; n1.value = n2.value; n2.value = t; } goster(); });
+document.querySelectorAll('.lv').forEach(function (e) { e.addEventListener('click', function () { var k = e.dataset.k; if (k === n1.value) return; n2.value = k; goster(true); }); });
+$('payBtn').addEventListener('click', function () {
+  var u = 'https://www.artvinrehber.com/dolmus.html', b = this; if (navigator.share) return navigator.share({ title: 'Artvin İlçe Dolmuş Saatleri ve Fiyatları 2026', url: u }).catch(function () {});
+  if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { b.textContent = '✓ Bağlantı kopyalandı'; setTimeout(function () { b.textContent = '📤 Sayfayı paylaş'; }, 2000); });
+});
+var p = decodeURIComponent((location.hash || '').slice(1)).split('-');
+if (p.length === 2 && AD[p[0]] && AD[p[1]] && p[0] !== p[1]) { n1.value = p[0]; n2.value = p[1]; } else { n1.value = 'artvin'; n2.value = ''; }
+if (n2.value) goster(); else { var h = location.hash; goster(); if (h) try { history.replaceState(null, '', h); } catch (e) {} }
+})();
+</script>
 
 <script src="/yol-uyari.js" defer></script>
 <script src="/yorum.js" defer></script>
 <script src="/kopya-kaynak.js" defer></script>
 <script src="/uygulama-serit.js?v=3" defer></script>
 <script src="/kart-uret.js" defer></script>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.KartUret){KartUret.ekle({hedef:'#durak-telefonlari',konum:'before',yazi:'📸 Dolmuş ücretleri kartı',veri:function(){
+<script>document.addEventListener("DOMContentLoaded",function(){if(window.KartUret){KartUret.ekle({hedef:'#paylas',konum:'append',yazi:'📸 Ücret kartı',veri:function(){
  return {kat:'🚐 Dolmuş Ücretleri',baslik:'Artvin ilçeler arası dolmuş ücretleri',buyuk:'2026 tarifesi',alt:'22 Eylül 2026 tarifesi · Artvin merkezden',
-  satirlar:[['Artvin → Borçka','250 ₺'],['Artvin → Murgul','330 ₺'],['Artvin → Ardanuç','350 ₺'],['Artvin → Hopa','400 ₺'],['Artvin → Şavşat','400 ₺'],['Artvin → Yusufeli','400 ₺'],['Artvin → Arhavi','450 ₺'],['Hopa → Sarp','100 ₺']],
+  satirlar:[['Artvin → Borçka','250 ₺'],['Artvin → Murgul','330 ₺'],['Artvin → Ardanuç','350 ₺'],['Artvin → Hopa','400 ₺'],['Artvin → Şavşat','400 ₺'],['Artvin → Yusufeli','400 ₺'],['Artvin → Arhavi','450 ₺'],['Artvin → Kemalpaşa','450 ₺']],
   not:'Durak telefonları ve saatler: artvinrehber.com/dolmus',renk:'#3ddb8a',dosya:'dolmus-ucretleri',saat:false};}});}});</script>
 <script src="/kart-sec.js" defer></script>
 <script src="/radyo.js?v=3" defer></script>
 </body>
 </html>
-<script>
-window.addEventListener('load', function() {
-
-var VERI = {
-  'artvin-hopa':     {km:'55 km', sure:'Genellikle saat başı', ilk:'07:00', fiyat:'400 ₺', durak:'d1'},
-  'artvin-borcka':   {km:'32 km', sure:'Genellikle saat başı', fiyat:'250 ₺', durak:'d2'},
-  'artvin-ardanuc':  {km:'35 km', sure:'Genellikle saat başı', ilk:'08:30 (Durak 1\'den)', fiyat:'350 ₺', durak:'d2'},
-  'artvin-murgul':   {km:'47 km', sure:'Günde tek sefer · 16:00', fiyat:'330 ₺', durak:'d2', not:'Önceden aranırsa otogardan (Durak 1) da yolcu alır.'},
-  'artvin-savsat':   {km:'65 km', sure:'Genellikle saat başı', ilk:'08:30', fiyat:'400 ₺', durak:'d1'},
-  'artvin-arhavi':   {km:'65 km', sure:'Genellikle saat başı', fiyat:'450 ₺', durak:'d1'},
-  'artvin-yusufeli': {km:'70 km', sure:'Genellikle saat başı', ilk:'08:30', fiyat:'400 ₺', durak:'d1'},
-  'artvin-kemalpasa':{km:'72 km', sure:'', fiyat:'', durak:'aktarma'},
-  'hopa-artvin':     {km:'55 km', sure:'Genellikle saat başı', fiyat:'400 ₺', durak:'hopa'},
-  'borcka-artvin':   {km:'32 km', sure:'Genellikle saat başı', fiyat:'250 ₺', durak:'borcka'},
-  'ardanuc-artvin':  {km:'35 km', sure:'Genellikle saat başı', fiyat:'350 ₺', durak:'ardanuc'},
-  'murgul-artvin':   {km:'47 km', sure:'Saatini Murgul durağından teyit edin', fiyat:'330 ₺', durak:'murgul', not:'Murgul–Artvin arasında karşılıklı sefer olduğu biliniyor; dönüş saati için Murgul durağını arayın.'},
-  'savsat-artvin':   {km:'65 km', sure:'Genellikle saat başı', fiyat:'400 ₺', durak:'savsat'},
-  'arhavi-artvin':   {km:'65 km', sure:'Genellikle saat başı', fiyat:'450 ₺', durak:'arhavi'},
-  'yusufeli-artvin': {km:'70 km', sure:'Genellikle saat başı', fiyat:'400 ₺', durak:'yusufeli'},
-  'kemalpasa-artvin':{km:'72 km', sure:'', fiyat:'', durak:'aktarma'},
-  'borcka-hopa':     {km:'', sure:'Doğrudan dolmuş var · saatini durağa sorun', fiyat:'', durak:'borcka_arhavi', not:'Arhavi\'ye gidecekseniz Hopa\'da aktarma yapın.'}
-};
-
-var DURAK = {
-  d1:       {isim:'Artvin Durak 1 — Kooperatif', adres:'Erzurum Cad. No:9, Otogar Yanı', tel:'04662122236', fmt:'0466 212 22 36', hatlar:'Hopa · Şavşat · Arhavi · Yusufeli', maps:'https://maps.app.goo.gl/t3yCrPd9uQ1xtHZy6', foto:'/img/mg-20260709-wa0012-nd0hzkyd.webp', bilgi:['cay','yemek','bankamatik']},
-  d2:       {isim:'Artvin Durak 2 — Artrium Alt Viraj', adres:'Artrium AVM Alt Virajı', tel:'04662122232', fmt:'0466 212 22 32', hatlar:'Borçka · Ardanuç · Murgul', maps:'https://maps.app.goo.gl/dmyK4eYJA7hQ5xRLA', foto:'/img/1783596269660-kvkfvw5k.webp', bilgi:['cay','aparatif','kapali','bankamatik']},
-  borcka:   {isim:'Borçka Dolmuş Durağı — Terminal', adres:'Borçka Terminali', tel:'04664153353', fmt:'0466 415 33 53', hatlar:'Borçka → Artvin', maps:'https://maps.app.goo.gl/Doyfy8VnYBuSPBch7', foto:'/img/screenshot-2026-07-09-14-45-34-765-com-google-android-apps-m-csnhhm0y.webp', bilgi:['cay','corba','aparatif']},
-  borcka_arhavi: {isim:'Borçka — Hopa Durağı', adres:'Borçka Merkez', tel:'04664153156', fmt:'0466 415 31 56', hatlar:'Borçka → Hopa (doğrudan)', maps:'https://maps.app.goo.gl/rt2zALXqfJtzGyCTA', foto:'/img/mg-20260709-145908-g4tfq992.webp', bilgi:['cay','alisveris']},
-  borcka_murgul: {isim:'Borçka — Murgul Durağı', adres:'Borçka Merkez', tel:'04664153353', fmt:'0466 415 33 53', hatlar:'Borçka → Murgul', maps:'https://maps.app.goo.gl/fC3hfwQnfiK1FVTG6', foto:'/img/screenshot-2026-07-09-14-45-34-765-com-google-android-apps-m-8gk3mj4b.webp', bilgi:['cay','alisveris']},
-  ardanuc:  {isim:'Ardanuç Dolmuş Durağı', adres:'Ardanuç Merkez', tel:'04666113435', fmt:'0466 611 34 35', hatlar:'Ardanuç → Artvin', maps:'https://maps.app.goo.gl/cQ3FKyEurcV4C3zb9', foto:'/img/mg-20260709-150954-tbfc5kg4.webp', bilgi:['cay','alisveris']},
-  savsat:   {isim:'Şavşat Dolmuş Durağı', adres:'Şavşat Merkez', tel:'04665171250', fmt:'0466 517 12 50', hatlar:'Şavşat → Artvin', maps:'https://maps.app.goo.gl/ABZAZ2SrgNjNKC517', foto:'/img/screenshot-2026-07-09-15-12-59-113-com-google-android-apps-m-3yvqyntg.webp', bilgi:['cay','alisveris','kapali']},
-  yusufeli: {isim:'Yusufeli Dolmuş Durağı', adres:'Yusufeli Merkez', tel:'04668112474', fmt:'0466 811 24 74', hatlar:'Yusufeli → Artvin', maps:'https://maps.app.goo.gl/Z9SSzNjonAKqjusb9', foto:'/img/1783603193949-t6r6jdq.webp', bilgi:['cay','aparatif']},
-  murgul:   {isim:'Murgul Dolmuş Durağı', adres:'Murgul Merkez', tel:'04667113066', fmt:'0466 711 30 66', hatlar:'Murgul çıkışlı dolmuşlar', maps:'https://maps.app.goo.gl/vES42fALiduUBHUZA', foto:'/img/1783600934295-c5lzqp0.webp', bilgi:['cay','aparatif']},
-  hopa_arhavi: {isim:'Hopa — Arhavi Durağı', adres:'Hopa Merkez', tel:'04663516670', fmt:'0466 351 66 70', hatlar:'Hopa → Arhavi', maps:'https://maps.app.goo.gl/TrHvLecWMDAZHYCP6', foto:'/img/1783603429201-zqjrhnd.webp', bilgi:['cay','aparatif']},
-  hopa:     {isim:'Hopa — Artvin Durağı', adres:'Hopa Merkez', tel:'04663516670', fmt:'0466 351 66 70', hatlar:'Hopa → Artvin', maps:'https://maps.app.goo.gl/FqDGkJMT6tQ5sAV47', foto:'/img/1783603971681-ycd08zv0.webp', bilgi:['cay','aparatif']},
-  kemalpasa:{isim:'Hopa — Kemalpaşa / Sarp Durağı', adres:'Hopa Merkez', tel:'04663515775', fmt:'0466 351 57 75', hatlar:'Hopa → Kemalpaşa · Sarp', maps:'https://maps.app.goo.gl/FqDGkJMT6tQ5sAV47', foto:'/img/1783603971681-ycd08zv0.webp', bilgi:['cay','aparatif']},
-  sarp:     {isim:'Sarp — Hopa Durağı', adres:'Sarp Sınır Kapısı', tel:'04663515775', fmt:'0466 351 57 75', hatlar:'Sarp → Hopa', maps:'https://maps.app.goo.gl/9ZLWTBKHqQV6ajnM6', foto:'/img/screenshot-2026-07-09-17-11-43-056-com-google-android-apps-m-gq29p2w6.webp', bilgi:['cay']},
-  arhavi:   {isim:'Arhavi Dolmuş Durağı', adres:'Arhavi Merkez', tel:'04663126050', fmt:'0466 312 60 50', hatlar:'Arhavi → Artvin', maps:'', foto:'', bilgi:[]}
-};
-
-// Durak imkanlari - standart etiketler
-var IMKAN = {
-  cay:        {ikon:'☕', ad:'Çay & Kahve'},
-  yemek:      {ikon:'🍲', ad:'Çorba & Kahvaltı'},
-  corba:      {ikon:'🍲', ad:'Çorba'},
-  aparatif:   {ikon:'🥪', ad:'Atıştırmalık'},
-  bankamatik: {ikon:'🏧', ad:'Bankamatik ~300m'},
-  kapali:     {ikon:'🏠', ad:'Kapalı Bekleme Alanı'},
-  alisveris:  {ikon:'🛍️', ad:'Alışveriş Yakın'}
-};
-
-var ADLAR = {
-  artvin:'Artvin Merkez', hopa:'Hopa', borcka:'Borçka',
-  ardanuc:'Ardanuç', murgul:'Murgul', savsat:'Şavşat',
-  arhavi:'Arhavi', yusufeli:'Yusufeli', kemalpasa:'Kemalpaşa'
-};
-
-var btn = document.getElementById('gzBtn');
-if (!btn) { return; }
-
-btn.addEventListener('click', function() {
-  var nereden = document.getElementById('gzNereden').value;
-  var nereye = document.getElementById('gzNereye').value;
-  var sonuc = document.getElementById('gzSonuc');
-
-  if (!nereden || !nereye) {
-    sonuc.innerHTML = '<div style="background:#fef3c7;border:1px solid #fde68a;border-radius:10px;padding:.85rem;font-size:.82rem;color:#b45309;text-align:center;">⚠️ Lütfen nereden ve nereye seçin.</div>';
-    sonuc.style.display = 'block';
-    return;
-  }
-
-  if (nereden === nereye) {
-    sonuc.innerHTML = '<div style="background:#fef3c7;border:1px solid #fde68a;border-radius:10px;padding:.85rem;font-size:.82rem;color:#b45309;text-align:center;">⚠️ Kalkış ve varış aynı olamaz.</div>';
-    sonuc.style.display = 'block';
-    return;
-  }
-
-  if (nereden !== 'artvin' && nereye !== 'artvin' && !VERI[nereden + '-' + nereye]) {
-    sonuc.innerHTML = '<div style="background:#fef3c7;border:1px solid #fde68a;border-radius:10px;padding:.85rem;font-size:.82rem;color:#b45309;text-align:center;">ℹ️ Bu iki ilçe arasında doğrudan dolmuş bilgisi yok. Genellikle Artvin merkezde (ya da sahilde Hopa\'da) aktarma yapılır.</div>';
-    sonuc.style.display = 'block';
-    return;
-  }
-
-  var anahtar = nereden + '-' + nereye;
-  var bilgi = VERI[anahtar];
-
-  if (!bilgi) {
-    sonuc.innerHTML = '<div style="background:#fee2e2;border:1px solid #fca5a5;border-radius:10px;padding:.85rem;font-size:.82rem;color:#dc2626;text-align:center;">Bu güzergah için bilgi bulunamadı.</div>';
-    sonuc.style.display = 'block';
-    return;
-  }
-
-  // Kemalpaşa aktarmalı
-  if (bilgi.durak === 'aktarma') {
-    var html = '<div style="background:#fef3c7;border:2px solid #fde68a;border-radius:14px;padding:1rem;margin-bottom:.65rem;">';
-    html += '<div style="font-size:.78rem;font-weight:800;color:#b45309;margin-bottom:.35rem;">⚠️ Kemalpaşa — Direkt Hat Yok</div>';
-    html += '<div style="font-size:.8rem;color:#92400e;line-height:1.7;">Kemalpaşa\'ya direkt dolmuş bulunmamaktadır. <strong>Hopa üzerinden aktarmalı</strong> seyahat edilmektedir.</div>';
-    html += '</div>';
-    html += '<div class="gz-durak"><div class="gz-durak-h">📍 Hopa Dolmuş Durağı</div>';
-    html += '<div class="gz-durak-adres">Hopa Merkez &nbsp;·&nbsp; 0466 351 66 70</div>';
-    html += '<div style="font-size:.62rem;color:var(--dim);margin-bottom:.55rem;">Önce Artvin → Hopa, sonra Hopa → Kemalpaşa</div>';
-    html += '<div class="gz-durak-btns"><a href="tel:04663516670" class="gz-ara">📞 Hopa Durağını Ara</a></div></div>';
-    sonuc.innerHTML = html;
-    sonuc.style.display = 'block';
-    return;
-  }
-
-  var d = DURAK[bilgi.durak];
-  var html = '<div class="gz-sonuc-baslik">🚐 ' + ADLAR[nereden] + ' → ' + ADLAR[nereye] + '</div>';
-  var sa = -1; try { sa = +new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',hour:'2-digit',hour12:false}).format(new Date()); } catch(e){ sa = new Date().getHours(); }
-  if (sa >= 19 || sa < 7) html += '<div class="gz-gece">🌙 Akşam ve gece saatlerinde sefer olmayabilir. Yola çıkmadan önce durağı arayıp son dolmuşu sorun.</div>';
-  html += '<div class="gz-bilgi-grid">';
-  if (bilgi.ilk) html += '<div class="gz-bilgi"><div class="gz-bilgi-etiket">İlk kalkış</div><div class="gz-bilgi-deger">' + bilgi.ilk + '</div></div>';
-  html += '<div class="gz-bilgi"><div class="gz-bilgi-etiket">Sefer</div><div class="gz-bilgi-deger" style="font-size:.65rem;line-height:1.3;">' + bilgi.sure + '</div></div>';
-  if (bilgi.fiyat) html += '<div class="gz-bilgi"><div class="gz-bilgi-etiket">Ücret</div><div class="gz-bilgi-deger yesil">' + bilgi.fiyat + '</div></div>';
-  if (bilgi.km) html += '<div class="gz-bilgi"><div class="gz-bilgi-etiket">Mesafe</div><div class="gz-bilgi-deger">' + bilgi.km + '</div></div>';
-  html += '</div>';
-  if (bilgi.not) html += '<div style="font-size:.74rem;color:#92400e;background:#fef3c7;border-radius:10px;padding:.55rem .7rem;margin:.5rem 0;">ℹ️ ' + bilgi.not + '</div>';
-  html += '<div class="gz-durak">';
-  html += '<div class="gz-durak-h">📍 ' + d.isim + '</div>';
-  html += '<div class="gz-durak-adres">' + d.adres + ' &nbsp;·&nbsp; ' + d.fmt + '</div>';
-  html += '<div style="font-size:.62rem;color:var(--dim);margin-bottom:.55rem;">' + d.hatlar + '</div>';
-  html += '<div class="gz-durak-btns">';
-  html += '<a href="tel:' + d.tel + '" class="gz-ara">📞 Durağı Ara</a>';
-  if (d.maps) {
-    html += '<a href="' + d.maps + '" target="_blank" rel="noopener" class="gz-rezerv">🗺️ Haritada Gör</a>';
-  }
-  html += '</div></div>';
-  html += '<div class="saat-uyari">⏰ <b>Saatler kesin değildir.</b> Dolmuşlar genellikle saat başı kalkar; ancak araç dolmazsa sefer <b>gecikebilir ya da iptal olabilir</b>. Yola çıkmadan önce durağı arayıp güncel saati öğrenin.</div>';
-
-  sonuc.innerHTML = html;
-  sonuc.style.display = 'block';
-  sonuc.scrollIntoView({behavior:'smooth', block:'nearest'});
-});
-
-// ── Tek dokunuşla güzergah: ilçe düğmeleri (alt yazıda ilk sefer + ücret)
-var SIRA = ['hopa','borcka','savsat','yusufeli','ardanuc','arhavi','murgul','kemalpasa'];
-var yon = 'git';
-function kisa(v){ if(!v) return ''; var p=[]; if(v.ilk) p.push('İlk ' + v.ilk.replace(/ \(.*\)/,'')); else if(/16:00/.test(v.sure)) p.push('16:00 tek sefer'); if(v.fiyat) p.push(v.fiyat); if(v.durak==='aktarma') p.push('Hopa aktarmalı'); return p.join(' · ') || 'Durağa sor'; }
-function hzCiz(){
-  var L = document.getElementById('hzL'); if(!L) return;
-  L.innerHTML = SIRA.map(function(k){ var key = yon==='git' ? 'artvin-'+k : k+'-artvin'; var v = VERI[key]; if(!v) return '';
-    return '<button type="button" class="hz-c" data-k="'+key+'"><b>'+ADLAR[k]+'</b><small>'+kisa(v)+'</small></button>'; }).join('');
-  [].forEach.call(L.querySelectorAll('.hz-c'), function(b){ b.addEventListener('click', function(){ hzAc(b.getAttribute('data-k'), true); }); });
-}
-function hzAc(key, kaydir){
-  var p = key.split('-'); var n = document.getElementById('gzNereden'), y = document.getElementById('gzNereye');
-  if(!VERI[key] || !n || !y) return;
-  n.value = p[0]; y.value = p[1]; btn.click();
-  [].forEach.call(document.querySelectorAll('.hz-c'), function(b){ b.classList.toggle('on', b.getAttribute('data-k') === key); });
-  try { history.replaceState(null, '', '#' + key); } catch(e){}
-  var s = document.getElementById('gzSonuc'); if(kaydir && s) setTimeout(function(){ s.scrollIntoView({behavior:'smooth', block:'start'}); }, 60);
-}
-[].forEach.call(document.querySelectorAll('.hz-yon button'), function(b){ b.addEventListener('click', function(){
-  yon = b.getAttribute('data-yon');
-  [].forEach.call(document.querySelectorAll('.hz-yon button'), function(x){ x.classList.toggle('on', x === b); });
-  var s = document.getElementById('gzSonuc'); if(s){ s.innerHTML=''; s.style.display='none'; }
-  hzCiz();
-}); });
-hzCiz();
-var h0 = decodeURIComponent((location.hash||'').slice(1));
-if(VERI[h0]){ if(/-artvin$/.test(h0)){ yon='gel'; [].forEach.call(document.querySelectorAll('.hz-yon button'), function(x){ x.classList.toggle('on', x.getAttribute('data-yon')==='gel'); }); hzCiz(); } hzAc(h0, true); }
-
-// İki seçim yapılınca düğmeye basmadan sonucu göster
-['gzNereden','gzNereye'].forEach(function(id){ var el=document.getElementById(id); if(el) el.addEventListener('change', function(){ if(document.getElementById('gzNereden').value && document.getElementById('gzNereye').value) btn.click(); }); });
-var nd=document.getElementById('gzNereden'); if(nd && !nd.value) nd.value='artvin';
-
-}); // window load
-</script>
