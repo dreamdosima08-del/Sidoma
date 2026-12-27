@@ -1,0 +1,1095 @@
+{
+ "kapanan": "Maliye (Borçka ve Yusufeli), Yerel Yönetimler (Yusufeli) ve 2 yıllık İş Sağlığı ve Güvenliği (Borçka) 2025'te vardı, 2026'da listede yok. İş Sağlığı ve Güvenliği artık 4 yıllık.",
+ "bekleyen": "Mimarlık, Yazılım Mühendisliği, Harita Mühendisliği, Ergoterapi, 4 yıllık Çocuk Gelişimi, İç Mimarlık ve Müzikoloji üniversitenin bölümleri arasında geçiyor ama 2026 merkezi yerleştirme listesinde yok. Tercih yaparken bunlara güvenme.",
+ "yil": 2026,
+ "kontrol": "2026-12-27",
+ "kaynak": "2026 YKS yerleştirme sonuçları (ÖSYM); spor programları 2026 ÖZYES kılavuzu",
+ "birimler": [
+  {
+   "id": "egitim",
+   "ad": "Eğitim Fakültesi",
+   "yer": "sehir",
+   "site": "https://egitim.artvin.edu.tr/",
+   "tur": "fakulte",
+   "programlar": [
+    {
+     "ad": "Özel Eğitim Öğretmenliği",
+     "puan": "SÖZ",
+     "sira": 7018,
+     "taban": 418.34,
+     "kont": 20,
+     "onceki": 10126,
+     "yeni": false,
+     "kod": "101370398",
+     "yer": "sehir"
+    },
+    {
+     "ad": "Okul Öncesi Öğretmenliği",
+     "puan": "SÖZ",
+     "sira": 20181,
+     "taban": 393.09,
+     "kont": 30,
+     "onceki": 28653,
+     "yeni": false,
+     "kod": "101370275",
+     "yer": "sehir"
+    },
+    {
+     "ad": "Türkçe Öğretmenliği",
+     "puan": "SÖZ",
+     "sira": 65949,
+     "taban": 357.77,
+     "kont": 32,
+     "onceki": 144467,
+     "yeni": false,
+     "kod": "101310164",
+     "yer": "sehir"
+    },
+    {
+     "ad": "Sınıf Öğretmenliği",
+     "puan": "EA",
+     "sira": 114083,
+     "taban": 362.9,
+     "kont": 40,
+     "onceki": 128902,
+     "yeni": false,
+     "kod": "101310013",
+     "yer": "sehir"
+    },
+    {
+     "ad": "Rehberlik ve Psikolojik Danışmanlık",
+     "puan": "EA",
+     "sira": 164025,
+     "taban": 344.77,
+     "kont": 30,
+     "onceki": 186355,
+     "yeni": false,
+     "kod": "101370263",
+     "yer": "sehir"
+    },
+    {
+     "ad": "Sosyal Bilgiler Öğretmenliği",
+     "puan": "SÖZ",
+     "sira": 178455,
+     "taban": 320.03,
+     "kont": 32,
+     "onceki": 289330,
+     "yeni": false,
+     "kod": "101310146",
+     "yer": "sehir"
+    },
+    {
+     "ad": "İlköğretim Matematik Öğretmenliği",
+     "puan": "SAY",
+     "sira": null,
+     "taban": 305.2,
+     "kont": 10,
+     "onceki": null,
+     "yeni": false,
+     "kod": "101310216",
+     "yer": "sehir"
+    }
+   ]
+  },
+  {
+   "id": "fef",
+   "ad": "Fen-Edebiyat Fakültesi",
+   "yer": "sehir",
+   "site": "https://fef.artvin.edu.tr/",
+   "tur": "fakulte",
+   "programlar": [
+    {
+     "ad": "İngiliz Dili ve Edebiyatı (İngilizce)",
+     "puan": "DİL",
+     "sira": 38744,
+     "taban": 360.11,
+     "kont": 40,
+     "onceki": 46744,
+     "yeni": false,
+     "kod": "101370248",
+     "yer": "sehir"
+    },
+    {
+     "ad": "Rus Dili ve Edebiyatı",
+     "puan": "DİL",
+     "sira": 65682,
+     "taban": 300.25,
+     "kont": 35,
+     "onceki": 86870,
+     "yeni": false,
+     "kod": "101370286",
+     "yer": "sehir"
+    },
+    {
+     "ad": "Türk Dili ve Edebiyatı",
+     "puan": "SÖZ",
+     "sira": 409559,
+     "taban": 278.65,
+     "kont": 30,
+     "onceki": 529510,
+     "yeni": false,
+     "kod": "101310137",
+     "yer": "sehir"
+    },
+    {
+     "ad": "Tarih",
+     "puan": "SÖZ",
+     "sira": 498459,
+     "taban": 266.97,
+     "kont": 30,
+     "onceki": 672330,
+     "yeni": false,
+     "kod": "101310101",
+     "yer": "sehir"
+    },
+    {
+     "ad": "Sosyoloji",
+     "puan": "EA",
+     "sira": 961517,
+     "taban": 232.7,
+     "kont": 40,
+     "onceki": 1166793,
+     "yeni": false,
+     "kod": "101310128",
+     "yer": "sehir"
+    },
+    {
+     "ad": "Felsefe",
+     "puan": "EA",
+     "sira": 1090330,
+     "taban": 220.74,
+     "kont": 30,
+     "onceki": 1229523,
+     "yeni": false,
+     "kod": "101310261",
+     "yer": "sehir"
+    }
+   ]
+  },
+  {
+   "id": "saglik",
+   "ad": "Sağlık Bilimleri Fakültesi",
+   "yer": "sehir",
+   "site": "https://sbf.artvin.edu.tr/",
+   "tur": "fakulte",
+   "programlar": [
+    {
+     "ad": "Hemşirelik",
+     "puan": "SAY",
+     "sira": 147524,
+     "taban": 376.72,
+     "kont": 75,
+     "onceki": 181276,
+     "yeni": false,
+     "kod": "101310252",
+     "yer": "sehir"
+    },
+    {
+     "ad": "Beslenme ve Diyetetik",
+     "puan": "SAY",
+     "sira": 320810,
+     "taban": 297.08,
+     "kont": 20,
+     "onceki": 363555,
+     "yeni": false,
+     "kod": "101310243",
+     "yer": "sehir"
+    },
+    {
+     "ad": "Acil Yardım ve Afet Yönetimi",
+     "puan": "SAY",
+     "sira": 515960,
+     "taban": 252.89,
+     "kont": 30,
+     "onceki": 582963,
+     "yeni": false,
+     "kod": "101370270",
+     "yer": "sehir"
+    },
+    {
+     "ad": "İş Sağlığı ve Güvenliği",
+     "puan": "SAY",
+     "sira": 735974,
+     "taban": 223.68,
+     "kont": 30,
+     "onceki": null,
+     "yeni": true,
+     "kod": "101300122",
+     "yer": "sehir"
+    }
+   ]
+  },
+  {
+   "id": "muhendislik",
+   "ad": "Mühendislik Fakültesi",
+   "yer": "seyitler",
+   "site": "https://eng.artvin.edu.tr/",
+   "tur": "fakulte",
+   "programlar": [
+    {
+     "ad": "Elektrik-Elektronik Mühendisliği",
+     "puan": "SAY",
+     "sira": 228738,
+     "taban": 331.56,
+     "kont": 10,
+     "onceki": 286832,
+     "yeni": false,
+     "kod": "101370307",
+     "yer": "seyitler"
+    },
+    {
+     "ad": "Bilgisayar Mühendisliği",
+     "puan": "SAY",
+     "sira": 264499,
+     "taban": 316.71,
+     "kont": 40,
+     "onceki": 240213,
+     "yeni": false,
+     "kod": "101370293",
+     "yer": "seyitler"
+    },
+    {
+     "ad": "Çevre Mühendisliği",
+     "puan": "SAY",
+     "sira": null,
+     "taban": null,
+     "kont": null,
+     "onceki": null,
+     "yeni": false,
+     "kod": "",
+     "yer": "seyitler"
+    }
+   ]
+  },
+  {
+   "id": "orman",
+   "ad": "Orman Fakültesi",
+   "yer": "seyitler",
+   "site": "https://orman.artvin.edu.tr/",
+   "tur": "fakulte",
+   "programlar": [
+    {
+     "ad": "Orman Mühendisliği",
+     "puan": "SAY",
+     "sira": 321713,
+     "taban": 296.8,
+     "kont": 30,
+     "onceki": 375918,
+     "yeni": false,
+     "kod": "101310022",
+     "yer": "seyitler"
+    },
+    {
+     "ad": "Orman Endüstrisi Mühendisliği",
+     "puan": "SAY",
+     "sira": 481316,
+     "taban": 258.93,
+     "kont": 20,
+     "onceki": 544057,
+     "yeni": false,
+     "kod": "101310058",
+     "yer": "seyitler"
+    }
+   ]
+  },
+  {
+   "id": "isletme",
+   "ad": "İşletme Fakültesi",
+   "yer": "seyitler",
+   "site": "https://islf.artvin.edu.tr/",
+   "tur": "fakulte",
+   "programlar": [
+    {
+     "ad": "Sağlık Yönetimi",
+     "puan": "EA",
+     "sira": 560891,
+     "taban": 272.86,
+     "kont": 36,
+     "onceki": 725085,
+     "yeni": false,
+     "kod": "101370264",
+     "yer": "seyitler"
+    },
+    {
+     "ad": "Finans ve Bankacılık",
+     "puan": "EA",
+     "sira": 794111,
+     "taban": 248.26,
+     "kont": 40,
+     "onceki": 1013772,
+     "yeni": false,
+     "kod": "101370356",
+     "yer": "seyitler"
+    }
+   ]
+  },
+  {
+   "id": "turizm",
+   "ad": "Turizm Fakültesi",
+   "yer": "seyitler",
+   "site": "https://tf.artvin.edu.tr/",
+   "tur": "fakulte",
+   "programlar": [
+    {
+     "ad": "Gastronomi ve Mutfak Sanatları",
+     "puan": "SÖZ",
+     "sira": 161903,
+     "taban": 324.15,
+     "kont": 45,
+     "onceki": 172529,
+     "yeni": false,
+     "kod": "101370377",
+     "yer": "seyitler"
+    }
+   ]
+  },
+  {
+   "id": "spor",
+   "ad": "Spor Bilimleri Fakültesi",
+   "yer": "seyitler",
+   "site": "https://sporbilimleri.artvin.edu.tr/",
+   "tur": "fakulte",
+   "programlar": [
+    {
+     "ad": "Beden Eğitimi ve Spor Öğretmenliği",
+     "puan": "YET",
+     "sira": null,
+     "taban": null,
+     "kont": null,
+     "onceki": null,
+     "yeni": false,
+     "kod": "101370363",
+     "yer": "seyitler"
+    },
+    {
+     "ad": "Rekreasyon",
+     "puan": "YET",
+     "sira": null,
+     "taban": null,
+     "kont": null,
+     "onceki": null,
+     "yeni": false,
+     "kod": "101300129",
+     "yer": "seyitler"
+    },
+    {
+     "ad": "Spor Yöneticiliği",
+     "puan": "YET",
+     "sira": null,
+     "taban": null,
+     "kont": null,
+     "onceki": null,
+     "yeni": false,
+     "kod": "101370370",
+     "yer": "seyitler"
+    }
+   ]
+  },
+  {
+   "id": "iibf",
+   "ad": "İktisadi ve İdari Bilimler Fakültesi",
+   "yer": "hopa",
+   "site": "https://iibf.artvin.edu.tr/",
+   "tur": "fakulte",
+   "programlar": [
+    {
+     "ad": "İşletme",
+     "puan": "EA",
+     "sira": 735609,
+     "taban": 253.98,
+     "kont": 40,
+     "onceki": 933961,
+     "yeni": false,
+     "kod": "101310155",
+     "yer": "hopa"
+    },
+    {
+     "ad": "Siyaset Bilimi ve Kamu Yönetimi",
+     "puan": "EA",
+     "sira": 759733,
+     "taban": 251.59,
+     "kont": 50,
+     "onceki": 943039,
+     "yeni": false,
+     "kod": "101310207",
+     "yer": "hopa"
+    },
+    {
+     "ad": "İktisat",
+     "puan": "EA",
+     "sira": 819534,
+     "taban": 245.81,
+     "kont": 40,
+     "onceki": 1073130,
+     "yeni": false,
+     "kod": "101370300",
+     "yer": "hopa"
+    }
+   ]
+  },
+  {
+   "id": "ilahiyat",
+   "ad": "İlahiyat Fakültesi",
+   "yer": "hopa",
+   "site": "https://ilahiyat.artvin.edu.tr/",
+   "tur": "fakulte",
+   "programlar": [
+    {
+     "ad": "İlahiyat (M.T.O.K.)",
+     "puan": "SÖZ",
+     "sira": 634740,
+     "taban": 250.92,
+     "kont": 10,
+     "onceki": 766777,
+     "yeni": false,
+     "kod": "101370276",
+     "yer": "hopa"
+    },
+    {
+     "ad": "İlahiyat",
+     "puan": "SÖZ",
+     "sira": 662851,
+     "taban": 247.74,
+     "kont": 90,
+     "onceki": 835270,
+     "yeni": false,
+     "kod": "101310234",
+     "yer": "hopa"
+    }
+   ]
+  },
+  {
+   "id": "sanat",
+   "ad": "Sanat ve Tasarım Fakültesi",
+   "yer": "arhavi",
+   "site": "https://stf.artvin.edu.tr/",
+   "tur": "fakulte",
+   "programlar": [
+    {
+     "ad": "Peyzaj Mimarlığı",
+     "puan": "SAY",
+     "sira": 539135,
+     "taban": 249.18,
+     "kont": 30,
+     "onceki": 623750,
+     "yeni": false,
+     "kod": "101310031",
+     "yer": "arhavi"
+    },
+    {
+     "ad": "Görsel İletişim Tasarımı",
+     "puan": "SÖZ",
+     "sira": 540415,
+     "taban": 261.85,
+     "kont": 35,
+     "onceki": 730483,
+     "yeni": false,
+     "kod": "101370314",
+     "yer": "arhavi"
+    }
+   ]
+  },
+  {
+   "id": "shmyo",
+   "ad": "Sağlık Hizmetleri Meslek Yüksekokulu",
+   "yer": "sehir",
+   "site": "https://shmyo.artvin.edu.tr/",
+   "tur": "myo",
+   "programlar": [
+    {
+     "ad": "İlk ve Acil Yardım",
+     "puan": "TYT",
+     "sira": 359595,
+     "taban": 359.07,
+     "kont": 41,
+     "onceki": 451391,
+     "yeni": false,
+     "kod": "101350269",
+     "yer": "sehir"
+    },
+    {
+     "ad": "Ağız ve Diş Sağlığı",
+     "puan": "TYT",
+     "sira": 420420,
+     "taban": 348.65,
+     "kont": 45,
+     "onceki": 506680,
+     "yeni": false,
+     "kod": "101370250",
+     "yer": "sehir"
+    },
+    {
+     "ad": "Tıbbi Laboratuvar Teknikleri",
+     "puan": "TYT",
+     "sira": 455452,
+     "taban": 343.3,
+     "kont": 43,
+     "onceki": 567197,
+     "yeni": false,
+     "kod": "101370251",
+     "yer": "sehir"
+    },
+    {
+     "ad": "Tıbbi Dokümantasyon ve Sekreterlik",
+     "puan": "TYT",
+     "sira": 471363,
+     "taban": 340.97,
+     "kont": 30,
+     "onceki": 587916,
+     "yeni": false,
+     "kod": "101370252",
+     "yer": "sehir"
+    },
+    {
+     "ad": "Fizyoterapi",
+     "puan": "TYT",
+     "sira": 574663,
+     "taban": 327.41,
+     "kont": 41,
+     "onceki": 678250,
+     "yeni": false,
+     "kod": "101370269",
+     "yer": "sehir"
+    },
+    {
+     "ad": "Eczane Hizmetleri",
+     "puan": "TYT",
+     "sira": 590372,
+     "taban": 325.53,
+     "kont": 30,
+     "onceki": 692319,
+     "yeni": false,
+     "kod": "101350384",
+     "yer": "sehir"
+    },
+    {
+     "ad": "Optisyenlik",
+     "puan": "TYT",
+     "sira": 769494,
+     "taban": 306.73,
+     "kont": 35,
+     "onceki": 847473,
+     "yeni": false,
+     "kod": "101350472",
+     "yer": "sehir"
+    },
+    {
+     "ad": "Çocuk Gelişimi",
+     "puan": "TYT",
+     "sira": 856752,
+     "taban": 298.85,
+     "kont": 32,
+     "onceki": 990719,
+     "yeni": false,
+     "kod": "101350296",
+     "yer": "sehir"
+    },
+    {
+     "ad": "Yaşlı Bakımı",
+     "puan": "TYT",
+     "sira": 865696,
+     "taban": 298.06,
+     "kont": 55,
+     "onceki": 957489,
+     "yeni": false,
+     "kod": "101350393",
+     "yer": "sehir"
+    },
+    {
+     "ad": "İş ve Uğraşı Terapisi",
+     "puan": "TYT",
+     "sira": 928898,
+     "taban": 292.69,
+     "kont": 50,
+     "onceki": 1005647,
+     "yeni": false,
+     "kod": "101370274",
+     "yer": "sehir"
+    },
+    {
+     "ad": "Çevre Sağlığı ve Çevresel Risk Yönetimi Teknikerliği",
+     "puan": "TYT",
+     "sira": 1278237,
+     "taban": 265.7,
+     "kont": 30,
+     "onceki": null,
+     "yeni": true,
+     "kod": "101300115",
+     "yer": "sehir"
+    }
+   ]
+  },
+  {
+   "id": "artvinmyo",
+   "ad": "Artvin Meslek Yüksekokulu",
+   "yer": "seyitler",
+   "site": "https://myo.artvin.edu.tr/",
+   "tur": "myo",
+   "programlar": [
+    {
+     "ad": "Ormancılık ve Orman Ürünleri",
+     "puan": "TYT",
+     "sira": 765541,
+     "taban": 307.11,
+     "kont": 20,
+     "onceki": 879891,
+     "yeni": false,
+     "kod": "101350075",
+     "yer": "seyitler"
+    },
+    {
+     "ad": "Acil Durum ve Afet Yönetimi",
+     "puan": "TYT",
+     "sira": 848259,
+     "taban": 299.59,
+     "kont": 43,
+     "onceki": 944709,
+     "yeni": false,
+     "kod": "101370272",
+     "yer": "seyitler"
+    },
+    {
+     "ad": "Sivil Savunma ve İtfaiyecilik",
+     "puan": "TYT",
+     "sira": 877424,
+     "taban": 297.04,
+     "kont": 65,
+     "onceki": 1008117,
+     "yeni": false,
+     "kod": "101350418",
+     "yer": "seyitler"
+    },
+    {
+     "ad": "Laboratuvar Teknolojisi",
+     "puan": "TYT",
+     "sira": 885842,
+     "taban": 296.33,
+     "kont": 35,
+     "onceki": 999466,
+     "yeni": false,
+     "kod": "101370266",
+     "yer": "seyitler"
+    },
+    {
+     "ad": "Mahkeme Büro Hizmetleri",
+     "puan": "TYT",
+     "sira": 899460,
+     "taban": 295.17,
+     "kont": 35,
+     "onceki": 1032099,
+     "yeni": false,
+     "kod": "101370349",
+     "yer": "seyitler"
+    },
+    {
+     "ad": "Aşçılık",
+     "puan": "TYT",
+     "sira": 1066653,
+     "taban": 281.56,
+     "kont": 45,
+     "onceki": 1086802,
+     "yeni": false,
+     "kod": "101370273",
+     "yer": "seyitler"
+    },
+    {
+     "ad": "Tapu ve Kadastro",
+     "puan": "TYT",
+     "sira": 1066980,
+     "taban": 281.53,
+     "kont": 25,
+     "onceki": 1374137,
+     "yeni": false,
+     "kod": "101370257",
+     "yer": "ardanuc"
+    },
+    {
+     "ad": "Bilgisayar Programcılığı",
+     "puan": "TYT",
+     "sira": 1069636,
+     "taban": 281.32,
+     "kont": 45,
+     "onceki": 1126365,
+     "yeni": false,
+     "kod": "101350118",
+     "yer": "seyitler"
+    },
+    {
+     "ad": "Büro Yönetimi ve Yönetici Asistanlığı",
+     "puan": "TYT",
+     "sira": 1071443,
+     "taban": 281.17,
+     "kont": 45,
+     "onceki": 1303431,
+     "yeni": false,
+     "kod": "101350145",
+     "yer": "seyitler"
+    },
+    {
+     "ad": "Engelli Bakımı ve Rehabilitasyon",
+     "puan": "TYT",
+     "sira": 1077711,
+     "taban": 280.69,
+     "kont": 45,
+     "onceki": 1190625,
+     "yeni": false,
+     "kod": "101370268",
+     "yer": "ardanuc"
+    },
+    {
+     "ad": "Harita ve Kadastro",
+     "puan": "TYT",
+     "sira": 1123015,
+     "taban": 277.2,
+     "kont": 25,
+     "onceki": 1366848,
+     "yeni": false,
+     "kod": "101350109",
+     "yer": "seyitler"
+    },
+    {
+     "ad": "Avcılık ve Yaban Hayatı",
+     "puan": "TYT",
+     "sira": 1156596,
+     "taban": 274.66,
+     "kont": 35,
+     "onceki": 1250373,
+     "yeni": false,
+     "kod": "101350251",
+     "yer": "seyitler"
+    },
+    {
+     "ad": "Özel Güvenlik ve Koruma",
+     "puan": "TYT",
+     "sira": 1201545,
+     "taban": 271.3,
+     "kont": 35,
+     "onceki": 1362082,
+     "yeni": false,
+     "kod": "101350278",
+     "yer": "seyitler"
+    },
+    {
+     "ad": "Bankacılık ve Sigortacılık",
+     "puan": "TYT",
+     "sira": 1225677,
+     "taban": 269.52,
+     "kont": 30,
+     "onceki": 1308901,
+     "yeni": false,
+     "kod": "101350427",
+     "yer": "seyitler"
+    },
+    {
+     "ad": "Muhasebe ve Vergi Uygulamaları",
+     "puan": "TYT",
+     "sira": 1237888,
+     "taban": 268.63,
+     "kont": 27,
+     "onceki": 1522530,
+     "yeni": false,
+     "kod": "101350057",
+     "yer": "seyitler"
+    },
+    {
+     "ad": "Makine",
+     "puan": "TYT",
+     "sira": 1307065,
+     "taban": 263.62,
+     "kont": 45,
+     "onceki": 1488030,
+     "yeni": false,
+     "kod": "101350206",
+     "yer": "seyitler"
+    },
+    {
+     "ad": "İç Mekan Tasarımı",
+     "puan": "TYT",
+     "sira": 1443451,
+     "taban": 253.9,
+     "kont": 45,
+     "onceki": 1600879,
+     "yeni": false,
+     "kod": "101350409",
+     "yer": "seyitler"
+    }
+   ]
+  },
+  {
+   "id": "yusufelimyo",
+   "ad": "Yusufeli Meslek Yüksekokulu",
+   "yer": "seyitler",
+   "site": "https://ymyo.artvin.edu.tr/",
+   "tur": "myo",
+   "programlar": [
+    {
+     "ad": "Evde Hasta Bakımı",
+     "puan": "TYT",
+     "sira": 809055,
+     "taban": 303.09,
+     "kont": 35,
+     "onceki": 829599,
+     "yeni": false,
+     "kod": "101370328",
+     "yer": "seyitler"
+    },
+    {
+     "ad": "Bitki Koruma",
+     "puan": "TYT",
+     "sira": 1523662,
+     "taban": 248.28,
+     "kont": 20,
+     "onceki": 1794139,
+     "yeni": false,
+     "kod": "101370321",
+     "yer": "seyitler"
+    }
+   ]
+  },
+  {
+   "id": "hopamyo",
+   "ad": "Hopa Meslek Yüksekokulu",
+   "yer": "hopa",
+   "site": "https://hopamyo.artvin.edu.tr/",
+   "tur": "myo",
+   "programlar": [
+    {
+     "ad": "Deniz ve Liman İşletmeciliği",
+     "puan": "TYT",
+     "sira": 1044299,
+     "taban": 283.33,
+     "kont": 35,
+     "onceki": 1256875,
+     "yeni": false,
+     "kod": "101350321",
+     "yer": "hopa"
+    },
+    {
+     "ad": "Bankacılık ve Sigortacılık",
+     "puan": "TYT",
+     "sira": 1282903,
+     "taban": 265.37,
+     "kont": 30,
+     "onceki": 1439418,
+     "yeni": false,
+     "kod": "101350233",
+     "yer": "hopa"
+    },
+    {
+     "ad": "İnsan Kaynakları Yönetimi",
+     "puan": "TYT",
+     "sira": 1319769,
+     "taban": 262.71,
+     "kont": 23,
+     "onceki": 1494960,
+     "yeni": false,
+     "kod": "101350339",
+     "yer": "hopa"
+    },
+    {
+     "ad": "Lojistik",
+     "puan": "TYT",
+     "sira": 1361077,
+     "taban": 259.75,
+     "kont": 45,
+     "onceki": 1583521,
+     "yeni": false,
+     "kod": "101350199",
+     "yer": "hopa"
+    }
+   ]
+  },
+  {
+   "id": "arhavimyo",
+   "ad": "Arhavi Meslek Yüksekokulu",
+   "yer": "arhavi",
+   "site": "https://arhavimyo.artvin.edu.tr/",
+   "tur": "myo",
+   "programlar": [
+    {
+     "ad": "Büro Yönetimi ve Yönetici Asistanlığı",
+     "puan": "TYT",
+     "sira": 1155461,
+     "taban": 274.75,
+     "kont": 35,
+     "onceki": 1439900,
+     "yeni": false,
+     "kod": "101350154",
+     "yer": "arhavi"
+    },
+    {
+     "ad": "Turizm ve Otel İşletmeciliği",
+     "puan": "TYT",
+     "sira": 1364902,
+     "taban": 259.47,
+     "kont": 30,
+     "onceki": 1514106,
+     "yeni": false,
+     "kod": "101350287",
+     "yer": "arhavi"
+    },
+    {
+     "ad": "Dış Ticaret",
+     "puan": "TYT",
+     "sira": 1424929,
+     "taban": 255.21,
+     "kont": 35,
+     "onceki": 1616950,
+     "yeni": false,
+     "kod": "101350136",
+     "yer": "arhavi"
+    }
+   ]
+  },
+  {
+   "id": "borckamyo",
+   "ad": "Borçka Acarlar Meslek Yüksekokulu",
+   "yer": "borcka",
+   "site": "https://borcka.artvin.edu.tr/",
+   "tur": "myo",
+   "programlar": [
+    {
+     "ad": "Çocuk Gelişimi",
+     "puan": "TYT",
+     "sira": 991074,
+     "taban": 287.55,
+     "kont": 32,
+     "onceki": 1146621,
+     "yeni": false,
+     "kod": "101370278",
+     "yer": "borcka"
+    },
+    {
+     "ad": "Sosyal Hizmetler",
+     "puan": "TYT",
+     "sira": 1151076,
+     "taban": 275.08,
+     "kont": 35,
+     "onceki": 1276020,
+     "yeni": false,
+     "kod": "101350366",
+     "yer": "borcka"
+    },
+    {
+     "ad": "Elektrik Enerjisi Üretim, İletim ve Dağıtımı",
+     "puan": "TYT",
+     "sira": 1308869,
+     "taban": 263.5,
+     "kont": 35,
+     "onceki": 1486223,
+     "yeni": false,
+     "kod": "101350312",
+     "yer": "borcka"
+    },
+    {
+     "ad": "Mekatronik",
+     "puan": "TYT",
+     "sira": 1332192,
+     "taban": 261.82,
+     "kont": 35,
+     "onceki": 1516659,
+     "yeni": false,
+     "kod": "101350506",
+     "yer": "borcka"
+    },
+    {
+     "ad": "Kontrol ve Otomasyon Teknolojisi",
+     "puan": "TYT",
+     "sira": 1410063,
+     "taban": 256.27,
+     "kont": 45,
+     "onceki": 1637159,
+     "yeni": false,
+     "kod": "101370279",
+     "yer": "borcka"
+    },
+    {
+     "ad": "İnşaat Teknolojisi",
+     "puan": "TYT",
+     "sira": 1432641,
+     "taban": 254.66,
+     "kont": 35,
+     "onceki": 1676740,
+     "yeni": false,
+     "kod": "101350445",
+     "yer": "borcka"
+    },
+    {
+     "ad": "Yapı Denetimi",
+     "puan": "TYT",
+     "sira": 1500803,
+     "taban": 249.88,
+     "kont": 18,
+     "onceki": 1679158,
+     "yeni": false,
+     "kod": "101350375",
+     "yer": "borcka"
+    },
+    {
+     "ad": "Yeşil ve Ekolojik Bina Teknikerliği",
+     "puan": "TYT",
+     "sira": 1768143,
+     "taban": 231.06,
+     "kont": 30,
+     "onceki": null,
+     "yeni": true,
+     "kod": "101300108",
+     "yer": "borcka"
+    }
+   ]
+  },
+  {
+   "id": "savsatmyo",
+   "ad": "Şavşat Meslek Yüksekokulu",
+   "yer": "savsat",
+   "site": "https://savsat.artvin.edu.tr/",
+   "tur": "myo",
+   "programlar": [
+    {
+     "ad": "Dijital Sağlık Sistemleri Teknikerliği",
+     "puan": "TYT",
+     "sira": 789268,
+     "taban": 304.9,
+     "kont": 35,
+     "onceki": 757483,
+     "yeni": false,
+     "kod": "101370384",
+     "yer": "savsat"
+    },
+    {
+     "ad": "Yaşlı Bakımı",
+     "puan": "TYT",
+     "sira": 936605,
+     "taban": 292.05,
+     "kont": 45,
+     "onceki": 1050584,
+     "yeni": false,
+     "kod": "101350463",
+     "yer": "savsat"
+    },
+    {
+     "ad": "Sosyal Güvenlik",
+     "puan": "TYT",
+     "sira": 1377257,
+     "taban": 258.59,
+     "kont": 36,
+     "onceki": 1664055,
+     "yeni": false,
+     "kod": "101370254",
+     "yer": "savsat"
+    },
+    {
+     "ad": "Tıbbi ve Aromatik Bitkiler",
+     "puan": "TYT",
+     "sira": 1574268,
+     "taban": 244.73,
+     "kont": 35,
+     "onceki": 1908562,
+     "yeni": false,
+     "kod": "101370391",
+     "yer": "savsat"
+    }
+   ]
+  }
+ ]
+}
