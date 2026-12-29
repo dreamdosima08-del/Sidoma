@@ -16,3 +16,5 @@
 .sss summary{cursor:pointer;font-weight:700;font-size:.88rem;color:#fff}
 .sss p{font-size:.84rem;color:var(--dim);line-height:1.75;margin-top:.5rem}
 @media(max-width:380px){.kis-grid{grid-template-columns:1fr}}
+/* okunur gövde yazısı */
+.sec .panel p,.kritik li,.kapanma div,.sss p{color:rgba(232,237,233,.8);font-size:.9rem}
